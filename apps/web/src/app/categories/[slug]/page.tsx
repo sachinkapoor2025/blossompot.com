@@ -207,6 +207,7 @@ async function CategoryPageContent({ params, searchParams }: Props) {
         article={pageSeo.article}
         omitHeading
         headingClassName="text-3xl font-bold text-primary mb-4"
+        currentPath={seoPath}
       />
     ) : null}
     </>

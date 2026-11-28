@@ -41,7 +41,7 @@ describe("category country SEO", () => {
     assertNeutral(`${plants.title} ${plants.description} ${plants.h1}`);
   });
 
-  it("uses distinct approved USA copy for the six category routes", () => {
+  it("uses distinct approved USA copy for the category routes", () => {
     const pages = [
       {
         slug: "flower-bouquets",
@@ -137,6 +137,39 @@ describe("category country SEO", () => {
         ],
         faqHeading: "Frequently Asked Questions – Gift Hampers to USA",
         faqs: 10,
+      },
+      {
+        slug: "christmas",
+        path: "/christmas-gifts-to-usa",
+        title:
+          "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
+        h1: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+        sections: [
+          "Explore Christmas Gift Ideas for Delivery in the USA",
+          "Christmas Gifts for Family, Friends and Colleagues",
+          "Christmas Flowers and Festive Bouquets",
+          "How to Send Christmas Gifts to USA",
+          "Order Early for Christmas Delivery",
+          "Why Choose BlossomPot to Send Christmas Gifts to USA?",
+        ],
+        faqHeading: "Frequently Asked Questions",
+        faqs: 8,
+      },
+      {
+        slug: "new-year",
+        path: "/new-year-gifts-to-usa",
+        title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
+        h1: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+        sections: [
+          "Explore New Year Gift Ideas for Delivery in the USA",
+          "New Year Gifts for Family, Friends, Colleagues and Clients",
+          "Say Happy New Year with Flowers",
+          "How to Send New Year Gifts to USA",
+          "Plan Ahead for New Year Delivery",
+          "Why Choose BlossomPot to Send New Year Gifts to USA?",
+        ],
+        faqHeading: "Frequently Asked Questions",
+        faqs: 7,
       },
     ] as const;
 

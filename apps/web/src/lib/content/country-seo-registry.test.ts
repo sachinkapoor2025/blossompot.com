@@ -90,6 +90,8 @@ describe("country SEO registry", () => {
       "anniversary-gifts",
       "valentines-day-gifts",
       "hampers",
+      "christmas",
+      "new-year",
       "combos",
     ] as const) {
       const article = countrySeoContent("GB", page);

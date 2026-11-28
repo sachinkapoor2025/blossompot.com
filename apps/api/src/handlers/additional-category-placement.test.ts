@@ -241,4 +241,38 @@ describe("category pages include additional category assignments", { concurrency
     assert.equal(hampers.includes("menu-plain-tulip"), false);
     assert.equal(hampers.filter((slug) => slug === "menu-hamper").length, 1);
   });
+
+  it("lists one flower on its primary page and on every additional page", async () => {
+    await putProduct(
+      row("multi-page-rose", "flowers", {
+        name: "Plain Garden Rose",
+        additionalCategorySlugs: [
+          "flower-bouquets",
+          "cakes",
+          "birthday-gifts",
+          "anniversary-gifts",
+          "christmas",
+          "new-year",
+          "valentines-day-gifts",
+          "gift-hampers",
+        ],
+      })
+    );
+    invalidateProductListCache();
+
+    for (const category of [
+      "flowers",
+      "flower-bouquets",
+      "cakes",
+      "birthday-gifts",
+      "anniversary-gifts",
+      "christmas",
+      "new-year",
+      "valentines-day-gifts",
+      "gift-hampers",
+    ]) {
+      const slugs = slugsOf(resultOf(await categoryList(category)).body);
+      assert.equal(slugs.filter((slug) => slug === "multi-page-rose").length, 1, category);
+    }
+  });
 });

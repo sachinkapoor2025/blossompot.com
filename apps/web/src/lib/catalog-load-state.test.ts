@@ -212,6 +212,35 @@ describe("catalog request status", () => {
     );
   });
 
+  it("lists one assigned flower on an empty occasion page and leaves the other occasions alone", async () => {
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const category = new URL(String(input)).searchParams.get("category");
+      const products =
+        category === "flowers"
+          ? [
+              flower("multi-page-rose", {
+                name: "Plain Garden Rose",
+                additionalCategorySlugs: ["valentines-day-gifts", "anniversary-gifts"],
+              }),
+            ]
+          : [];
+      return jsonResponse({ products });
+    }) as typeof fetch;
+
+    const valentines = await loadCategoryPageProducts("valentines-day-gifts", "US");
+    const anniversary = await loadCategoryPageProducts("anniversary-gifts", "US");
+    const birthday = await loadCategoryPageProducts("birthday-gifts", "US");
+    assert.deepEqual(
+      valentines.products.map((product) => product.slug),
+      ["multi-page-rose"]
+    );
+    assert.deepEqual(
+      anniversary.products.map((product) => product.slug),
+      ["multi-page-rose"]
+    );
+    assert.deepEqual(birthday.products, []);
+  });
+
   it("keeps birthday products already returned by the category API", async () => {
     const seen: string[] = [];
     globalThis.fetch = (async (input: RequestInfo | URL) => {

@@ -5,6 +5,13 @@
  * Longer phrases are listed first so "New Year" is not left as plain text beside "Year".
  */
 export const storefrontPageNameLinks = [
+  { phrase: "Valentine's Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+  { phrase: "Valentine’s Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+  { phrase: "gift hampers delivery to USA", href: "/hampers-to-usa" },
+  { phrase: "flower delivery to USA", href: "/flowers-to-usa" },
+  { phrase: "cake delivery to USA", href: "/cakes-to-usa" },
+  { phrase: "birthday gifts to USA", href: "/birthday-gifts-to-usa" },
+  { phrase: "anniversary gifts to USA", href: "/anniversary-gifts-to-usa" },
   { phrase: "flower bouquets", href: categoryHref("flower-bouquets") },
   { phrase: "flower bouquet", href: categoryHref("flower-bouquets") },
   { phrase: "gift hampers", href: categoryHref("gift-hampers") },
@@ -336,6 +343,20 @@ export const seoArticleInlineLinks: Record<string, readonly { phrase: string; hr
     { phrase: "birthdays", href: categoryHref("birthday-gifts") },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
+  ],
+  christmas: [
+    { phrase: "flower bouquet for the USA", href: "/bouquets-to-usa" },
+    { phrase: "new year gifts to USA", href: "/new-year-gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "cakes to USA", href: "/cakes-to-usa" },
+  ],
+  "new-year": [
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "flower bouquet to USA", href: "/bouquets-to-usa" },
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "cakes to USA", href: "/cakes-to-usa" },
   ],
 };
 

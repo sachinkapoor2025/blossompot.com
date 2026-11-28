@@ -96,6 +96,14 @@ describe("homepage row selection", () => {
     assert.notDeepEqual(slugs(loaded.slice(0, 8)), expected);
   });
 
+  it("keeps a flower on the Hampers homepage row when Hampers is an additional category", () => {
+    const hampers = numbered("gift-hampers", 3, "hamper");
+    const rose = product("hamper-rose", "flowers", { additionalCategorySlugs: ["gift-hampers"] });
+    const row = slugs(selectHomepageRowProducts("gift-hampers", [rose, ...hampers]));
+    assert.equal(row[0], "hamper-rose");
+    assert.deepEqual(row.slice(1), hampers.map((item) => item.slug));
+  });
+
   it("does not show a product on a homepage row only because of an additional category", () => {
     const flowers = numbered("flowers", 3, "flower");
     const cake = product("occasion-cake", "cakes", { additionalCategorySlugs: ["flowers"] });

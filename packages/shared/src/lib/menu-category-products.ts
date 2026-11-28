@@ -104,12 +104,15 @@ function hasExplicitMenuCategory(product: MenuProductText): boolean {
 }
 
 /**
- * True when a flower, bouquet, or cake belongs on an empty menu category.
- * A product already tagged onto one of these menus stays on that assignment.
+ * True when a flower, bouquet, or cake belongs on a menu category.
+ * Each additional category slug lists the product on that page.
+ * A product checked onto one of these menus is not also guessed onto the others.
  */
 export function productFitsMenuCategory(product: MenuProductText, categorySlug: string): boolean {
   const category = categorySlug.trim();
   if (!isMenuCategoryFillSlug(category)) return false;
+  const additional = product.additionalCategorySlugs ?? [];
+  if (additional.includes(category)) return true;
   if (hasExplicitMenuCategory(product)) return false;
   const primary = (product.categorySlug ?? "").trim();
   if (!STOCKED_MENU_SOURCES.has(primary)) return false;

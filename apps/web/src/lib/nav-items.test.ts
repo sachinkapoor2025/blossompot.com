@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { navItems } from "./site";
 
 describe("main navigation", () => {
-  it("places Combos after Hampers and links it to /combos", () => {
+  it("places Combos after Valentine's and links it to /combos", () => {
     const labels = navItems.map((item) => item.label);
     assert.deepEqual(labels, [
       "Home",
@@ -15,10 +15,10 @@ describe("main navigation", () => {
       "Christmas",
       "New Year",
       "Valentine's",
-      "Hampers",
       "Combos to USA",
       "Flower & Cake Combo",
     ]);
+    assert.equal(labels.includes("Hampers"), false);
 
     const christmas = navItems.find((item) => item.label === "Christmas");
     const newYear = navItems.find((item) => item.label === "New Year");

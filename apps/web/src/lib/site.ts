@@ -83,7 +83,6 @@ export const navItems = [
   { label: "Christmas", href: categoryHref("christmas"), category: "christmas" },
   { label: "New Year", href: categoryHref("new-year"), category: "new-year" },
   { label: "Valentine's", href: categoryHref("valentines-day-gifts"), category: "valentines-day-gifts" },
-  { label: "Hampers", href: categoryHref("gift-hampers"), category: "gift-hampers" },
   { label: "Combos to USA", href: "/combos" },
   { label: "Flower & Cake Combo", href: "/gift-catalog" },
 ] as const;

@@ -1,4 +1,4 @@
-import type { Product } from "@blossompot/shared";
+import { isMenuCategoryFillSlug, type Product } from "@blossompot/shared";
 import type { CatalogView } from "./catalog-load-state";
 import { isRakhiRelatedProduct } from "./rakhi-filter";
 
@@ -8,14 +8,19 @@ export const HOME_PRODUCT_ROW_LIMIT = 8;
 
 /**
  * Homepage section rule, applied before the row is sliced.
- * Rakhi products are removed, then only the section's primary category remains.
+ * Rakhi products are removed. Flowers, Bouquets, and Cakes stay on the primary category.
+ * Birthday, Anniversary, Christmas, New Year, Valentine's, and Hampers also keep a product
+ * whose additional categories include that page.
  */
 export function productsForHomeSection(slug: string, products: Product[]): Product[] {
   const withoutRakhi = products.filter(
     (product) => product.categorySlug !== "rakhi-hampers" && !isRakhiRelatedProduct(product)
   );
-  // Homepage rows stay on the primary category. Additional-category matches belong on the category page.
-  return withoutRakhi.filter((product) => product.categorySlug === slug);
+  return withoutRakhi.filter(
+    (product) =>
+      product.categorySlug === slug ||
+      (isMenuCategoryFillSlug(slug) && (product.additionalCategorySlugs ?? []).includes(slug))
+  );
 }
 
 /** Same eight products the homepage row already showed from the full loaded list. */

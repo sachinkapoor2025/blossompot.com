@@ -347,7 +347,10 @@ export function ScheduleDeliveryPicker({
                               disabled={disabled}
                               title={reason}
                               aria-label={reason ? `${formatLong(cell.ymd)}. ${reason}` : formatLong(cell.ymd)}
-                              onClick={() => onChange(cell.ymd)}
+                              onClick={() => {
+                                onChange(cell.ymd);
+                                setOpen(false);
+                              }}
                               className={`h-9 rounded-full text-sm ${
                                 selected
                                   ? "bg-primary font-semibold text-white"

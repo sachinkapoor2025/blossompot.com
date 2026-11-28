@@ -25,6 +25,7 @@ import {
   seoArticleInlineLinks,
 } from "@/lib/content/page-inline-links";
 import { locationPublicPath } from "@/lib/content/seo-data";
+import { categoryLocationHref } from "@/lib/location-seo-urls";
 import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
 import {
   MAX_INLINE_LINKS,
@@ -69,6 +70,11 @@ const STATIC = new Set([
 ]);
 
 const categoryPaths = new Set(Object.values(CATEGORY_PUBLIC_SLUG).map((slug) => `/${slug}`));
+const locationCategoryPaths = new Set(
+  (["US", "GB", "CA", "AU", "AE", "IN"] as const).flatMap((iso) =>
+    Object.keys(CATEGORY_PUBLIC_SLUG).map((slug) => categoryLocationHref(slug, iso))
+  )
+);
 const geoPaths = new Set(publishedGeoLocations().map((geo) => locationPublicPath(geo.slug)));
 const intlPaths = new Set(publishedInternationalLocations().map((loc) => internationalPath(loc)));
 const blogSlugs = new Set(blogPosts.map((post) => post.slug));
@@ -77,7 +83,7 @@ const flowerHubs = new Set(flowerGuideNav.map((item) => item.href));
 
 function isLiveInternalPath(href: string): boolean {
   const path = normalizeInternalPath(href);
-  if (STATIC.has(path) || categoryPaths.has(path) || geoPaths.has(path) || intlPaths.has(path)) return true;
+  if (STATIC.has(path) || categoryPaths.has(path) || locationCategoryPaths.has(path) || geoPaths.has(path) || intlPaths.has(path)) return true;
   if (path.startsWith("/blog/")) return blogSlugs.has(path.slice("/blog/".length));
   if (occasionPaths.has(path)) return true;
   if (flowerHubs.has(path)) return true;
@@ -119,6 +125,29 @@ describe("planInlineLinks", () => {
     assert.equal(matches.some((match) => match.phrase === "cakes"), true);
     assert.equal(matches.some((match) => match.href === "/gift-hampers"), true);
     assert.equal(matches.length, 5);
+  });
+
+  it("links the homepage phrases marked for internal links", () => {
+    const text = [
+      "reliable flower delivery to USA.",
+      "convenient cake delivery to USA.",
+      "Our gift hampers delivery to USA is perfect",
+      "Explore our birthday gifts to USA collection",
+      "Our anniversary gifts to USA help you",
+      "Explore our Valentine’s Day gifts delivery to USA collection",
+    ].join(" ");
+    const matches = planInlineLinks(text, storefrontPageNameLinks, { allOccurrences: true });
+    assert.deepEqual(
+      matches.map((match) => [match.phrase, match.href]),
+      [
+        ["flower delivery to USA", "/flowers-to-usa"],
+        ["cake delivery to USA", "/cakes-to-usa"],
+        ["gift hampers delivery to USA", "/hampers-to-usa"],
+        ["birthday gifts to USA", "/birthday-gifts-to-usa"],
+        ["anniversary gifts to USA", "/anniversary-gifts-to-usa"],
+        ["Valentine’s Day gifts delivery to USA", "/valentines-day-gifts-to-usa"],
+      ]
+    );
   });
 
   it("links every page-name occurrence to its shop page", () => {
@@ -273,6 +302,44 @@ describe("configured contextual links", () => {
       }
     }
     assert.deepEqual(thinGeo, []);
+  });
+
+  it("links the Christmas and New Year phrases marked in the page content", () => {
+    function body(page: CountrySeoPage): string {
+      const article = countrySeoContent("US", page);
+      return [
+        ...article.intro,
+        ...article.sections.flatMap((section) => [
+          ...section.paragraphs,
+          ...(section.items ?? []).map((item) => item.text),
+          ...(section.paragraphsAfter ?? []),
+        ]),
+        ...article.faqs.map((item) => `${item.q} ${item.a}`),
+      ].join("\n");
+    }
+    function linked(page: CountrySeoPage, currentPath: string) {
+      return planInlineLinks(body(page), [...(seoArticleInlineLinks[page] ?? []), ...storefrontPageNameLinks], {
+        allOccurrences: true,
+        currentPath,
+      });
+    }
+    function hrefFor(matches: { phrase: string; href: string }[], phrase: string): string | undefined {
+      return matches.find((match) => match.phrase.toLowerCase() === phrase.toLowerCase())?.href;
+    }
+
+    const christmas = linked("christmas", "/christmas-gifts-to-usa");
+    assert.equal(hrefFor(christmas, "gift hampers to USA"), "/hampers-to-usa");
+    assert.equal(hrefFor(christmas, "flower bouquet for the USA"), "/bouquets-to-usa");
+    assert.equal(hrefFor(christmas, "cakes to USA"), "/cakes-to-usa");
+    assert.equal(hrefFor(christmas, "send flowers to USA"), "/flowers-to-usa");
+    assert.equal(hrefFor(christmas, "new year gifts to USA"), "/new-year-gifts-to-usa");
+
+    const newYear = linked("new-year", "/new-year-gifts-to-usa");
+    assert.equal(hrefFor(newYear, "gift hampers to USA"), "/hampers-to-usa");
+    assert.equal(hrefFor(newYear, "flower bouquet to USA"), "/bouquets-to-usa");
+    assert.equal(hrefFor(newYear, "cakes to USA"), "/cakes-to-usa");
+    assert.equal(hrefFor(newYear, "send flowers to USA"), "/flowers-to-usa");
+    assert.equal(hrefFor(newYear, "Christmas gifts to USA"), "/christmas-gifts-to-usa");
   });
 
   it("caps product explore-more links at five live destinations", () => {

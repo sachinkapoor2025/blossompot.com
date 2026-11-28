@@ -105,13 +105,20 @@ describe("menu category product matching", () => {
     assert.equal(productFitsMenuCategory(gift("birthday-gifts", "Birthday Strawberry Funfetti Cake"), "birthday-gifts"), false);
   });
 
-  it("leaves an explicit occasion assignment unchanged", () => {
+  it("lists one product on every checked occasion and leaves the others alone", () => {
     const assigned = {
-      ...gift("flower-bouquets", "Love in Full Bloom"),
-      additionalCategorySlugs: ["anniversary-gifts"],
+      ...gift("flowers", "Festive Floral Garden with Birthday Balloon Regular"),
+      additionalCategorySlugs: ["anniversary-gifts", "valentines-day-gifts", "christmas"],
     };
-    assert.equal(productFitsMenuCategory(assigned, "valentines-day-gifts"), false);
-    assert.equal(productFitsMenuCategory(assigned, "anniversary-gifts"), false);
-    assert.equal(productFitsMenuCategory(gift("flower-bouquets", "Love in Full Bloom"), "valentines-day-gifts"), true);
+    assert.equal(productFitsMenuCategory(assigned, "anniversary-gifts"), true);
+    assert.equal(productFitsMenuCategory(assigned, "valentines-day-gifts"), true);
+    assert.equal(productFitsMenuCategory(assigned, "christmas"), true);
+    assert.equal(productFitsMenuCategory(assigned, "birthday-gifts"), false);
+    assert.equal(productFitsMenuCategory(assigned, "new-year"), false);
+    assert.equal(productFitsMenuCategory(assigned, "gift-hampers"), false);
+    assert.equal(
+      productFitsMenuCategory(gift("flowers", "Festive Floral Garden with Birthday Balloon Regular"), "birthday-gifts"),
+      true
+    );
   });
 });

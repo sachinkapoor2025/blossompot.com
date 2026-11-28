@@ -4,7 +4,9 @@ import {
   usaBouquets,
   usaCakes,
   usaFlowers,
+  usaChristmas,
   usaHampers,
+  usaNewYear,
   usaValentinesGifts,
 } from "./usa-page-copy";
 
@@ -24,6 +26,8 @@ export type CountrySeoPage =
   | "anniversary-gifts"
   | "valentines-day-gifts"
   | "hampers"
+  | "christmas"
+  | "new-year"
   | "combos";
 
 export type SeoLink = { label: string; href: string };
@@ -599,6 +603,8 @@ const approvedSeo: Record<CountrySeoPage, Record<string, CountrySeoContent>> = {
   "anniversary-gifts": { US: usaAnniversaryGifts },
   "valentines-day-gifts": { US: usaValentinesGifts },
   hampers: { US: usaHampers },
+  christmas: { US: usaChristmas },
+  "new-year": { US: usaNewYear },
   combos: { US: usaCombos },
 };
 
