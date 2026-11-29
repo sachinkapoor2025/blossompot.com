@@ -146,7 +146,6 @@ export const CATEGORY_LOCATION_STEM: Record<string, string> = {
   "wedding-gifts": "wedding-gifts",
   "personalized-gifts": "personalized-gifts",
   "gift-hampers": "hampers",
-  plants: "plants",
   "same-day-gifts": "same-day-delivery",
   "celebration-gifts": "celebration-gifts",
 };

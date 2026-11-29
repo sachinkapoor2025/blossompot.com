@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { storefrontPageNameLinks } from "@/lib/content/page-inline-links";
 import {
+  normalizeInternalPath,
   phraseKey,
   planInlineLinks,
   type InlineLinkOptions,
@@ -19,14 +21,33 @@ export type { InlineLinkOptions, PhraseLink, PlannedInlineLink } from "@/lib/inl
 
 export const standardInlineLinkClass = "text-nav hover:underline";
 
+function withPageNameLinks(links: readonly PhraseLink[]): PhraseLink[] {
+  const seen = new Set<string>();
+  const merged: PhraseLink[] = [];
+  for (const link of [...links, ...storefrontPageNameLinks]) {
+    const key = `${phraseKey(link.phrase)}|${normalizeInternalPath(link.href)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(link);
+  }
+  return merged;
+}
+
 export function applyInlineLinks(
   text: string,
   links: readonly PhraseLink[],
-  options?: InlineLinkOptions
+  options?: InlineLinkOptions & { pageNames?: boolean }
 ): ReactNode {
   const used = options?.usedHrefs ?? new Set<string>();
   const usedPhrases = options?.usedPhrases ?? new Set<string>();
-  const matches = planInlineLinks(text, links, { ...options, usedHrefs: used, usedPhrases });
+  const { pageNames, ...planOptions } = options ?? {};
+  const source = pageNames === false ? links : withPageNameLinks(links);
+  const matches = planInlineLinks(text, source, {
+    ...planOptions,
+    usedHrefs: used,
+    usedPhrases,
+    allOccurrences: options?.allOccurrences ?? true,
+  });
   if (matches.length === 0) return text;
 
   const parts: ReactNode[] = [];
@@ -44,6 +65,27 @@ export function applyInlineLinks(
   });
   if (cursor < text.length) parts.push(text.slice(cursor));
   return parts.length === 1 ? parts[0] : <>{parts}</>;
+}
+
+/** Turns shop and occasion names in sanitized HTML into internal links. Leaves existing tags alone. */
+export function linkPageNamesInHtml(html: string, currentPath?: string): string {
+  return html.replace(/>([^<]+)</g, (_full, text: string) => `>${splicePageNameAnchors(text, currentPath)}<`);
+}
+
+function splicePageNameAnchors(text: string, currentPath?: string): string {
+  const matches = planInlineLinks(text, [...storefrontPageNameLinks], {
+    allOccurrences: true,
+    currentPath,
+  });
+  if (matches.length === 0) return text;
+  let cursor = 0;
+  let out = "";
+  for (const match of matches) {
+    out += text.slice(cursor, match.start);
+    out += `<a href="${match.href}" class="${standardInlineLinkClass}">${text.slice(match.start, match.end)}</a>`;
+    cursor = match.end;
+  }
+  return out + text.slice(cursor);
 }
 
 /** @deprecated Prefer applyInlineLinks with shared usedHrefs. */

@@ -68,12 +68,6 @@ const TILES: { slug: string; label: string; fallback: string; alt: string }[] = 
     alt: "Curated gift hamper",
   },
   {
-    slug: "plants",
-    label: "Plants",
-    fallback: editorialCdnUrl("tile-plants.jpg"),
-    alt: "Indoor gift plant",
-  },
-  {
     slug: "personalized-gifts",
     label: "Personalized",
     fallback: editorialCdnUrl("tile-personalized.jpg"),

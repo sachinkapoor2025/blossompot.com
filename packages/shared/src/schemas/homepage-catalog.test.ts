@@ -21,10 +21,11 @@ function sampleCatalog(overrides?: Partial<{ giftCount: number; image: string; s
 }
 
 describe("homepage catalog schema", () => {
-  it("accepts the 13-tile homepage record", () => {
+  it("accepts the homepage record without a plants tile", () => {
     const parsed = homepageCatalogDataSchema.parse(sampleCatalog());
     assert.equal(parsed.tiles.length, HOMEPAGE_TILE_IDENTITY.length);
-    assert.equal(parsed.tiles[9].href, "/plants");
+    assert.equal(parsed.tiles.some((tile) => tile.slug === "plants" || tile.href === "/plants"), false);
+    assert.equal(parsed.tiles[9].href, "/personalized-gifts");
     assert.equal(parsed.giftCount, 400);
   });
 

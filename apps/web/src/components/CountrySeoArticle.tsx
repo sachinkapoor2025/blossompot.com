@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ReadMore } from "@/components/ReadMore";
-import { countrySeoHrefs, type CountrySeoContent, type SeoSection } from "@/lib/content/country-seo-registry";
+import { type CountrySeoContent, type SeoSection } from "@/lib/content/country-seo-registry";
 import { seoArticleInlineLinks } from "@/lib/content/page-inline-links";
-import { applyInlineLinks, normalizeInternalPath } from "@/lib/inline-links";
+import { applyInlineLinks } from "@/lib/inline-links";
 import type { SeoLink } from "@/lib/content/country-seo-registry";
 
 function ArticleRemainder({
@@ -71,10 +71,10 @@ export function CountrySeoArticle({
 }) {
   const Heading = headingLevel;
   const inlineLinks = seoArticleInlineLinks[article.page] ?? [];
+  const phraseLinksOnly = article.page === "home";
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
-  const blockedHrefs = new Set(countrySeoHrefs(article).map((href) => normalizeInternalPath(href)));
-  const linkOpts = { usedHrefs, usedPhrases, blockedHrefs, currentPath };
+  const linkOpts = { usedHrefs, usedPhrases, currentPath, pageNames: phraseLinksOnly ? false : undefined };
   const linked = (paragraph: string) => applyInlineLinks(paragraph, inlineLinks, linkOpts);
   const stepSeparator = article.stepSeparator ?? " — ";
   const previewParagraphCount = 3;
@@ -118,15 +118,17 @@ export function CountrySeoArticle({
           {section.items.map((item) => (
             <div key={item.title}>
               <h3 className="font-display font-semibold text-primary">
-                {item.href ? (
+                {item.href && !phraseLinksOnly ? (
                   <Link href={item.href} className="hover:underline">
                     {item.title}
                   </Link>
+                ) : phraseLinksOnly ? (
+                  linked(item.title)
                 ) : (
                   item.title
                 )}
               </h3>
-              {item.text ? <p>{item.text}</p> : null}
+              {item.text ? <p>{linked(item.text)}</p> : null}
             </div>
           ))}
         </div>
@@ -157,7 +159,11 @@ export function CountrySeoArticle({
         <h2 className={`font-display text-xl font-semibold text-primary mb-6${centerFaq ? " text-center" : ""}`}>
           {article.faqHeading ?? "Frequently asked questions"}
         </h2>
-        <FaqAccordion items={article.faqs} />
+        <FaqAccordion
+          items={article.faqs}
+          links={phraseLinksOnly ? inlineLinks : []}
+          pageNames={!phraseLinksOnly}
+        />
       </section>
     ) : null;
 
@@ -218,7 +224,7 @@ export function CountrySeoArticle({
                         {stepSeparator}
                       </>
                     ) : null}
-                    {step.text}
+                    {linked(step.text)}
                   </li>
                 ))}
               </ol>

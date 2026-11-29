@@ -690,3 +690,266 @@ export const usaHampers = article("hampers", {
     { q: "Can I include a personal message with a gift hamper?", a: "Where the gift message option is available, you can add a personal note to make your surprise more meaningful." },
   ],
 });
+
+export const usaChristmas = article("christmas", {
+  title:
+    "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
+  description:
+    "Send Christmas gifts to USA with BlossomPot. Surprise parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats.",
+  heading: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+  intro: [
+    "Christmas is the season when everyone wants to be home, and when the miles between family feel the longest. A thoughtful present can close some of that distance. With BlossomPot, you can send Christmas gifts to USA and surprise your parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats that arrive with your best wishes.",
+    "Whether you are looking for a Christmas hamper for the whole family or a smaller festive gift box for a friend, you can browse the options online, enter the recipient's US address and review the delivery details before you pay. It is a simple way to send a holiday gift to family in USA, even if you are celebrating in India or another country this year.",
+  ],
+  sections: [
+    {
+      heading: "Explore Christmas Gift Ideas for Delivery in the USA",
+      paragraphs: ["The best Christmas gifts mix warmth, flavour and a little surprise. Here are some ideas to browse:"],
+      items: points([
+        {
+          title: "Christmas hampers and holiday gift baskets",
+          text: "A basket of chocolates, snacks and gourmet treats is easy to share around the table. Many people pick one from our range of gift hampers to USA because it suits a whole household.",
+        },
+        {
+          title: "Christmas gift boxes",
+          text: "A neatly packed Christmas gift box works well for friends, neighbours and colleagues when you want something compact and personal.",
+        },
+        {
+          title: "Christmas flower gifts",
+          text: "Red roses, white blooms and seasonal flowers bring colour to a winter home. You can look at a flower bouquet for the USA in festive shades.",
+        },
+        {
+          title: "Christmas sweets delivery",
+          text: "Chocolates, cookies and sweet boxes are a classic part of the season, and they keep the celebration going after the main meal.",
+        },
+        {
+          title: "Festive cakes",
+          text: "A rich cake makes the dessert table complete, and there are plenty of cakes to USA, from chocolate and red velvet to a classic fruit cake.",
+        },
+        {
+          title: "Christmas surprise packages and festive gift bundles",
+          text: "If you cannot choose one gift, a surprise package or a bundle that combines treats, flowers and a cake feels generous without extra planning.",
+        },
+        {
+          title: "Holiday treats boxes",
+          text: "Small boxes of sweets and snacks are ideal for sharing at the office or at a family gathering.",
+        },
+      ]),
+      paragraphsAfter: ["Product availability changes with the season, so check each product page for the current options."],
+    },
+    {
+      heading: "Christmas Gifts for Family, Friends and Colleagues",
+      paragraphs: ["Every relationship has its own kind of Christmas gift. Use these ideas as a starting point."],
+      items: points([
+        {
+          title: "Christmas Gifts for Family",
+          text: "For parents, grandparents and siblings, think about something the whole household can enjoy together: a hamper, a cake or a bouquet for the dining table. Christmas gifts for family work best when they are easy to share, and a handwritten-style message makes them feel personal.",
+        },
+        {
+          title: "Christmas Gifts for Friends",
+          text: "Friends often appreciate something a little lighter and more playful, such as a box of chocolates, a sweet hamper or flowers. Christmas gifts for friends are also a lovely way to stay in touch when you have not seen each other all year.",
+        },
+        {
+          title: "Christmas Gifts for Colleagues and Clients",
+          text: "A festive hamper or a box of treats is a thoughtful way to thank coworkers, team members and clients at the end of the year. Choose something that is easy to share in an office and does not depend on personal taste.",
+        },
+      ]),
+    },
+    {
+      heading: "Christmas Flowers and Festive Bouquets",
+      paragraphs: [
+        "Flowers are a gentle way to bring the season into a home. Red roses suit the colours of Christmas, white flowers feel calm and wintry, and a mixed bouquet adds warmth to a living room. If you want a larger range of blooms, you can also send flowers to USA and pair them with a cake or hamper for a fuller surprise.",
+      ],
+    },
+    {
+      heading: "How to Send Christmas Gifts to USA",
+      paragraphs: ["Here is how a Christmas order works on BlossomPot:"],
+      items: points([
+        { title: "Browse the collection", text: "Explore hampers, gift boxes, flowers, cakes and sweets." },
+        { title: "Choose your gift", text: "Pick something that suits the person and the size of the celebration." },
+        { title: "Enter the delivery address", text: "Add the recipient's complete US address, ZIP code and phone number." },
+        { title: "Write a festive message", text: "Add a personal greeting where the option is available." },
+        { title: "Review and pay", text: "Check the delivery details shown for your address, then complete the payment." },
+      ]),
+    },
+    {
+      heading: "Order Early for Christmas Delivery",
+      paragraphs: [
+        "The weeks before Christmas are one of the busiest gifting periods of the year. Delivery timelines depend on the product and the recipient's address, so it is wise to order as early as you can and check the delivery information at checkout. If you are planning to continue the celebration into January, you can also look at new year gifts to USA and place both orders together.",
+      ],
+    },
+    {
+      heading: "Why Choose BlossomPot to Send Christmas Gifts to USA?",
+      paragraphs: [
+        "A range of hampers, gift boxes, flowers, cakes and sweets to browse.",
+        "Gifts for family, friends, colleagues and clients.",
+        "Easy pairing of flowers, cakes and hampers for a bigger surprise.",
+        "Convenient online ordering from India and other countries.",
+        "Secure online payment facilities.",
+        "Delivery availability shown for the address you enter.",
+      ],
+    },
+  ],
+  faqHeading: "Frequently Asked Questions",
+  faqs: [
+    {
+      q: "What are the best Christmas gifts to send to the USA?",
+      a: "Popular choices include gift hampers, chocolates and sweets, festive cakes, flowers and gift boxes. Pick something that matches the person's taste and the size of the celebration.",
+    },
+    {
+      q: "Can I send Christmas gifts to USA from India?",
+      a: "Yes. Browse BlossomPot from India or another country, choose a gift and enter the recipient's US address at checkout. Delivery options depend on the product and the address.",
+    },
+    {
+      q: "Can I send a holiday gift to my family in the USA while I am abroad?",
+      a: "Yes. Enter your family member's name, full address and phone number, add a message if you like, and review the delivery details before you pay.",
+    },
+    {
+      q: "What is a good Christmas gift for friends?",
+      a: "A box of chocolates, a sweet hamper or a bouquet are all easy, cheerful options that most people enjoy.",
+    },
+    {
+      q: "Can I send Christmas gifts to colleagues or clients in the USA?",
+      a: "Yes. A festive hamper or treats box is a thoughtful end-of-year gift. Check product availability and enter each recipient's address separately.",
+    },
+    {
+      q: "Can I combine flowers, a cake and a hamper in one surprise?",
+      a: "You can explore flowers, cakes and hampers on BlossomPot and pair them for a bigger surprise. Check each product's details to see which combinations are available.",
+    },
+    {
+      q: "How early should I order Christmas gifts for delivery in the USA?",
+      a: "Order as early as you can, because Christmas is a busy period. Delivery timelines vary by product and address, so review the options shown at checkout.",
+    },
+    {
+      q: "Can I add a Christmas message to my gift?",
+      a: "Where the option is available, you can add a short greeting to the order so the recipient knows who it is from.",
+    },
+  ],
+});
+
+export const usaNewYear = article("new-year", {
+  title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
+  description:
+    "Send New Year gifts to USA with BlossomPot. Surprise family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats.",
+  heading: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+  intro: [
+    "A new year is a chance to begin again, and to remind the people you love that they are part of your plans. With BlossomPot, you can send New Year gifts to USA and surprise your family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats that carry your best wishes across the miles.",
+    "Whether you want a New Year gift hamper for a family celebration or a bouquet to say Happy New Year to a friend, you can browse online, enter the recipient's US address and review the delivery details before you order. If you are in India or another country, it is an easy way to take part in their celebration without being there.",
+  ],
+  sections: [
+    {
+      heading: "Explore New Year Gift Ideas for Delivery in the USA",
+      paragraphs: ["New Year gifts are about celebration and fresh beginnings. Here are some ideas to explore:"],
+      items: points([
+        {
+          title: "New Year gift hampers",
+          text: "Chocolates, snacks and gourmet treats in one basket suit a family gathering or a party at home. Many buyers look through our gift hampers to USA for this reason.",
+        },
+        {
+          title: "New Year flowers",
+          text: "Fresh blooms bring a bright start to the year. A flower bouquet to USA in warm or white shades suits a welcome-the-year message.",
+        },
+        {
+          title: "New Year cakes",
+          text: "A cake is the centrepiece of many midnight toasts and family dinners. You can browse a range of cakes to USA in chocolate, red velvet, vanilla and other flavours.",
+        },
+        {
+          title: "New Year sweets and chocolates",
+          text: "A box of chocolates or sweets is an easy, cheerful gift for almost anyone.",
+        },
+        {
+          title: "New Year gift boxes and surprise gifts",
+          text: "A gift box or surprise package is handy when you want to send several treats together.",
+        },
+        {
+          title: "New Year celebration gifts",
+          text: "Bundles that combine flowers, a cake and treats feel like a complete celebration in a single delivery.",
+        },
+      ]),
+      paragraphsAfter: ["Availability changes during the festive season, so check each product page for the latest options."],
+    },
+    {
+      heading: "New Year Gifts for Family, Friends, Colleagues and Clients",
+      paragraphs: [],
+      items: points([
+        {
+          title: "New Year Gifts for Family",
+          text: "Parents, grandparents and siblings often prefer a gift that brings everyone together, such as a hamper, a cake or a bouquet for the table. A short, heartfelt message makes the surprise feel personal.",
+        },
+        {
+          title: "New Year Gifts for Friends",
+          text: "Friends love something light and fun. Chocolates, a sweet hamper or flowers are lovely ways to begin the year together, even if you are in different countries.",
+        },
+        {
+          title: "New Year Gifts for Colleagues and Clients",
+          text: "A hamper or a treats box is a considerate way to thank colleagues and business partners at the start of the year. Pick something easy to share in an office and suitable for different tastes.",
+        },
+      ]),
+    },
+    {
+      heading: "Say Happy New Year with Flowers",
+      paragraphs: [
+        "Flowers are one of the most direct ways to wish someone well. A cheerful mixed bouquet works for friends and family, while elegant roses suit a partner or a special person. You can also send flowers to USA with a cake or hamper to turn a simple greeting into a celebration.",
+      ],
+    },
+    {
+      heading: "How to Send New Year Gifts to USA",
+      paragraphs: [],
+      items: points([
+        { title: "Browse the collection", text: "Look through hampers, flowers, cakes, sweets and gift boxes." },
+        { title: "Choose your gift", text: "Select something that suits the person and the occasion." },
+        { title: "Enter the delivery address", text: "Add the recipient's complete US address, ZIP code and phone number." },
+        { title: "Add a New Year message", text: "Include a personal greeting where the option is available." },
+        { title: "Review and pay", text: "Check the delivery information shown for your address, then complete the payment." },
+      ]),
+    },
+    {
+      heading: "Plan Ahead for New Year Delivery",
+      paragraphs: [
+        "The end of December is a busy time for deliveries. Timelines depend on the product and the address, so order early and review the delivery details at checkout. If you also want to send something for the holidays, you can explore Christmas gifts to USA and organise both orders at once.",
+      ],
+    },
+    {
+      heading: "Why Choose BlossomPot to Send New Year Gifts to USA?",
+      paragraphs: [
+        "Hampers, flowers, cakes, sweets and gift boxes in one place.",
+        "Gifts for family, friends, colleagues and clients.",
+        "Easy pairing of flowers, cakes and hampers.",
+        "Convenient online ordering from India and other countries.",
+        "Secure online payment facilities.",
+        "Delivery availability shown for the address you enter.",
+      ],
+    },
+  ],
+  faqHeading: "Frequently Asked Questions",
+  faqs: [
+    {
+      q: "What are good New Year gifts to send to the USA?",
+      a: "Gift hampers, flowers, cakes, chocolates and gift boxes are popular choices. Choose according to the recipient's taste and the kind of celebration they are planning.",
+    },
+    {
+      q: "Can I send New Year gifts to USA from India?",
+      a: "Yes. Browse BlossomPot from India or another country, select a gift and enter the recipient's US address during checkout. Delivery options depend on the product and address.",
+    },
+    {
+      q: "Can I send a New Year cake to someone in the USA?",
+      a: "You can explore cakes in a range of flavours and enter the recipient's address to check availability. Review the product details and delivery information before you order.",
+    },
+    {
+      q: "What New Year gift is suitable for colleagues and clients?",
+      a: "A hamper or a treats box is a thoughtful, easy-to-share option. Check product availability and enter each recipient's address separately.",
+    },
+    {
+      q: "Can I send flowers for New Year?",
+      a: "Yes. You can explore bouquets and roses, and pair them with a cake or hamper if you wish. Check the product page for what is currently available.",
+    },
+    {
+      q: "Can I add a Happy New Year message to my gift?",
+      a: "Where the option is available, you can add a short greeting to your order.",
+    },
+    {
+      q: "How early should I order New Year gifts for delivery in the USA?",
+      a: "It is best to order early because the festive season is busy. Delivery timelines vary by product and address, so check the details shown at checkout.",
+    },
+  ],
+});

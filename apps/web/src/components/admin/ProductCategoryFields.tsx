@@ -67,7 +67,7 @@ export function ProductCategoryFields({
           </div>
         )}
         <p className="mt-2 text-xs text-slate-500">
-          The primary category is stored separately and is not repeated here.
+          The product stays on its primary category page. Each box you check also lists it on that page. You can check more than one.
         </p>
       </fieldset>
     </>

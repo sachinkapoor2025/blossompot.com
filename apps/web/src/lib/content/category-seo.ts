@@ -34,16 +34,17 @@ export const categoryPageSeo: Record<
     h1: "Anniversary Gifts",
   },
   christmas: {
-    title: "Send Christmas Gifts to USA | BlossomPot",
+    title:
+      "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
     description:
-      "Send Christmas gifts to the USA with BlossomPot. Choose a gift and check delivery availability for the recipient’s address at checkout.",
-    h1: "Send Christmas Gifts to USA",
+      "Send Christmas gifts to USA with BlossomPot. Surprise parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats.",
+    h1: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
   },
   "new-year": {
-    title: "Send New Year Gifts to USA | BlossomPot",
+    title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
     description:
-      "Send New Year gifts to the USA with BlossomPot. Choose a gift and check delivery availability for the recipient’s address at checkout.",
-    h1: "Send New Year Gifts to USA",
+      "Send New Year gifts to USA with BlossomPot. Surprise family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats.",
+    h1: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
   },
   "valentines-day-gifts": {
     title: "Shop Valentine’s Day Gifts | BlossomPot",

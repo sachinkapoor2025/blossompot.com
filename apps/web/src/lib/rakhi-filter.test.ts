@@ -48,6 +48,37 @@ describe("storefront rakhi filter", () => {
     assert.equal(storefrontSkipsRakhiCategory("single-rakhi"), true);
     assert.equal(storefrontSkipsRakhiCategory("bhaiya-bhabhi-rakhi"), true);
     assert.equal(storefrontSkipsRakhiCategory("flowers"), false);
+    assert.equal(storefrontSkipsRakhiCategory("plants"), true);
+  });
+
+  it("hides plant listings and Indian sweets that do not say rakhi", () => {
+    assert.equal(
+      isRakhiRelatedProduct({
+        name: "Peace Lily Plant",
+        slug: "peace-lily-plant",
+        categorySlug: "plants",
+        vendorSlug: "blossompot",
+      }),
+      true
+    );
+    assert.equal(
+      isRakhiRelatedProduct({
+        name: "Kaju Katli 340 Gms",
+        slug: "kaju-katli-340-gms",
+        categorySlug: "gift-hampers",
+        vendorSlug: "fnp",
+      }),
+      true
+    );
+    assert.equal(
+      isRakhiRelatedProduct({
+        name: "Classic Red Rose Bouquet",
+        slug: "classic-red-rose-bouquet",
+        categorySlug: "flowers",
+        vendorSlug: "blossompot",
+      }),
+      false
+    );
   });
 
   it("keeps Orange County hampers on the shop page when home sections omit rakhi-hampers", () => {

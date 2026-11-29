@@ -12,9 +12,11 @@ export function isRakhiRelatedCategorySlug(slug: string | null | undefined): boo
   return isRakhiRelatedText(slug);
 }
 
-/** Rakhi category pages stay hidden, except the Orange County hamper catalog. */
+/** Rakhi category pages stay hidden, except the Orange County hamper catalog. Plants are hidden too. */
 export function storefrontSkipsRakhiCategory(category: string | null | undefined): boolean {
-  if ((category ?? "").trim() === ORANGE_COUNTY_CATEGORY) return false;
+  const slug = (category ?? "").trim();
+  if (slug === ORANGE_COUNTY_CATEGORY) return false;
+  if (slug === "plants") return true;
   return isRakhiRelatedCategorySlug(category);
 }
 

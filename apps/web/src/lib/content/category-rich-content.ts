@@ -38,11 +38,10 @@ function relatedExcept(slug: string) {
     "birthday-gifts": ["cakes", "flowers", "gift-hampers", "flower-bouquets"],
     "anniversary-gifts": ["flowers", "flower-bouquets", "cakes", "gift-hampers"],
     "valentines-day-gifts": ["flower-bouquets", "flowers", "anniversary-gifts", "gift-hampers"],
-    "mothers-day-gifts": ["flowers", "plants", "flower-bouquets", "gift-hampers"],
+    "mothers-day-gifts": ["flowers", "cakes", "flower-bouquets", "gift-hampers"],
     "wedding-gifts": ["flowers", "gift-hampers", "cakes", "anniversary-gifts"],
     "personalized-gifts": ["gift-hampers", "birthday-gifts", "flowers", "anniversary-gifts"],
     "gift-hampers": ["birthday-gifts", "cakes", "flowers", "corporate-gifting"],
-    plants: ["mothers-day-gifts", "flowers", "celebration-gifts", "gift-hampers"],
     "celebration-gifts": ["gift-hampers", "birthday-gifts", "flowers", "cakes"],
   };
 

@@ -1,5 +1,55 @@
 ﻿import { categoryHref } from "@/lib/category-urls";
 
+/**
+ * Shop and occasion page names. Body copy on every page turns these words into links.
+ * Longer phrases are listed first so "New Year" is not left as plain text beside "Year".
+ */
+export const storefrontPageNameLinks = [
+  { phrase: "Valentine's Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+  { phrase: "Valentine’s Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+  { phrase: "gift hampers delivery to USA", href: "/hampers-to-usa" },
+  { phrase: "flower delivery to USA", href: "/flowers-to-usa" },
+  { phrase: "cake delivery to USA", href: "/cakes-to-usa" },
+  { phrase: "birthday gifts to USA", href: "/birthday-gifts-to-usa" },
+  { phrase: "anniversary gifts to USA", href: "/anniversary-gifts-to-usa" },
+  { phrase: "flower bouquets", href: categoryHref("flower-bouquets") },
+  { phrase: "flower bouquet", href: categoryHref("flower-bouquets") },
+  { phrase: "gift hampers", href: categoryHref("gift-hampers") },
+  { phrase: "gift hamper", href: categoryHref("gift-hampers") },
+  { phrase: "Valentine's Day", href: categoryHref("valentines-day-gifts") },
+  { phrase: "Valentine’s Day", href: categoryHref("valentines-day-gifts") },
+  { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
+  { phrase: "Mother’s Day", href: categoryHref("mothers-day-gifts") },
+  { phrase: "New Year's", href: categoryHref("new-year") },
+  { phrase: "New Year’s", href: categoryHref("new-year") },
+  { phrase: "New Year", href: categoryHref("new-year") },
+  { phrase: "same-day delivery", href: categoryHref("same-day-gifts") },
+  { phrase: "same day delivery", href: categoryHref("same-day-gifts") },
+  { phrase: "personalized gifts", href: categoryHref("personalized-gifts") },
+  { phrase: "personalised gifts", href: categoryHref("personalized-gifts") },
+  { phrase: "celebration gifts", href: categoryHref("celebration-gifts") },
+  { phrase: "anniversaries", href: categoryHref("anniversary-gifts") },
+  { phrase: "anniversary", href: categoryHref("anniversary-gifts") },
+  { phrase: "birthdays", href: categoryHref("birthday-gifts") },
+  { phrase: "birthday", href: categoryHref("birthday-gifts") },
+  { phrase: "Christmas", href: categoryHref("christmas") },
+  { phrase: "Valentine's", href: categoryHref("valentines-day-gifts") },
+  { phrase: "Valentine’s", href: categoryHref("valentines-day-gifts") },
+  { phrase: "bouquets", href: categoryHref("flower-bouquets") },
+  { phrase: "bouquet", href: categoryHref("flower-bouquets") },
+  { phrase: "hampers", href: categoryHref("gift-hampers") },
+  { phrase: "hamper", href: categoryHref("gift-hampers") },
+  { phrase: "flowers", href: categoryHref("flowers") },
+  { phrase: "flower", href: categoryHref("flowers") },
+  { phrase: "cakes", href: categoryHref("cakes") },
+  { phrase: "cake", href: categoryHref("cakes") },
+  { phrase: "weddings", href: categoryHref("wedding-gifts") },
+  { phrase: "wedding", href: categoryHref("wedding-gifts") },
+  { phrase: "combos", href: "/combos" },
+  { phrase: "combo", href: "/combos" },
+  { phrase: "gifts", href: "/gifts" },
+] as const;
+
 /** Homepage SEO inline links for BlossomPot gifting copy. */
 export const homepageInlineLinks = [
   { phrase: "flower bouquets", href: categoryHref("flower-bouquets") },
@@ -50,7 +100,6 @@ export const categoryPageInlineLinks: Record<string, readonly { phrase: string; 
   ],
   "mothers-day-gifts": [
     { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "plants", href: categoryHref("plants") },
     { phrase: "bouquet", href: categoryHref("flower-bouquets") },
   ],
   "wedding-gifts": [
@@ -68,11 +117,6 @@ export const categoryPageInlineLinks: Record<string, readonly { phrase: string; 
     { phrase: "corporate-friendly", href: "/corporate-gifting" },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
-  ],
-  plants: [
-    { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
-    { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "gift", href: categoryHref("personalized-gifts") },
   ],
   "same-day-gifts": [
     { phrase: "flowers", href: categoryHref("flowers") },
@@ -216,17 +260,24 @@ export const marketingPageInlineLinks: Record<string, readonly { phrase: string;
 /** Keyword links inside approved country SEO articles. Existing buttons are blocked separately. */
 export const seoArticleInlineLinks: Record<string, readonly { phrase: string; href: string }[]> = {
   home: [
-    { phrase: "flower bouquets", href: categoryHref("flower-bouquets") },
-    { phrase: "Valentine’s Day", href: categoryHref("valentines-day-gifts") },
-    { phrase: "Valentine's Day", href: categoryHref("valentines-day-gifts") },
-    { phrase: "Mother’s Day", href: categoryHref("mothers-day-gifts") },
-    { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
-    { phrase: "gift hampers", href: categoryHref("gift-hampers") },
-    { phrase: "anniversaries", href: categoryHref("anniversary-gifts") },
-    { phrase: "birthdays", href: categoryHref("birthday-gifts") },
-    { phrase: "bouquets", href: categoryHref("flower-bouquets") },
-    { phrase: "cakes", href: categoryHref("cakes") },
-    { phrase: "gifts", href: "/gifts" },
+    { phrase: "Valentine's Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+    { phrase: "Valentine’s Day gifts delivery to USA", href: "/valentines-day-gifts-to-usa" },
+    { phrase: "Mother's Day gifts delivery to USA", href: "/mothers-day-gifts-to-usa" },
+    { phrase: "Mother’s Day gifts delivery to USA", href: "/mothers-day-gifts-to-usa" },
+    { phrase: "anniversary gifts delivery to USA", href: "/anniversary-gifts-to-usa" },
+    { phrase: "birthday gifts delivery to USA", href: "/birthday-gifts-to-usa" },
+    { phrase: "gift hampers delivery to USA", href: "/hampers-to-usa" },
+    { phrase: "gift hamper delivery to USA", href: "/hampers-to-usa" },
+    { phrase: "wedding gifts delivery to USA", href: "/wedding-gifts-to-usa" },
+    { phrase: "Valentine's Day gifts to USA", href: "/valentines-day-gifts-to-usa" },
+    { phrase: "Valentine’s Day gifts to USA", href: "/valentines-day-gifts-to-usa" },
+    { phrase: "Mother's Day gifts to USA", href: "/mothers-day-gifts-to-usa" },
+    { phrase: "Mother’s Day gifts to USA", href: "/mothers-day-gifts-to-usa" },
+    { phrase: "online flower delivery in USA", href: "/flowers-to-usa" },
+    { phrase: "flower delivery to USA", href: "/flowers-to-usa" },
+    { phrase: "cake delivery to USA", href: "/cakes-to-usa" },
+    { phrase: "birthday gifts to USA", href: "/birthday-gifts-to-usa" },
+    { phrase: "anniversary gifts to USA", href: "/anniversary-gifts-to-usa" },
   ],
   flowers: [
     { phrase: "birthday", href: categoryHref("birthday-gifts") },
@@ -292,6 +343,20 @@ export const seoArticleInlineLinks: Record<string, readonly { phrase: string; hr
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
   ],
+  christmas: [
+    { phrase: "flower bouquet for the USA", href: "/bouquets-to-usa" },
+    { phrase: "new year gifts to USA", href: "/new-year-gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "cakes to USA", href: "/cakes-to-usa" },
+  ],
+  "new-year": [
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "flower bouquet to USA", href: "/bouquets-to-usa" },
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "cakes to USA", href: "/cakes-to-usa" },
+  ],
 };
 
 export const cityPageInlineLinks = [
@@ -318,7 +383,6 @@ export const blogPageInlineLinks: Record<string, readonly { phrase: string; href
     { phrase: "bouquet", href: categoryHref("flower-bouquets") },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "roses", href: "/flower-guide/rose" },
-    { phrase: "plants", href: categoryHref("plants") },
   ],
   "rose-color-meanings-for-gifting": [
     { phrase: "Valentine's Day", href: categoryHref("valentines-day-gifts") },
@@ -425,7 +489,6 @@ export const blogPageInlineLinks: Record<string, readonly { phrase: string; href
   "mothers-day-flower-delivery-online": [
     { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
     { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "plants", href: categoryHref("plants") },
     { phrase: "bouquets", href: categoryHref("flower-bouquets") },
   ],
   "how-to-choose-a-gift-hamper-for-someone": [

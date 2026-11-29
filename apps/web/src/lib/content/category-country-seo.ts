@@ -15,6 +15,8 @@ const APPROVED_CATEGORY_PAGE: Partial<Record<string, CountrySeoPage>> = {
   "anniversary-gifts": "anniversary-gifts",
   "valentines-day-gifts": "valentines-day-gifts",
   "gift-hampers": "hampers",
+  christmas: "christmas",
+  "new-year": "new-year",
 };
 
 export type ResolvedCategorySeo = {

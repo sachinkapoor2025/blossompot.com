@@ -31,17 +31,17 @@ describe("category country SEO", () => {
 
   it("keeps neutral copy for a country category without approved content", () => {
     const flowers = resolveCategoryPageSeo("flowers", "/flowers-to-uk");
-    const plants = resolveCategoryPageSeo("plants", "/plants-to-usa");
+    const wedding = resolveCategoryPageSeo("wedding-gifts", "/wedding-gifts-to-usa");
     assert.equal(flowers.source, "neutral");
     assert.equal(flowers.article, null);
     assert.equal(flowers.h1, "Flowers for UK");
-    assert.equal(plants.source, "neutral");
-    assert.equal(plants.h1, "Plants for USA");
+    assert.equal(wedding.source, "neutral");
+    assert.equal(wedding.h1, "Wedding Gifts for USA");
     assertNeutral(`${flowers.title} ${flowers.description} ${flowers.h1}`);
-    assertNeutral(`${plants.title} ${plants.description} ${plants.h1}`);
+    assertNeutral(`${wedding.title} ${wedding.description} ${wedding.h1}`);
   });
 
-  it("uses distinct approved USA copy for the six category routes", () => {
+  it("uses distinct approved USA copy for the category routes", () => {
     const pages = [
       {
         slug: "flower-bouquets",
@@ -137,6 +137,39 @@ describe("category country SEO", () => {
         ],
         faqHeading: "Frequently Asked Questions – Gift Hampers to USA",
         faqs: 10,
+      },
+      {
+        slug: "christmas",
+        path: "/christmas-gifts-to-usa",
+        title:
+          "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
+        h1: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+        sections: [
+          "Explore Christmas Gift Ideas for Delivery in the USA",
+          "Christmas Gifts for Family, Friends and Colleagues",
+          "Christmas Flowers and Festive Bouquets",
+          "How to Send Christmas Gifts to USA",
+          "Order Early for Christmas Delivery",
+          "Why Choose BlossomPot to Send Christmas Gifts to USA?",
+        ],
+        faqHeading: "Frequently Asked Questions",
+        faqs: 8,
+      },
+      {
+        slug: "new-year",
+        path: "/new-year-gifts-to-usa",
+        title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
+        h1: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+        sections: [
+          "Explore New Year Gift Ideas for Delivery in the USA",
+          "New Year Gifts for Family, Friends, Colleagues and Clients",
+          "Say Happy New Year with Flowers",
+          "How to Send New Year Gifts to USA",
+          "Plan Ahead for New Year Delivery",
+          "Why Choose BlossomPot to Send New Year Gifts to USA?",
+        ],
+        faqHeading: "Frequently Asked Questions",
+        faqs: 7,
       },
     ] as const;
 

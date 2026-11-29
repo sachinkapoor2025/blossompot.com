@@ -261,37 +261,6 @@
       "updatedAt": "2026-08-14T06:43:25.000Z"
     },
     {
-      "slug": "orchid-elegance",
-      "name": "Orchid Elegance Plant Gift",
-      "description": "A graceful potted orchid presented as a lasting gift — elegant for desks, homes, and thank-you moments.",
-      "price": 59.99,
-      "compareAtPrice": 74.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=800&h=800&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&w=800&h=880&fit=crop&crop=entropy&q=80",
-        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&w=800&h=800&fit=crop&crop=edges&q=80",
-        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&w=840&h=800&fit=crop&crop=faces&q=80"
-      ],
-      "inventory": 100,
-      "tags": [
-        "orchid",
-        "plants",
-        "lasting"
-      ],
-      "published": true,
-      "seoTitle": "Orchid Elegance Plant Gift | BlossomPot USA Delivery",
-      "seoDescription": "A graceful potted orchid presented as a lasting gift — elegant for desks, homes, and thank-you moments.",
-      "ratingAggregate": {
-        "average": 4.8,
-        "count": 42
-      },
-      "unitsSold": 126,
-      "createdAt": "2026-08-14T06:43:25.000Z",
-      "updatedAt": "2026-08-14T06:43:25.000Z"
-    },
-    {
       "slug": "chocolate-truffle-cake",
       "name": "Chocolate Truffle Cake",
       "description": "Rich chocolate sponge layered with silky truffle cream. A crowd-pleasing celebration cake for birthdays.",
@@ -825,68 +794,6 @@
       "published": true,
       "seoTitle": "Same-Day Chocolate Cake | BlossomPot USA Delivery",
       "seoDescription": "Chocolate celebration cake with same-day delivery options in select metros.",
-      "ratingAggregate": {
-        "average": 4.8,
-        "count": 42
-      },
-      "unitsSold": 126,
-      "createdAt": "2026-08-14T06:43:25.000Z",
-      "updatedAt": "2026-08-14T06:43:25.000Z"
-    },
-    {
-      "slug": "peace-lily-plant",
-      "name": "Peace Lily Plant",
-      "description": "Easy-care peace lily in a stylish planter — a lasting green gift for homes and offices.",
-      "price": 39.99,
-      "compareAtPrice": 49.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=800&h=800&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&w=800&h=880&fit=crop&crop=entropy&q=80",
-        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&w=800&h=800&fit=crop&crop=edges&q=80",
-        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&w=840&h=800&fit=crop&crop=faces&q=80"
-      ],
-      "inventory": 100,
-      "tags": [
-        "plants",
-        "green",
-        "home"
-      ],
-      "published": true,
-      "seoTitle": "Peace Lily Plant | BlossomPot USA Delivery",
-      "seoDescription": "Easy-care peace lily in a stylish planter — a lasting green gift for homes and offices.",
-      "ratingAggregate": {
-        "average": 4.8,
-        "count": 42
-      },
-      "unitsSold": 126,
-      "createdAt": "2026-08-14T06:43:25.000Z",
-      "updatedAt": "2026-08-14T06:43:25.000Z"
-    },
-    {
-      "slug": "succulent-garden-gift",
-      "name": "Succulent Garden Gift",
-      "description": "Charming succulent arrangement for desks and windowsills — low maintenance, high smile factor.",
-      "price": 34.99,
-      "compareAtPrice": 44.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&w=800&h=800&fit=crop&q=80",
-        "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&w=800&h=880&fit=crop&crop=entropy&q=80",
-        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&w=800&h=800&fit=crop&crop=edges&q=80",
-        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&w=840&h=800&fit=crop&crop=faces&q=80"
-      ],
-      "inventory": 100,
-      "tags": [
-        "succulent",
-        "plants",
-        "gift"
-      ],
-      "published": true,
-      "seoTitle": "Succulent Garden Gift | BlossomPot USA Delivery",
-      "seoDescription": "Charming succulent arrangement for desks and windowsills — low maintenance, high smile factor.",
       "ratingAggregate": {
         "average": 4.8,
         "count": 42
@@ -2210,28 +2117,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "echeveria-in-gray-vase",
-      "name": "Echeveria in Gray Vase",
-      "description": "Send Echeveria in Gray Vase across the USA with BlossomPot.",
-      "price": 45.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183029/echeveria-in-gray-vase.jpg"
-      ],
-      "sku": "echeveria-in-gray-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/echeveria-in-gray-vase",
-      "seoTitle": "Echeveria in Gray Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Echeveria in Gray Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "mickey-mouse-chocolate-cake",
       "name": "Mickey Mouse Chocolate Cake",
       "description": "Send Mickey Mouse Chocolate Cake across the USA with BlossomPot.",
@@ -3401,50 +3286,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "dodha-barfi-n-milk-cake-gift",
-      "name": "Dodha Barfi N Milk Cake Gift",
-      "description": "Send Dodha Barfi N Milk Cake Gift across the USA with BlossomPot.",
-      "price": 63.99,
-      "currency": "USD",
-      "categorySlug": "cakes",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170924/dodha-barfi-n-milk-cake-gift.jpg"
-      ],
-      "sku": "dodha-barfi-n-milk-cake-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/dodha-barfi-n-milk-cake-gift",
-      "seoTitle": "Dodha Barfi N Milk Cake Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Dodha Barfi N Milk Cake Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "kaju-katli-n-almond-gift-duo",
-      "name": "Kaju Katli N Almond Gift Duo",
-      "description": "Send Kaju Katli N Almond Gift Duo across the USA with BlossomPot.",
-      "price": 39.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170916/kaju-katli-n-almond-gift-duo.jpg"
-      ],
-      "sku": "kaju-katli-n-almond-gift-duo",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/kaju-katli-n-almond-gift-duo",
-      "seoTitle": "Kaju Katli N Almond Gift Duo | USA Delivery | BlossomPot",
-      "seoDescription": "Order Kaju Katli N Almond Gift Duo for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "forever-rose-n-necklace-gift-set-red",
       "name": "Forever Rose N Necklace Gift Set Red",
       "description": "Send Forever Rose N Necklace Gift Set Red across the USA with BlossomPot.",
@@ -3529,50 +3370,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/mathura-peda-n-milk-cake-box",
       "seoTitle": "Mathura Peda N Milk Cake Box | USA Delivery | BlossomPot",
       "seoDescription": "Order Mathura Peda N Milk Cake Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "kaju-sweets-duo",
-      "name": "Kaju Sweets Duo",
-      "description": "Send Kaju Sweets Duo across the USA with BlossomPot.",
-      "price": 75.49,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170918/kaju-sweets-duo.jpg"
-      ],
-      "sku": "kaju-sweets-duo",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/kaju-sweets-duo",
-      "seoTitle": "Kaju Sweets Duo | USA Delivery | BlossomPot",
-      "seoDescription": "Order Kaju Sweets Duo for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "rasgulla-n-milk-cake-celebration-box",
-      "name": "Rasgulla N Milk Cake Celebration Box",
-      "description": "Send Rasgulla N Milk Cake Celebration Box across the USA with BlossomPot.",
-      "price": 63.99,
-      "currency": "USD",
-      "categorySlug": "cakes",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170905/rasgulla-n-milk-cake-celebration-box.jpg"
-      ],
-      "sku": "rasgulla-n-milk-cake-celebration-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/rasgulla-n-milk-cake-celebration-box",
-      "seoTitle": "Rasgulla N Milk Cake Celebration Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Rasgulla N Milk Cake Celebration Box for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -3727,50 +3524,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/the-best-wishes-cake",
       "seoTitle": "The Best Wishes Cake | USA Delivery | BlossomPot",
       "seoDescription": "Order The Best Wishes Cake for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "divine-maa-durga-idol-n-dry-fruit-hamper",
-      "name": "Divine Maa Durga Idol N Dry fruit Hamper",
-      "description": "Send Divine Maa Durga Idol N Dry fruit Hamper across the USA with BlossomPot.",
-      "price": 66.49,
-      "currency": "USD",
-      "categorySlug": "personalized-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170922/divine-maa-durga-idol-n-dry-fruit-hamper.jpg"
-      ],
-      "sku": "divine-maa-durga-idol-n-dry-fruit-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/divine-maa-durga-idol-n-dry-fruit-hamper",
-      "seoTitle": "Divine Maa Durga Idol N Dry fruit Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Divine Maa Durga Idol N Dry fruit Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "adiyogi-idol-n-dry-fruit-hamper",
-      "name": "Adiyogi Idol N Dry fruit Hamper",
-      "description": "Send Adiyogi Idol N Dry fruit Hamper across the USA with BlossomPot.",
-      "price": 87.49,
-      "currency": "USD",
-      "categorySlug": "personalized-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170937/adiyogi-idol-n-dry-fruit-hamper.jpg"
-      ],
-      "sku": "adiyogi-idol-n-dry-fruit-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/adiyogi-idol-n-dry-fruit-hamper",
-      "seoTitle": "Adiyogi Idol N Dry fruit Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Adiyogi Idol N Dry fruit Hamper for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -4213,28 +3966,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/lagoon-of-jewels",
       "seoTitle": "Lagoon of Jewels | USA Delivery | BlossomPot",
       "seoDescription": "Order Lagoon of Jewels for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "floral-diyas-with-greeting-card-and-kaju-katli",
-      "name": "Floral Diyas With Greeting Card And Kaju Katli",
-      "description": "Send Floral Diyas With Greeting Card And Kaju Katli across the USA with BlossomPot.",
-      "price": 55.49,
-      "currency": "USD",
-      "categorySlug": "flowers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170928/floral-diyas-with-greeting-card-and-kaju-katli.jpg"
-      ],
-      "sku": "floral-diyas-with-greeting-card-and-kaju-katli",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/floral-diyas-with-greeting-card-and-kaju-katli",
-      "seoTitle": "Floral Diyas With Greeting Card And Kaju Katli | USA Delivery | BlossomPot",
-      "seoDescription": "Order Floral Diyas With Greeting Card And Kaju Katli for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -4704,28 +4435,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "anthurium-red-gift-plant-in-ochre-pot",
-      "name": "Anthurium Red Gift Plant in Ochre Pot",
-      "description": "Send Anthurium Red Gift Plant in Ochre Pot across the USA with BlossomPot.",
-      "price": 84.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181143/anthurium-red-gift-plant-in-ochre-pot.jpg"
-      ],
-      "sku": "anthurium-red-gift-plant-in-ochre-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/anthurium-red-gift-plant-in-ochre-pot",
-      "seoTitle": "Anthurium Red Gift Plant in Ochre Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Anthurium Red Gift Plant in Ochre Pot for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "oh-so-beer-trio",
       "name": "Oh So Beer Trio",
       "description": "Send Oh So Beer Trio across the USA with BlossomPot.",
@@ -4811,50 +4520,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/merry-moments-snack-box",
       "seoTitle": "Merry Moments Snack Box | USA Delivery | BlossomPot",
       "seoDescription": "Order Merry Moments Snack Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "chic-purple-anthurium-in-ochre-pot",
-      "name": "Chic Purple Anthurium in Ochre Pot",
-      "description": "Send Chic Purple Anthurium in Ochre Pot across the USA with BlossomPot.",
-      "price": 84.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181203/chic-purple-anthurium-in-ochre-pot.jpg"
-      ],
-      "sku": "chic-purple-anthurium-in-ochre-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/chic-purple-anthurium-in-ochre-pot",
-      "seoTitle": "Chic Purple Anthurium in Ochre Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Chic Purple Anthurium in Ochre Pot for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "elegant-anthurium-pink-in-ochre-pot",
-      "name": "Elegant Anthurium Pink in Ochre Pot",
-      "description": "Send Elegant Anthurium Pink in Ochre Pot across the USA with BlossomPot.",
-      "price": 83.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181204/elegant-anthurium-pink-in-ochre-pot.jpg"
-      ],
-      "sku": "elegant-anthurium-pink-in-ochre-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/elegant-anthurium-pink-in-ochre-pot",
-      "seoTitle": "Elegant Anthurium Pink in Ochre Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Elegant Anthurium Pink in Ochre Pot for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -5387,28 +5052,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "lucky-bamboo-n-chocolate-gift",
-      "name": "Lucky Bamboo N Chocolate Gift",
-      "description": "Send Lucky Bamboo N Chocolate Gift across the USA with BlossomPot.",
-      "price": 48.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183035/lucky-bamboo-n-chocolate-gift.jpg"
-      ],
-      "sku": "lucky-bamboo-n-chocolate-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lucky-bamboo-n-chocolate-gift",
-      "seoTitle": "Lucky Bamboo N Chocolate Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lucky Bamboo N Chocolate Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "kiarna-california-champagne-assortment",
       "name": "Kiarna California Champagne Assortment",
       "description": "Send Kiarna California Champagne Assortment across the USA with BlossomPot.",
@@ -5652,28 +5295,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "radiant-red-rose-plant",
-      "name": "Radiant Red Rose Plant",
-      "description": "Send Radiant Red Rose Plant across the USA with BlossomPot.",
-      "price": 77.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/radiant-red-rose-plant.jpg"
-      ],
-      "sku": "radiant-red-rose-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/radiant-red-rose-plant",
-      "seoTitle": "Radiant Red Rose Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Radiant Red Rose Plant for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "white-and-mini-green-hydrangea-bouquet",
       "name": "White and Mini Green Hydrangea Bouquet",
       "description": "Send White and Mini Green Hydrangea Bouquet across the USA with BlossomPot.",
@@ -5890,28 +5511,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/romantic-rose-masterpiece",
       "seoTitle": "Romantic Rose Masterpiece | USA Delivery | BlossomPot",
       "seoDescription": "Order Romantic Rose Masterpiece for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "beating-hearts-mini-orchid-garden",
-      "name": "Beating Hearts Mini Orchid Garden",
-      "description": "Send Beating Hearts Mini Orchid Garden across the USA with BlossomPot.",
-      "price": 89.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/beating-hearts-mini-orchid-garden.jpg"
-      ],
-      "sku": "beating-hearts-mini-orchid-garden",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/beating-hearts-mini-orchid-garden",
-      "seoTitle": "Beating Hearts Mini Orchid Garden | USA Delivery | BlossomPot",
-      "seoDescription": "Order Beating Hearts Mini Orchid Garden for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -7390,28 +6989,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "radiant-red-rose-plants",
-      "name": "Radiant Red Rose Plants",
-      "description": "Send Radiant Red Rose Plants across the USA with BlossomPot.",
-      "price": 77.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/radiant-red-rose-plants.jpg"
-      ],
-      "sku": "radiant-red-rose-plants",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/radiant-red-rose-plants",
-      "seoTitle": "Radiant Red Rose Plants | USA Delivery | BlossomPot",
-      "seoDescription": "Order Radiant Red Rose Plants for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "eternally-yours-regular",
       "name": "Eternally Yours Regular",
       "description": "Send Eternally Yours Regular across the USA with BlossomPot.",
@@ -7918,50 +7495,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "lindt-truffles-n-soan-papdi-hamper",
-      "name": "Lindt Truffles N Soan Papdi Hamper",
-      "description": "Send Lindt Truffles N Soan Papdi Hamper across the USA with BlossomPot.",
-      "price": 56.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142953/lindt-truffles-n-soan-papdi-hamper.jpg"
-      ],
-      "sku": "lindt-truffles-n-soan-papdi-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lindt-truffles-n-soan-papdi-hamper",
-      "seoTitle": "Lindt Truffles N Soan Papdi Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lindt Truffles N Soan Papdi Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "moral-stories-hot-wheels-n-kaju-roll-hamper",
-      "name": "Moral Stories Hot Wheels N Kaju Roll Hamper",
-      "description": "Send Moral Stories Hot Wheels N Kaju Roll Hamper across the USA with BlossomPot.",
-      "price": 58.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142954/moral-stories-hot-wheels-n-kaju-roll-hamper.jpg"
-      ],
-      "sku": "moral-stories-hot-wheels-n-kaju-roll-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/moral-stories-hot-wheels-n-kaju-roll-hamper",
-      "seoTitle": "Moral Stories Hot Wheels N Kaju Roll Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Moral Stories Hot Wheels N Kaju Roll Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "hot-wheels-n-lindt-truffles-gift-set",
       "name": "Hot Wheels N Lindt Truffles Gift Set",
       "description": "Send Hot Wheels N Lindt Truffles Gift Set across the USA with BlossomPot.",
@@ -8072,28 +7605,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "dodha-barfi-gift-with-festive-essentials",
-      "name": "Dodha Barfi Gift With Festive Essentials",
-      "description": "Send Dodha Barfi Gift With Festive Essentials across the USA with BlossomPot.",
-      "price": 47.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142951/dodha-barfi-gift-with-festive-essentials.jpg"
-      ],
-      "sku": "dodha-barfi-gift-with-festive-essentials",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/dodha-barfi-gift-with-festive-essentials",
-      "seoTitle": "Dodha Barfi Gift With Festive Essentials | USA Delivery | BlossomPot",
-      "seoDescription": "Order Dodha Barfi Gift With Festive Essentials for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "laxmi-ganesh-idol-lindt-n-diya-gift-set",
       "name": "Laxmi Ganesh Idol Lindt N Diya Gift Set",
       "description": "Send Laxmi Ganesh Idol Lindt N Diya Gift Set across the USA with BlossomPot.",
@@ -8182,28 +7693,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "brass-idol-n-kaju-roll-gift-set",
-      "name": "Brass Idol N Kaju Roll Gift Set",
-      "description": "Send Brass Idol N Kaju Roll Gift Set across the USA with BlossomPot.",
-      "price": 55.99,
-      "currency": "USD",
-      "categorySlug": "personalized-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142958/brass-idol-n-kaju-roll-gift-set.jpg"
-      ],
-      "sku": "brass-idol-n-kaju-roll-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/brass-idol-n-kaju-roll-gift-set",
-      "seoTitle": "Brass Idol N Kaju Roll Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Brass Idol N Kaju Roll Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "transformers-scraphook-gift-set",
       "name": "Transformers Scraphook Gift Set",
       "description": "Send Transformers Scraphook Gift Set across the USA with BlossomPot.",
@@ -8244,28 +7733,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/worlds-best-brother-mug-with-essentials",
       "seoTitle": "Worlds Best Brother Mug With Essentials | USA Delivery | BlossomPot",
       "seoDescription": "Order Worlds Best Brother Mug With Essentials for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "dodha-barfi-festive-gift-with-diya",
-      "name": "Dodha Barfi Festive Gift With Diya",
-      "description": "Send Dodha Barfi Festive Gift With Diya across the USA with BlossomPot.",
-      "price": 52.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142951/dodha-barfi-festive-gift-with-diya.jpg"
-      ],
-      "sku": "dodha-barfi-festive-gift-with-diya",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/dodha-barfi-festive-gift-with-diya",
-      "seoTitle": "Dodha Barfi Festive Gift With Diya | USA Delivery | BlossomPot",
-      "seoDescription": "Order Dodha Barfi Festive Gift With Diya for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -8314,28 +7781,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "shlokas-activity-book-lindt-n-kaju-katli-hamper",
-      "name": "Shlokas Activity Book Lindt N Kaju Katli Hamper",
-      "description": "Send Shlokas Activity Book Lindt N Kaju Katli Hamper across the USA with BlossomPot.",
-      "price": 58.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930142956/shlokas-activity-book-lindt-n-kaju-katli-hamper.jpg"
-      ],
-      "sku": "shlokas-activity-book-lindt-n-kaju-katli-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/shlokas-activity-book-lindt-n-kaju-katli-hamper",
-      "seoTitle": "Shlokas Activity Book Lindt N Kaju Katli Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Shlokas Activity Book Lindt N Kaju Katli Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "shlokas-n-mantras-activity-gift-set-for-kids",
       "name": "Shlokas N Mantras Activity Gift Set For Kids",
       "description": "Send Shlokas N Mantras Activity Gift Set For Kids across the USA with BlossomPot.",
@@ -8354,28 +7799,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/shlokas-n-mantras-activity-gift-set-for-kids",
       "seoTitle": "Shlokas N Mantras Activity Gift Set For Kids | USA Delivery | BlossomPot",
       "seoDescription": "Order Shlokas N Mantras Activity Gift Set For Kids for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "bhpc-men-fragrance-gift-set-with-kalava-and-roli-chawal",
-      "name": "BHPC Men Fragrance Gift Set with Kalava and Roli Chawal",
-      "description": "Send BHPC Men Fragrance Gift Set with Kalava and Roli Chawal across the USA with BlossomPot.",
-      "price": 64.49,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930144739/bhpc-men-fragrance-gift-set-with-kalava-and-roli-chawal.jpg"
-      ],
-      "sku": "bhpc-men-fragrance-gift-set-with-kalava-and-roli-chawal",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/bhpc-men-fragrance-gift-set-with-kalava-and-roli-chawal",
-      "seoTitle": "BHPC Men Fragrance Gift Set with Kalava and Roli Chawal | USA Delivery | BlossomPot",
-      "seoDescription": "Order BHPC Men Fragrance Gift Set with Kalava and Roli Chawal for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -8530,28 +7953,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/premium-gourmet-sweet-n-savoury-festive-gift-hamper",
       "seoTitle": "Premium Gourmet Sweet N Savoury Festive Gift Hamper | USA Delivery | BlossomPot",
       "seoDescription": "Order Premium Gourmet Sweet N Savoury Festive Gift Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "protein-bar-festive-gift-hamper-with-kalava-and-roli-chawal",
-      "name": "Protein Bar Festive Gift Hamper with Kalava and Roli Chawal",
-      "description": "Send Protein Bar Festive Gift Hamper with Kalava and Roli Chawal across the USA with BlossomPot.",
-      "price": 62.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930144742/protein-bar-festive-gift-hamper-with-kalava-and-roli-chawal.jpg"
-      ],
-      "sku": "protein-bar-festive-gift-hamper-with-kalava-and-roli-chawal",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/protein-bar-festive-gift-hamper-with-kalava-and-roli-chawal",
-      "seoTitle": "Protein Bar Festive Gift Hamper with Kalava and Roli Chawal | USA Delivery | BlossomPot",
-      "seoDescription": "Order Protein Bar Festive Gift Hamper with Kalava and Roli Chawal for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -8820,28 +8221,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "succulent-sweet-harmony",
-      "name": "Succulent Sweet Harmony",
-      "description": "Send Succulent Sweet Harmony across the USA with BlossomPot.",
-      "price": 54.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260805163454/succulent-sweet-harmony.jpg"
-      ],
-      "sku": "succulent-sweet-harmony",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/succulent-sweet-harmony",
-      "seoTitle": "Succulent Sweet Harmony | USA Delivery | BlossomPot",
-      "seoDescription": "Order Succulent Sweet Harmony for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "bamboo-of-good-fortune",
       "name": "Bamboo of Good Fortune",
       "description": "Send Bamboo of Good Fortune across the USA with BlossomPot.",
@@ -8864,28 +8243,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "modern-succulent-gift",
-      "name": "Modern Succulent Gift",
-      "description": "Send Modern Succulent Gift across the USA with BlossomPot.",
-      "price": 44.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260805163453/modern-succulent-gift.jpg"
-      ],
-      "sku": "modern-succulent-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/modern-succulent-gift",
-      "seoTitle": "Modern Succulent Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Modern Succulent Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "bamboo-n-ferrero-delight",
       "name": "Bamboo N Ferrero Delight",
       "description": "Send Bamboo N Ferrero Delight across the USA with BlossomPot.",
@@ -8904,28 +8261,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/bamboo-n-ferrero-delight",
       "seoTitle": "Bamboo N Ferrero Delight | USA Delivery | BlossomPot",
       "seoDescription": "Order Bamboo N Ferrero Delight for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "lucky-bamboo-mug",
-      "name": "Lucky Bamboo Mug",
-      "description": "Send Lucky Bamboo Mug across the USA with BlossomPot.",
-      "price": 56.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260805163453/lucky-bamboo-mug.jpg"
-      ],
-      "sku": "lucky-bamboo-mug",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lucky-bamboo-mug",
-      "seoTitle": "Lucky Bamboo Mug | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lucky Bamboo Mug for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -8974,28 +8309,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "lucky-bamboo-blessings",
-      "name": "Lucky Bamboo Blessings",
-      "description": "Send Lucky Bamboo Blessings across the USA with BlossomPot.",
-      "price": 36.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260805163453/lucky-bamboo-blessings.jpg"
-      ],
-      "sku": "lucky-bamboo-blessings",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lucky-bamboo-blessings",
-      "seoTitle": "Lucky Bamboo Blessings | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lucky Bamboo Blessings for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "our-story-cushion",
       "name": "Our Story Cushion",
       "description": "Send Our Story Cushion across the USA with BlossomPot.",
@@ -9036,29 +8349,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/memories-in-print-set",
       "seoTitle": "Memories in Print Set | USA Delivery | BlossomPot",
       "seoDescription": "Order Memories in Print Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "ganesha-rakhi-n-baklava-box",
-      "name": "Ganesha Rakhi N Baklava Box",
-      "description": "Send Ganesha Rakhi N Baklava Box across the USA with BlossomPot.",
-      "price": 90.49,
-      "compareAtPrice": 100.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152611/ganesha-rakhi-n-baklava-box.jpg"
-      ],
-      "sku": "ganesha-rakhi-n-baklava-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ganesha-rakhi-n-baklava-box",
-      "seoTitle": "Ganesha Rakhi N Baklava Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ganesha Rakhi N Baklava Box for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -9125,319 +8415,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/robert-mondavi-private-selection-wine-basket",
       "seoTitle": "Robert Mondavi Private Selection Wine Basket | USA Delivery | BlossomPot",
       "seoDescription": "Order Robert Mondavi Private Selection Wine Basket for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "spiderman-mask-rakhi-n-little-bro-cushion",
-      "name": "Spiderman Mask Rakhi N Little Bro Cushion",
-      "description": "Send Spiderman Mask Rakhi N Little Bro Cushion across the USA with BlossomPot.",
-      "price": 88.99,
-      "compareAtPrice": 98.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152658/spiderman-mask-rakhi-n-little-bro-cushion.jpg"
-      ],
-      "sku": "spiderman-mask-rakhi-n-little-bro-cushion",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/spiderman-mask-rakhi-n-little-bro-cushion",
-      "seoTitle": "Spiderman Mask Rakhi N Little Bro Cushion | USA Delivery | BlossomPot",
-      "seoDescription": "Order Spiderman Mask Rakhi N Little Bro Cushion for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "ganesha-n-mauli-rakhi-set-with-healthy-premium-nuts-gift",
-      "name": "Ganesha N Mauli Rakhi Set With Healthy Premium Nuts Gift",
-      "description": "Send Ganesha N Mauli Rakhi Set With Healthy Premium Nuts Gift across the USA with BlossomPot.",
-      "price": 91.99,
-      "compareAtPrice": 101.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152609/ganesha-n-mauli-rakhi-set-with-healthy-premium-nuts-gift.jpg"
-      ],
-      "sku": "ganesha-n-mauli-rakhi-set-with-healthy-premium-nuts-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ganesha-n-mauli-rakhi-set-with-healthy-premium-nuts-gift",
-      "seoTitle": "Ganesha N Mauli Rakhi Set With Healthy Premium Nuts Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ganesha N Mauli Rakhi Set With Healthy Premium Nuts Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "ganesha-n-mauli-rakhi-set-with-roasted-dryfruits-combo",
-      "name": "Ganesha N Mauli Rakhi Set With Roasted Dryfruits Combo",
-      "description": "Send Ganesha N Mauli Rakhi Set With Roasted Dryfruits Combo across the USA with BlossomPot.",
-      "price": 95.49,
-      "compareAtPrice": 105.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152610/ganesha-n-mauli-rakhi-set-with-roasted-dryfruits-combo.jpg"
-      ],
-      "sku": "ganesha-n-mauli-rakhi-set-with-roasted-dryfruits-combo",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ganesha-n-mauli-rakhi-set-with-roasted-dryfruits-combo",
-      "seoTitle": "Ganesha N Mauli Rakhi Set With Roasted Dryfruits Combo | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ganesha N Mauli Rakhi Set With Roasted Dryfruits Combo for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "relax-n-recharge-rakhi",
-      "name": "Relax N Recharge Rakhi",
-      "description": "Send Relax N Recharge Rakhi across the USA with BlossomPot.",
-      "price": 86.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/relax-n-recharge-rakhi.jpg"
-      ],
-      "sku": "relax-n-recharge-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/relax-n-recharge-rakhi",
-      "seoTitle": "Relax N Recharge Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Relax N Recharge Rakhi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "the-dapper-rakhi-box",
-      "name": "The Dapper Rakhi Box",
-      "description": "Send The Dapper Rakhi Box across the USA with BlossomPot.",
-      "price": 249.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/the-dapper-rakhi-box.jpg"
-      ],
-      "sku": "the-dapper-rakhi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/the-dapper-rakhi-box",
-      "seoTitle": "The Dapper Rakhi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order The Dapper Rakhi Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "luxury-bhaiya-bhabhi-rakhi-hamper",
-      "name": "Luxury Bhaiya Bhabhi Rakhi Hamper",
-      "description": "Send Luxury Bhaiya Bhabhi Rakhi Hamper across the USA with BlossomPot.",
-      "price": 95.49,
-      "compareAtPrice": 105.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152625/luxury-bhaiya-bhabhi-rakhi-hamper.jpg"
-      ],
-      "sku": "luxury-bhaiya-bhabhi-rakhi-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/luxury-bhaiya-bhabhi-rakhi-hamper",
-      "seoTitle": "Luxury Bhaiya Bhabhi Rakhi Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Luxury Bhaiya Bhabhi Rakhi Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "pyaar-ka-dhaga-mauli-rakhi-n-flavoured-dryfruits-gift",
-      "name": "Pyaar Ka Dhaga Mauli Rakhi N Flavoured Dryfruits Gift",
-      "description": "Send Pyaar Ka Dhaga Mauli Rakhi N Flavoured Dryfruits Gift across the USA with BlossomPot.",
-      "price": 89.99,
-      "compareAtPrice": 99.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152640/pyaar-ka-dhaga-mauli-rakhi-n-flavoured-dryfruits-gift.jpg"
-      ],
-      "sku": "pyaar-ka-dhaga-mauli-rakhi-n-flavoured-dryfruits-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pyaar-ka-dhaga-mauli-rakhi-n-flavoured-dryfruits-gift",
-      "seoTitle": "Pyaar Ka Dhaga Mauli Rakhi N Flavoured Dryfruits Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pyaar Ka Dhaga Mauli Rakhi N Flavoured Dryfruits Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "rakhi-for-the-modern-man",
-      "name": "Rakhi for the Modern Man",
-      "description": "Send Rakhi for the Modern Man across the USA with BlossomPot.",
-      "price": 39.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260818130313/rakhi-for-the-modern-man.jpg"
-      ],
-      "sku": "rakhi-for-the-modern-man",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/rakhi-for-the-modern-man",
-      "seoTitle": "Rakhi for the Modern Man | USA Delivery | BlossomPot",
-      "seoDescription": "Order Rakhi for the Modern Man for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "power-fuel-rakhi",
-      "name": "Power Fuel Rakhi",
-      "description": "Send Power Fuel Rakhi across the USA with BlossomPot.",
-      "price": 59.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260824184628/power-fuel-rakhi.jpg"
-      ],
-      "sku": "power-fuel-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/power-fuel-rakhi",
-      "seoTitle": "Power Fuel Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Power Fuel Rakhi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "rakhi-audio-delight",
-      "name": "Rakhi Audio Delight",
-      "description": "Send Rakhi Audio Delight across the USA with BlossomPot.",
-      "price": 92.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260818130312/rakhi-audio-delight.jpg"
-      ],
-      "sku": "rakhi-audio-delight",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/rakhi-audio-delight",
-      "seoTitle": "Rakhi Audio Delight | USA Delivery | BlossomPot",
-      "seoDescription": "Order Rakhi Audio Delight for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "fit-n-festive-rakhi",
-      "name": "Fit N Festive Rakhi",
-      "description": "Send Fit N Festive Rakhi across the USA with BlossomPot.",
-      "price": 134.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/fit-n-festive-rakhi.jpg"
-      ],
-      "sku": "fit-n-festive-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/fit-n-festive-rakhi",
-      "seoTitle": "Fit N Festive Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Fit N Festive Rakhi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "luxury-dubai-rakhi",
-      "name": "Luxury Dubai Rakhi",
-      "description": "Send Luxury Dubai Rakhi across the USA with BlossomPot.",
-      "price": 58.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260819151854/luxury-dubai-rakhi.jpg"
-      ],
-      "sku": "luxury-dubai-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/luxury-dubai-rakhi",
-      "seoTitle": "Luxury Dubai Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Luxury Dubai Rakhi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "travel-companion-rakhi",
-      "name": "Travel Companion Rakhi",
-      "description": "Send Travel Companion Rakhi across the USA with BlossomPot.",
-      "price": 52.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/travel-companion-rakhi.jpg"
-      ],
-      "sku": "travel-companion-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/travel-companion-rakhi",
-      "seoTitle": "Travel Companion Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Travel Companion Rakhi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "signature-style-rakhi",
-      "name": "Signature Style Rakhi",
-      "description": "Send Signature Style Rakhi across the USA with BlossomPot.",
-      "price": 64.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260818130314/signature-style-rakhi.jpg"
-      ],
-      "sku": "signature-style-rakhi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/signature-style-rakhi",
-      "seoTitle": "Signature Style Rakhi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Signature Style Rakhi for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -9816,28 +8793,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "kaju-katli-n-dodha-barfi-box",
-      "name": "Kaju Katli N Dodha Barfi Box",
-      "description": "Send Kaju Katli N Dodha Barfi Box across the USA with BlossomPot.",
-      "price": 67.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170917/kaju-katli-n-dodha-barfi-box.jpg"
-      ],
-      "sku": "kaju-katli-n-dodha-barfi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/kaju-katli-n-dodha-barfi-box",
-      "seoTitle": "Kaju Katli N Dodha Barfi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Kaju Katli N Dodha Barfi Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "lindt-mini-pralines",
       "name": "Lindt Mini Pralines",
       "description": "Send Lindt Mini Pralines across the USA with BlossomPot.",
@@ -9856,138 +8811,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/lindt-mini-pralines",
       "seoTitle": "Lindt Mini Pralines | USA Delivery | BlossomPot",
       "seoDescription": "Order Lindt Mini Pralines for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "pista-barfi-n-nut-celebration-box",
-      "name": "Pista Barfi N Nut Celebration Box",
-      "description": "Send Pista Barfi N Nut Celebration Box across the USA with BlossomPot.",
-      "price": 46.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170903/pista-barfi-n-nut-celebration-box.jpg"
-      ],
-      "sku": "pista-barfi-n-nut-celebration-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pista-barfi-n-nut-celebration-box",
-      "seoTitle": "Pista Barfi N Nut Celebration Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pista Barfi N Nut Celebration Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "festive-besan-laddoo-n-soan-papdi-box",
-      "name": "Festive Besan Laddoo N Soan Papdi Box",
-      "description": "Send Festive Besan Laddoo N Soan Papdi Box across the USA with BlossomPot.",
-      "price": 56.49,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170926/festive-besan-laddoo-n-soan-papdi-box.jpg"
-      ],
-      "sku": "festive-besan-laddoo-n-soan-papdi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/festive-besan-laddoo-n-soan-papdi-box",
-      "seoTitle": "Festive Besan Laddoo N Soan Papdi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Festive Besan Laddoo N Soan Papdi Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "soan-papdi-n-dodha-barfi-box",
-      "name": "Soan Papdi N Dodha Barfi Box",
-      "description": "Send Soan Papdi N Dodha Barfi Box across the USA with BlossomPot.",
-      "price": 51.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170906/soan-papdi-n-dodha-barfi-box.jpg"
-      ],
-      "sku": "soan-papdi-n-dodha-barfi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/soan-papdi-n-dodha-barfi-box",
-      "seoTitle": "Soan Papdi N Dodha Barfi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Soan Papdi N Dodha Barfi Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "soan-papdi-n-kaju-roll-gift",
-      "name": "Soan Papdi N Kaju Roll Gift",
-      "description": "Send Soan Papdi N Kaju Roll Gift across the USA with BlossomPot.",
-      "price": 59.49,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170906/soan-papdi-n-kaju-roll-gift.jpg"
-      ],
-      "sku": "soan-papdi-n-kaju-roll-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/soan-papdi-n-kaju-roll-gift",
-      "seoTitle": "Soan Papdi N Kaju Roll Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Soan Papdi N Kaju Roll Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "festive-gulab-jamun-n-dodha-barfi-box",
-      "name": "Festive Gulab Jamun N Dodha Barfi Box",
-      "description": "Send Festive Gulab Jamun N Dodha Barfi Box across the USA with BlossomPot.",
-      "price": 63.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170927/festive-gulab-jamun-n-dodha-barfi-box.jpg"
-      ],
-      "sku": "festive-gulab-jamun-n-dodha-barfi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/festive-gulab-jamun-n-dodha-barfi-box",
-      "seoTitle": "Festive Gulab Jamun N Dodha Barfi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Festive Gulab Jamun N Dodha Barfi Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "rasgulla-n-dodha-barfi-box",
-      "name": "Rasgulla N Dodha Barfi Box",
-      "description": "Send Rasgulla N Dodha Barfi Box across the USA with BlossomPot.",
-      "price": 63.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170904/rasgulla-n-dodha-barfi-box.jpg"
-      ],
-      "sku": "rasgulla-n-dodha-barfi-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/rasgulla-n-dodha-barfi-box",
-      "seoTitle": "Rasgulla N Dodha Barfi Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Rasgulla N Dodha Barfi Box for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -10410,28 +9233,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "ganesha-on-chowki-with-premium-dry-fruits",
-      "name": "Ganesha on Chowki with Premium Dry Fruits",
-      "description": "Send Ganesha on Chowki with Premium Dry Fruits across the USA with BlossomPot.",
-      "price": 64.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170909/ganesha-on-chowki-with-premium-dry-fruits.jpg"
-      ],
-      "sku": "ganesha-on-chowki-with-premium-dry-fruits",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ganesha-on-chowki-with-premium-dry-fruits",
-      "seoTitle": "Ganesha on Chowki with Premium Dry Fruits | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ganesha on Chowki with Premium Dry Fruits for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "festive-chardonnay-n-gourmet-chocolate-hamper",
       "name": "Festive Chardonnay N Gourmet Chocolate Hamper",
       "description": "Send Festive Chardonnay N Gourmet Chocolate Hamper across the USA with BlossomPot.",
@@ -10450,28 +9251,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/festive-chardonnay-n-gourmet-chocolate-hamper",
       "seoTitle": "Festive Chardonnay N Gourmet Chocolate Hamper | USA Delivery | BlossomPot",
       "seoDescription": "Order Festive Chardonnay N Gourmet Chocolate Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "ganesha-on-chowki-with-festive-laddoo",
-      "name": "Ganesha on Chowki with Festive Laddoo",
-      "description": "Send Ganesha on Chowki with Festive Laddoo across the USA with BlossomPot.",
-      "price": 52.99,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170909/ganesha-on-chowki-with-festive-laddoo.jpg"
-      ],
-      "sku": "ganesha-on-chowki-with-festive-laddoo",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ganesha-on-chowki-with-festive-laddoo",
-      "seoTitle": "Ganesha on Chowki with Festive Laddoo | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ganesha on Chowki with Festive Laddoo for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -10564,50 +9343,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "jade-succulent-in-white-vase",
-      "name": "Jade Succulent in White Vase",
-      "description": "Send Jade Succulent in White Vase across the USA with BlossomPot.",
-      "price": 45.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183033/jade-succulent-in-white-vase.jpg"
-      ],
-      "sku": "jade-succulent-in-white-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/jade-succulent-in-white-vase",
-      "seoTitle": "Jade Succulent in White Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Jade Succulent in White Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "kiwi-succulent-n-ferrero-rocher",
-      "name": "Kiwi Succulent N Ferrero Rocher",
-      "description": "Send Kiwi Succulent N Ferrero Rocher across the USA with BlossomPot.",
-      "price": 37.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183034/kiwi-succulent-n-ferrero-rocher.jpg"
-      ],
-      "sku": "kiwi-succulent-n-ferrero-rocher",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/kiwi-succulent-n-ferrero-rocher",
-      "seoTitle": "Kiwi Succulent N Ferrero Rocher | USA Delivery | BlossomPot",
-      "seoDescription": "Order Kiwi Succulent N Ferrero Rocher for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "set-of-2-personalised-water-bottles",
       "name": "Set Of 2 Personalised Water Bottles",
       "description": "Send Set Of 2 Personalised Water Bottles across the USA with BlossomPot.",
@@ -10675,28 +9410,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "zebra-haworthia-in-gray-vase",
-      "name": "Zebra Haworthia in Gray Vase",
-      "description": "Send Zebra Haworthia in Gray Vase across the USA with BlossomPot.",
-      "price": 45.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183026/zebra-haworthia-in-gray-vase.jpg"
-      ],
-      "sku": "zebra-haworthia-in-gray-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/zebra-haworthia-in-gray-vase",
-      "seoTitle": "Zebra Haworthia in Gray Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Zebra Haworthia in Gray Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "kids-fun-n-treats-pack",
       "name": "Kids Fun N Treats Pack",
       "description": "Send Kids Fun N Treats Pack across the USA with BlossomPot.",
@@ -10715,28 +9428,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/kids-fun-n-treats-pack",
       "seoTitle": "Kids Fun N Treats Pack | USA Delivery | BlossomPot",
       "seoDescription": "Order Kids Fun N Treats Pack for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "heart-shaped-bamboo-in-glass-vase",
-      "name": "Heart Shaped Bamboo in Glass Vase",
-      "description": "Send Heart Shaped Bamboo in Glass Vase across the USA with BlossomPot.",
-      "price": 81.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183031/heart-shaped-bamboo-in-glass-vase.jpg"
-      ],
-      "sku": "heart-shaped-bamboo-in-glass-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/heart-shaped-bamboo-in-glass-vase",
-      "seoTitle": "Heart Shaped Bamboo in Glass Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Heart Shaped Bamboo in Glass Vase for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -10763,72 +9454,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "lucky-bamboo-in-black-vase",
-      "name": "Lucky Bamboo in Black Vase",
-      "description": "Send Lucky Bamboo in Black Vase across the USA with BlossomPot.",
-      "price": 47.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183035/lucky-bamboo-in-black-vase.jpg"
-      ],
-      "sku": "lucky-bamboo-in-black-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lucky-bamboo-in-black-vase",
-      "seoTitle": "Lucky Bamboo in Black Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lucky Bamboo in Black Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "jade-succulent-birthday-gift-set-with-chocolates",
-      "name": "Jade Succulent Birthday Gift Set with Chocolates",
-      "description": "Send Jade Succulent Birthday Gift Set with Chocolates across the USA with BlossomPot.",
-      "price": 53.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183033/jade-succulent-birthday-gift-set-with-chocolates.jpg"
-      ],
-      "sku": "jade-succulent-birthday-gift-set-with-chocolates",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/jade-succulent-birthday-gift-set-with-chocolates",
-      "seoTitle": "Jade Succulent Birthday Gift Set with Chocolates | USA Delivery | BlossomPot",
-      "seoDescription": "Order Jade Succulent Birthday Gift Set with Chocolates for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "sweetheart-hoya-in-green-vase",
-      "name": "Sweetheart Hoya in Green Vase",
-      "description": "Send Sweetheart Hoya in Green Vase across the USA with BlossomPot.",
-      "price": 57.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183026/sweetheart-hoya-in-green-vase.jpg"
-      ],
-      "sku": "sweetheart-hoya-in-green-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/sweetheart-hoya-in-green-vase",
-      "seoTitle": "Sweetheart Hoya in Green Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Sweetheart Hoya in Green Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "hoya-sweetheart-birthday-gift-set-with-chocolates",
       "name": "Hoya Sweetheart Birthday Gift Set with Chocolates",
       "description": "Send Hoya Sweetheart Birthday Gift Set with Chocolates across the USA with BlossomPot.",
@@ -10847,94 +9472,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/hoya-sweetheart-birthday-gift-set-with-chocolates",
       "seoTitle": "Hoya Sweetheart Birthday Gift Set with Chocolates | USA Delivery | BlossomPot",
       "seoDescription": "Order Hoya Sweetheart Birthday Gift Set with Chocolates for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "love-duo-bamboo-in-glass-vase",
-      "name": "Love Duo Bamboo in Glass Vase",
-      "description": "Send Love Duo Bamboo in Glass Vase across the USA with BlossomPot.",
-      "price": 98.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183034/love-duo-bamboo-in-glass-vase.jpg"
-      ],
-      "sku": "love-duo-bamboo-in-glass-vase",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/love-duo-bamboo-in-glass-vase",
-      "seoTitle": "Love Duo Bamboo in Glass Vase | USA Delivery | BlossomPot",
-      "seoDescription": "Order Love Duo Bamboo in Glass Vase for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "birthday-jade-succulent-gift-box-with-chocolates",
-      "name": "Birthday Jade Succulent Gift Box with Chocolates",
-      "description": "Send Birthday Jade Succulent Gift Box with Chocolates across the USA with BlossomPot.",
-      "price": 49.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183027/birthday-jade-succulent-gift-box-with-chocolates.jpg"
-      ],
-      "sku": "birthday-jade-succulent-gift-box-with-chocolates",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/birthday-jade-succulent-gift-box-with-chocolates",
-      "seoTitle": "Birthday Jade Succulent Gift Box with Chocolates | USA Delivery | BlossomPot",
-      "seoDescription": "Order Birthday Jade Succulent Gift Box with Chocolates for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "haworthia-zebra-succulent-charm-with-chocolates",
-      "name": "Haworthia Zebra Succulent Charm with Chocolates",
-      "description": "Send Haworthia Zebra Succulent Charm with Chocolates across the USA with BlossomPot.",
-      "price": 50.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183030/haworthia-zebra-succulent-charm-with-chocolates.jpg"
-      ],
-      "sku": "haworthia-zebra-succulent-charm-with-chocolates",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/haworthia-zebra-succulent-charm-with-chocolates",
-      "seoTitle": "Haworthia Zebra Succulent Charm with Chocolates | USA Delivery | BlossomPot",
-      "seoDescription": "Order Haworthia Zebra Succulent Charm with Chocolates for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "jade-succulent-birthday-set-with-soan-papdi",
-      "name": "Jade Succulent Birthday Set with Soan Papdi",
-      "description": "Send Jade Succulent Birthday Set with Soan Papdi across the USA with BlossomPot.",
-      "price": 49.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183033/jade-succulent-birthday-set-with-soan-papdi.jpg"
-      ],
-      "sku": "jade-succulent-birthday-set-with-soan-papdi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/jade-succulent-birthday-set-with-soan-papdi",
-      "seoTitle": "Jade Succulent Birthday Set with Soan Papdi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Jade Succulent Birthday Set with Soan Papdi for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -10979,50 +9516,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/hoya-sweetheart-gift-set",
       "seoTitle": "Hoya Sweetheart Gift Set | USA Delivery | BlossomPot",
       "seoDescription": "Order Hoya Sweetheart Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "heart-shaped-lucky-bamboo-birthday-gift-set",
-      "name": "Heart Shaped Lucky Bamboo Birthday Gift Set",
-      "description": "Send Heart Shaped Lucky Bamboo Birthday Gift Set across the USA with BlossomPot.",
-      "price": 86.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183032/heart-shaped-lucky-bamboo-birthday-gift-set.jpg"
-      ],
-      "sku": "heart-shaped-lucky-bamboo-birthday-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/heart-shaped-lucky-bamboo-birthday-gift-set",
-      "seoTitle": "Heart Shaped Lucky Bamboo Birthday Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Heart Shaped Lucky Bamboo Birthday Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "jade-succulent-in-white-ceramic-pot-with-chocolates",
-      "name": "Jade Succulent in White Ceramic Pot with Chocolates",
-      "description": "Send Jade Succulent in White Ceramic Pot with Chocolates across the USA with BlossomPot.",
-      "price": 50.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183033/jade-succulent-in-white-ceramic-pot-with-chocolates.jpg"
-      ],
-      "sku": "jade-succulent-in-white-ceramic-pot-with-chocolates",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/jade-succulent-in-white-ceramic-pot-with-chocolates",
-      "seoTitle": "Jade Succulent in White Ceramic Pot with Chocolates | USA Delivery | BlossomPot",
-      "seoDescription": "Order Jade Succulent in White Ceramic Pot with Chocolates for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -11089,50 +9582,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/sweetheart-hoya-romantic-gift-combo",
       "seoTitle": "Sweetheart Hoya Romantic Gift Combo | USA Delivery | BlossomPot",
       "seoDescription": "Order Sweetheart Hoya Romantic Gift Combo for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "heart-shaped-lucky-bamboo-gift-set",
-      "name": "Heart Shaped Lucky Bamboo Gift Set",
-      "description": "Send Heart Shaped Lucky Bamboo Gift Set across the USA with BlossomPot.",
-      "price": 87.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183032/heart-shaped-lucky-bamboo-gift-set.jpg"
-      ],
-      "sku": "heart-shaped-lucky-bamboo-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/heart-shaped-lucky-bamboo-gift-set",
-      "seoTitle": "Heart Shaped Lucky Bamboo Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Heart Shaped Lucky Bamboo Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "lucky-bamboo-birthday-gift-set",
-      "name": "Lucky Bamboo Birthday Gift Set",
-      "description": "Send Lucky Bamboo Birthday Gift Set across the USA with BlossomPot.",
-      "price": 56.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183035/lucky-bamboo-birthday-gift-set.jpg"
-      ],
-      "sku": "lucky-bamboo-birthday-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/lucky-bamboo-birthday-gift-set",
-      "seoTitle": "Lucky Bamboo Birthday Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Lucky Bamboo Birthday Gift Set for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -11225,50 +9674,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "vibrant-dracaena-marginata-magenta-gift",
-      "name": "Vibrant Dracaena Marginata Magenta Gift",
-      "description": "Send Vibrant Dracaena Marginata Magenta Gift across the USA with BlossomPot.",
-      "price": 103.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181302/vibrant-dracaena-marginata-magenta-gift.jpg"
-      ],
-      "sku": "vibrant-dracaena-marginata-magenta-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/vibrant-dracaena-marginata-magenta-gift",
-      "seoTitle": "Vibrant Dracaena Marginata Magenta Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Vibrant Dracaena Marginata Magenta Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "jade-succulent-birthday-gift-set",
-      "name": "Jade Succulent Birthday Gift Set",
-      "description": "Send Jade Succulent Birthday Gift Set across the USA with BlossomPot.",
-      "price": 56.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250912183033/jade-succulent-birthday-gift-set.jpg"
-      ],
-      "sku": "jade-succulent-birthday-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/jade-succulent-birthday-gift-set",
-      "seoTitle": "Jade Succulent Birthday Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Jade Succulent Birthday Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "a-day-off",
       "name": "A Day Off",
       "description": "Send A Day Off across the USA with BlossomPot.",
@@ -11291,28 +9696,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "maranta-lemon-lime-tropical-plant-gift",
-      "name": "Maranta Lemon Lime Tropical Plant Gift",
-      "description": "Send Maranta Lemon Lime Tropical Plant Gift across the USA with BlossomPot.",
-      "price": 76.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181225/maranta-lemon-lime-tropical-plant-gift.jpg"
-      ],
-      "sku": "maranta-lemon-lime-tropical-plant-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/maranta-lemon-lime-tropical-plant-gift",
-      "seoTitle": "Maranta Lemon Lime Tropical Plant Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Maranta Lemon Lime Tropical Plant Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "summer-lovin",
       "name": "Summer Lovin",
       "description": "Send Summer Lovin across the USA with BlossomPot.",
@@ -11331,28 +9714,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/summer-lovin",
       "seoTitle": "Summer Lovin | USA Delivery | BlossomPot",
       "seoDescription": "Order Summer Lovin for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "charming-philodendron-birkin-in-ochre-pot",
-      "name": "Charming Philodendron Birkin in Ochre Pot",
-      "description": "Send Charming Philodendron Birkin in Ochre Pot across the USA with BlossomPot.",
-      "price": 81.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181155/charming-philodendron-birkin-in-ochre-pot.jpg"
-      ],
-      "sku": "charming-philodendron-birkin-in-ochre-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/charming-philodendron-birkin-in-ochre-pot",
-      "seoTitle": "Charming Philodendron Birkin in Ochre Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Charming Philodendron Birkin in Ochre Pot for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -12856,28 +11217,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "glossy-burgundy-ficus-plant-6-inches",
-      "name": "Glossy Burgundy Ficus Plant 6 inches",
-      "description": "Send Glossy Burgundy Ficus Plant 6 inches across the USA with BlossomPot.",
-      "price": 76.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181216/glossy-burgundy-ficus-plant-6-inches.jpg"
-      ],
-      "sku": "glossy-burgundy-ficus-plant-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/glossy-burgundy-ficus-plant-6-inches",
-      "seoTitle": "Glossy Burgundy Ficus Plant 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Glossy Burgundy Ficus Plant 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "thanksgiving-wine-party-picnic-gift-crate",
       "name": "Thanksgiving Wine Party Picnic Gift Crate",
       "description": "Send Thanksgiving Wine Party Picnic Gift Crate across the USA with BlossomPot.",
@@ -12900,28 +11239,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "festive-dry-fruits-crate",
-      "name": "Festive Dry Fruits Crate",
-      "description": "Send Festive Dry Fruits Crate across the USA with BlossomPot.",
-      "price": 52.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170927/festive-dry-fruits-crate.jpg"
-      ],
-      "sku": "festive-dry-fruits-crate",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/festive-dry-fruits-crate",
-      "seoTitle": "Festive Dry Fruits Crate | USA Delivery | BlossomPot",
-      "seoDescription": "Order Festive Dry Fruits Crate for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "thanksgiving-wine-duo-italian-gift-basket",
       "name": "Thanksgiving Wine Duo Italian Gift Basket",
       "description": "Send Thanksgiving Wine Duo Italian Gift Basket across the USA with BlossomPot.",
@@ -12940,28 +11257,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/thanksgiving-wine-duo-italian-gift-basket",
       "seoTitle": "Thanksgiving Wine Duo Italian Gift Basket | USA Delivery | BlossomPot",
       "seoDescription": "Order Thanksgiving Wine Duo Italian Gift Basket for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "vibrant-ficus-elastica-ruby-pink-6-inches",
-      "name": "Vibrant Ficus Elastica Ruby Pink 6 inches",
-      "description": "Send Vibrant Ficus Elastica Ruby Pink 6 inches across the USA with BlossomPot.",
-      "price": 81.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181303/vibrant-ficus-elastica-ruby-pink-6-inches.jpg"
-      ],
-      "sku": "vibrant-ficus-elastica-ruby-pink-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/vibrant-ficus-elastica-ruby-pink-6-inches",
-      "seoTitle": "Vibrant Ficus Elastica Ruby Pink 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Vibrant Ficus Elastica Ruby Pink 6 inches for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -13010,226 +11305,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "parlor-palm-tabletop-gift",
-      "name": "Parlor Palm Tabletop Gift",
-      "description": "Send Parlor Palm Tabletop Gift across the USA with BlossomPot.",
-      "price": 57.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20251127200940/parlor-palm-tabletop-gift.jpg"
-      ],
-      "sku": "parlor-palm-tabletop-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/parlor-palm-tabletop-gift",
-      "seoTitle": "Parlor Palm Tabletop Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Parlor Palm Tabletop Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "glossy-burgundy-ficus-plant",
-      "name": "Glossy Burgundy Ficus Plant",
-      "description": "Send Glossy Burgundy Ficus Plant across the USA with BlossomPot.",
-      "price": 64.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181215/glossy-burgundy-ficus-plant.jpg"
-      ],
-      "sku": "glossy-burgundy-ficus-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/glossy-burgundy-ficus-plant",
-      "seoTitle": "Glossy Burgundy Ficus Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Glossy Burgundy Ficus Plant for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "stylish-zz-plant-in-grey-ceramic-6-inches",
-      "name": "Stylish ZZ Plant in Grey Ceramic 6 inches",
-      "description": "Send Stylish ZZ Plant in Grey Ceramic 6 inches across the USA with BlossomPot.",
-      "price": 123.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181259/stylish-zz-plant-in-grey-ceramic-6-inches.jpg"
-      ],
-      "sku": "stylish-zz-plant-in-grey-ceramic-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/stylish-zz-plant-in-grey-ceramic-6-inches",
-      "seoTitle": "Stylish ZZ Plant in Grey Ceramic 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Stylish ZZ Plant in Grey Ceramic 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "modern-ficus-lyrata-plant-in-grey-pot-6-inches",
-      "name": "Modern Ficus Lyrata Plant in Grey Pot 6 inches",
-      "description": "Send Modern Ficus Lyrata Plant in Grey Pot 6 inches across the USA with BlossomPot.",
-      "price": 86.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181233/modern-ficus-lyrata-plant-in-grey-pot-6-inches.jpg"
-      ],
-      "sku": "modern-ficus-lyrata-plant-in-grey-pot-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/modern-ficus-lyrata-plant-in-grey-pot-6-inches",
-      "seoTitle": "Modern Ficus Lyrata Plant in Grey Pot 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Modern Ficus Lyrata Plant in Grey Pot 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "braided-money-tree-for-good-fortune-in-blue-pot-6-inches",
-      "name": "Braided Money Tree for Good Fortune in Blue Pot 6 inches",
-      "description": "Send Braided Money Tree for Good Fortune in Blue Pot 6 inches across the USA with BlossomPot.",
-      "price": 114.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181151/braided-money-tree-for-good-fortune-in-blue-pot-6-inches.jpg"
-      ],
-      "sku": "braided-money-tree-for-good-fortune-in-blue-pot-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/braided-money-tree-for-good-fortune-in-blue-pot-6-inches",
-      "seoTitle": "Braided Money Tree for Good Fortune in Blue Pot 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Braided Money Tree for Good Fortune in Blue Pot 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "braided-money-tree-for-good-fortune-in-white-pot",
-      "name": "Braided Money Tree for Good Fortune in White Pot",
-      "description": "Send Braided Money Tree for Good Fortune in White Pot across the USA with BlossomPot.",
-      "price": 86.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181154/braided-money-tree-for-good-fortune-in-white-pot.jpg"
-      ],
-      "sku": "braided-money-tree-for-good-fortune-in-white-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/braided-money-tree-for-good-fortune-in-white-pot",
-      "seoTitle": "Braided Money Tree for Good Fortune in White Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Braided Money Tree for Good Fortune in White Pot for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "stylish-zz-plant-in-ochre-ceramic",
-      "name": "Stylish ZZ Plant in Ochre Ceramic",
-      "description": "Send Stylish ZZ Plant in Ochre Ceramic across the USA with BlossomPot.",
-      "price": 94.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181301/stylish-zz-plant-in-ochre-ceramic.jpg"
-      ],
-      "sku": "stylish-zz-plant-in-ochre-ceramic",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/stylish-zz-plant-in-ochre-ceramic",
-      "seoTitle": "Stylish ZZ Plant in Ochre Ceramic | USA Delivery | BlossomPot",
-      "seoDescription": "Order Stylish ZZ Plant in Ochre Ceramic for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "elegant-ficus-elastica-tineke-in-white-pot",
-      "name": "Elegant Ficus Elastica Tineke in White Pot",
-      "description": "Send Elegant Ficus Elastica Tineke in White Pot across the USA with BlossomPot.",
-      "price": 76.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181211/elegant-ficus-elastica-tineke-in-white-pot.jpg"
-      ],
-      "sku": "elegant-ficus-elastica-tineke-in-white-pot",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/elegant-ficus-elastica-tineke-in-white-pot",
-      "seoTitle": "Elegant Ficus Elastica Tineke in White Pot | USA Delivery | BlossomPot",
-      "seoDescription": "Order Elegant Ficus Elastica Tineke in White Pot for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "modern-ficus-lyrata-plant-in-white-pot-6-inches",
-      "name": "Modern Ficus Lyrata Plant in White Pot 6 inches",
-      "description": "Send Modern Ficus Lyrata Plant in White Pot 6 inches across the USA with BlossomPot.",
-      "price": 86.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181234/modern-ficus-lyrata-plant-in-white-pot-6-inches.jpg"
-      ],
-      "sku": "modern-ficus-lyrata-plant-in-white-pot-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/modern-ficus-lyrata-plant-in-white-pot-6-inches",
-      "seoTitle": "Modern Ficus Lyrata Plant in White Pot 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Modern Ficus Lyrata Plant in White Pot 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "parlor-palm-tabletop-gift-6-inches",
-      "name": "Parlor Palm Tabletop Gift 6 inches",
-      "description": "Send Parlor Palm Tabletop Gift 6 inches across the USA with BlossomPot.",
-      "price": 72.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612211052/parlor-palm-tabletop-gift-6-inches.jpg"
-      ],
-      "sku": "parlor-palm-tabletop-gift-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/parlor-palm-tabletop-gift-6-inches",
-      "seoTitle": "Parlor Palm Tabletop Gift 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Parlor Palm Tabletop Gift 6 inches for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "chocolate-mousse-torte-cakes",
       "name": "Chocolate Mousse Torte Cakes",
       "description": "Send Chocolate Mousse Torte Cakes across the USA with BlossomPot.",
@@ -13248,28 +11323,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/chocolate-mousse-torte-cakes",
       "seoTitle": "Chocolate Mousse Torte Cakes | USA Delivery | BlossomPot",
       "seoDescription": "Order Chocolate Mousse Torte Cakes for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "elegant-ficus-elastica-tineke-in-blue-pot-6-inches",
-      "name": "Elegant Ficus Elastica Tineke in Blue Pot 6 inches",
-      "description": "Send Elegant Ficus Elastica Tineke in Blue Pot 6 inches across the USA with BlossomPot.",
-      "price": 111.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250612181207/elegant-ficus-elastica-tineke-in-blue-pot-6-inches.jpg"
-      ],
-      "sku": "elegant-ficus-elastica-tineke-in-blue-pot-6-inches",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/elegant-ficus-elastica-tineke-in-blue-pot-6-inches",
-      "seoTitle": "Elegant Ficus Elastica Tineke in Blue Pot 6 inches | USA Delivery | BlossomPot",
-      "seoDescription": "Order Elegant Ficus Elastica Tineke in Blue Pot 6 inches for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -13472,28 +11525,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "floral-diyas-with-greeting-card-and-soan-papdi",
-      "name": "Floral Diyas With Greeting Card And Soan Papdi",
-      "description": "Send Floral Diyas With Greeting Card And Soan Papdi across the USA with BlossomPot.",
-      "price": 47.49,
-      "currency": "USD",
-      "categorySlug": "flowers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170928/floral-diyas-with-greeting-card-and-soan-papdi.jpg"
-      ],
-      "sku": "floral-diyas-with-greeting-card-and-soan-papdi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/floral-diyas-with-greeting-card-and-soan-papdi",
-      "seoTitle": "Floral Diyas With Greeting Card And Soan Papdi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Floral Diyas With Greeting Card And Soan Papdi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "champagne-and-truffles-gift-basket",
       "name": "Champagne And Truffles Gift Basket",
       "description": "Send Champagne And Truffles Gift Basket across the USA with BlossomPot.",
@@ -13556,28 +11587,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/superman-theme-chocolate-cake",
       "seoTitle": "Superman Theme Chocolate Cake | USA Delivery | BlossomPot",
       "seoDescription": "Order Superman Theme Chocolate Cake for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "floral-diyas-with-greeting-card-and-dry-fruits",
-      "name": "Floral Diyas With Greeting Card And Dry Fruits",
-      "description": "Send Floral Diyas With Greeting Card And Dry Fruits across the USA with BlossomPot.",
-      "price": 47.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170928/floral-diyas-with-greeting-card-and-dry-fruits.jpg"
-      ],
-      "sku": "floral-diyas-with-greeting-card-and-dry-fruits",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/floral-diyas-with-greeting-card-and-dry-fruits",
-      "seoTitle": "Floral Diyas With Greeting Card And Dry Fruits | USA Delivery | BlossomPot",
-      "seoDescription": "Order Floral Diyas With Greeting Card And Dry Fruits for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -13714,51 +11723,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "mopleez-gulab-jamun-1-kg",
-      "name": "Mopleez Gulab Jamun 1 Kg",
-      "description": "Send Mopleez Gulab Jamun 1 Kg across the USA with BlossomPot.",
-      "price": 48.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170901/mopleez-gulab-jamun-1-kg.jpg"
-      ],
-      "sku": "mopleez-gulab-jamun-1-kg",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/mopleez-gulab-jamun-1-kg",
-      "seoTitle": "Mopleez Gulab Jamun 1 Kg | USA Delivery | BlossomPot",
-      "seoDescription": "Order Mopleez Gulab Jamun 1 Kg for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "brilliant-duo-rakhi-gift-collection",
-      "name": "Brilliant Duo Rakhi Gift Collection",
-      "description": "Send Brilliant Duo Rakhi Gift Collection across the USA with BlossomPot.",
-      "price": 92.49,
-      "compareAtPrice": 102.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152534/brilliant-duo-rakhi-gift-collection.jpg"
-      ],
-      "sku": "brilliant-duo-rakhi-gift-collection",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/brilliant-duo-rakhi-gift-collection",
-      "seoTitle": "Brilliant Duo Rakhi Gift Collection | USA Delivery | BlossomPot",
-      "seoDescription": "Order Brilliant Duo Rakhi Gift Collection for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "tempting-chocolate-brownie-cake",
       "name": "Tempting Chocolate Brownie Cake",
       "description": "Send Tempting Chocolate Brownie Cake across the USA with BlossomPot.",
@@ -13891,98 +11855,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "pearly-style-rakhi-n-personalised-frame-for-brother",
-      "name": "Pearly Style Rakhi N Personalised Frame For Brother",
-      "description": "Send Pearly Style Rakhi N Personalised Frame For Brother across the USA with BlossomPot.",
-      "price": 90.49,
-      "compareAtPrice": 100.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152635/pearly-style-rakhi-n-personalised-frame-for-brother.jpg"
-      ],
-      "sku": "pearly-style-rakhi-n-personalised-frame-for-brother",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pearly-style-rakhi-n-personalised-frame-for-brother",
-      "seoTitle": "Pearly Style Rakhi N Personalised Frame For Brother | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pearly Style Rakhi N Personalised Frame For Brother for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "intertwined-minimalist-dora-rakhi-n-almond-soan-papdi",
-      "name": "Intertwined Minimalist Dora Rakhi N Almond Soan Papdi",
-      "description": "Send Intertwined Minimalist Dora Rakhi N Almond Soan Papdi across the USA with BlossomPot.",
-      "price": 87.99,
-      "compareAtPrice": 97.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152619/intertwined-minimalist-dora-rakhi-n-almond-soan-papdi.jpg"
-      ],
-      "sku": "intertwined-minimalist-dora-rakhi-n-almond-soan-papdi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/intertwined-minimalist-dora-rakhi-n-almond-soan-papdi",
-      "seoTitle": "Intertwined Minimalist Dora Rakhi N Almond Soan Papdi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Intertwined Minimalist Dora Rakhi N Almond Soan Papdi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "ethereal-ganesha-harmony-rakhi-n-nutty-treasures",
-      "name": "Ethereal Ganesha Harmony Rakhi N Nutty Treasures",
-      "description": "Send Ethereal Ganesha Harmony Rakhi N Nutty Treasures across the USA with BlossomPot.",
-      "price": 99.99,
-      "compareAtPrice": 109.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152553/ethereal-ganesha-harmony-rakhi-n-nutty-treasures.jpg"
-      ],
-      "sku": "ethereal-ganesha-harmony-rakhi-n-nutty-treasures",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ethereal-ganesha-harmony-rakhi-n-nutty-treasures",
-      "seoTitle": "Ethereal Ganesha Harmony Rakhi N Nutty Treasures | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ethereal Ganesha Harmony Rakhi N Nutty Treasures for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "celestial-beads-serenade-rakhi-n-roasted-almonds-gift-set",
-      "name": "Celestial Beads Serenade Rakhi N Roasted Almonds Gift Set",
-      "description": "Send Celestial Beads Serenade Rakhi N Roasted Almonds Gift Set across the USA with BlossomPot.",
-      "price": 89.49,
-      "compareAtPrice": 99.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152538/celestial-beads-serenade-rakhi-n-roasted-almonds-gift-set.jpg"
-      ],
-      "sku": "celestial-beads-serenade-rakhi-n-roasted-almonds-gift-set",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/celestial-beads-serenade-rakhi-n-roasted-almonds-gift-set",
-      "seoTitle": "Celestial Beads Serenade Rakhi N Roasted Almonds Gift Set | USA Delivery | BlossomPot",
-      "seoDescription": "Order Celestial Beads Serenade Rakhi N Roasted Almonds Gift Set for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "best-dad-tempting-chocolate-cake",
       "name": "Best Dad Tempting Chocolate Cake",
       "description": "Send Best Dad Tempting Chocolate Cake across the USA with BlossomPot.",
@@ -14067,29 +11939,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/sweet-symphony",
       "seoTitle": "Sweet Symphony | USA Delivery | BlossomPot",
       "seoDescription": "Order Sweet Symphony for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "crimson-majestic-pearl-rakhi-n-ferrero-delight",
-      "name": "Crimson Majestic Pearl Rakhi N Ferrero Delight",
-      "description": "Send Crimson Majestic Pearl Rakhi N Ferrero Delight across the USA with BlossomPot.",
-      "price": 92.99,
-      "compareAtPrice": 102.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260722152539/crimson-majestic-pearl-rakhi-n-ferrero-delight.jpg"
-      ],
-      "sku": "crimson-majestic-pearl-rakhi-n-ferrero-delight",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/crimson-majestic-pearl-rakhi-n-ferrero-delight",
-      "seoTitle": "Crimson Majestic Pearl Rakhi N Ferrero Delight | USA Delivery | BlossomPot",
-      "seoDescription": "Order Crimson Majestic Pearl Rakhi N Ferrero Delight for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -14354,28 +12203,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/ramadan-special-arabian-nights-basket-hamper",
       "seoTitle": "Ramadan Special Arabian Nights Basket Hamper | USA Delivery | BlossomPot",
       "seoDescription": "Order Ramadan Special Arabian Nights Basket Hamper for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "happy-ramadan-chocolates-and-dry-fruits-hamper",
-      "name": "Happy Ramadan Chocolates And Dry Fruits Hamper",
-      "description": "Send Happy Ramadan Chocolates And Dry Fruits Hamper across the USA with BlossomPot.",
-      "price": 98.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260312170500/happy-ramadan-chocolates-and-dry-fruits-hamper.jpg"
-      ],
-      "sku": "happy-ramadan-chocolates-and-dry-fruits-hamper",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/happy-ramadan-chocolates-and-dry-fruits-hamper",
-      "seoTitle": "Happy Ramadan Chocolates And Dry Fruits Hamper | USA Delivery | BlossomPot",
-      "seoDescription": "Order Happy Ramadan Chocolates And Dry Fruits Hamper for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -14798,50 +12625,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "floral-diyas-with-soan-papdi",
-      "name": "Floral Diyas With Soan Papdi",
-      "description": "Send Floral Diyas With Soan Papdi across the USA with BlossomPot.",
-      "price": 49.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170928/floral-diyas-with-soan-papdi.jpg"
-      ],
-      "sku": "floral-diyas-with-soan-papdi",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/floral-diyas-with-soan-papdi",
-      "seoTitle": "Floral Diyas With Soan Papdi | USA Delivery | BlossomPot",
-      "seoDescription": "Order Floral Diyas With Soan Papdi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "kaju-katli-340-gms",
-      "name": "Kaju Katli 340 Gms",
-      "description": "Send Kaju Katli 340 Gms across the USA with BlossomPot.",
-      "price": 46.99,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170916/kaju-katli-340-gms.jpg"
-      ],
-      "sku": "kaju-katli-340-gms",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/kaju-katli-340-gms",
-      "seoTitle": "Kaju Katli 340 Gms | USA Delivery | BlossomPot",
-      "seoDescription": "Order Kaju Katli 340 Gms for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "haldiram-milkcake-with-greeting-card",
       "name": "Haldiram Milkcake With Greeting Card",
       "description": "Send Haldiram Milkcake With Greeting Card across the USA with BlossomPot.",
@@ -14882,28 +12665,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/ferrero-aur-holi",
       "seoTitle": "Ferrero Aur Holi | USA Delivery | BlossomPot",
       "seoDescription": "Order Ferrero Aur Holi for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "holi-with-soan",
-      "name": "Holi with Soan",
-      "description": "Send Holi with Soan across the USA with BlossomPot.",
-      "price": 46.49,
-      "currency": "USD",
-      "categorySlug": "celebration-gifts",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170914/holi-with-soan.jpg"
-      ],
-      "sku": "holi-with-soan",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/holi-with-soan",
-      "seoTitle": "Holi with Soan | USA Delivery | BlossomPot",
-      "seoDescription": "Order Holi with Soan for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -15150,28 +12911,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "gone-fishing-jade-bonsai",
-      "name": "Gone Fishing Jade Bonsai",
-      "description": "Send Gone Fishing Jade Bonsai across the USA with BlossomPot.",
-      "price": 95.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/gone-fishing-jade-bonsai.jpg"
-      ],
-      "sku": "gone-fishing-jade-bonsai",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/gone-fishing-jade-bonsai",
-      "seoTitle": "Gone Fishing Jade Bonsai | USA Delivery | BlossomPot",
-      "seoDescription": "Order Gone Fishing Jade Bonsai for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "red-and-gold-eternal-rose-arrangement",
       "name": "Red And Gold Eternal Rose Arrangement",
       "description": "Send Red And Gold Eternal Rose Arrangement across the USA with BlossomPot.",
@@ -15322,28 +13061,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/love-you-to-the-moon-n-back-wind-chime",
       "seoTitle": "Love You To The Moon N Back Wind Chime | USA Delivery | BlossomPot",
       "seoDescription": "Order Love You To The Moon N Back Wind Chime for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "zen-reflections-juniper-bonsai-plant",
-      "name": "Zen Reflections Juniper Bonsai Plant",
-      "description": "Send Zen Reflections Juniper Bonsai Plant across the USA with BlossomPot.",
-      "price": 92.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/zen-reflections-juniper-bonsai-plant.jpg"
-      ],
-      "sku": "zen-reflections-juniper-bonsai-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/zen-reflections-juniper-bonsai-plant",
-      "seoTitle": "Zen Reflections Juniper Bonsai Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Zen Reflections Juniper Bonsai Plant for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -15987,28 +13704,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "birthday-zebra-succulent-gift",
-      "name": "Birthday Zebra Succulent Gift",
-      "description": "Send Birthday Zebra Succulent Gift across the USA with BlossomPot.",
-      "price": 65.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/birthday-zebra-succulent-gift.jpg"
-      ],
-      "sku": "birthday-zebra-succulent-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/birthday-zebra-succulent-gift",
-      "seoTitle": "Birthday Zebra Succulent Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Birthday Zebra Succulent Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "one-dozen-blushing-lavender-roses",
       "name": "One Dozen Blushing Lavender Roses",
       "description": "Send One Dozen Blushing Lavender Roses across the USA with BlossomPot.",
@@ -16027,50 +13722,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/one-dozen-blushing-lavender-roses",
       "seoTitle": "One Dozen Blushing Lavender Roses | USA Delivery | BlossomPot",
       "seoDescription": "Order One Dozen Blushing Lavender Roses for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "birthday-bliss-succulent-gift",
-      "name": "Birthday Bliss Succulent Gift",
-      "description": "Send Birthday Bliss Succulent Gift across the USA with BlossomPot.",
-      "price": 65.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/birthday-bliss-succulent-gift.jpg"
-      ],
-      "sku": "birthday-bliss-succulent-gift",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/birthday-bliss-succulent-gift",
-      "seoTitle": "Birthday Bliss Succulent Gift | USA Delivery | BlossomPot",
-      "seoDescription": "Order Birthday Bliss Succulent Gift for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "sweetheart-bamboo-plant",
-      "name": "Sweetheart Bamboo Plant",
-      "description": "Send Sweetheart Bamboo Plant across the USA with BlossomPot.",
-      "price": 106.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250501170357/sweetheart-bamboo-plant.jpg"
-      ],
-      "sku": "sweetheart-bamboo-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/sweetheart-bamboo-plant",
-      "seoTitle": "Sweetheart Bamboo Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Sweetheart Bamboo Plant for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -16559,28 +14210,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "pink-calla-lily-potted-plant",
-      "name": "Pink Calla Lily Potted Plant",
-      "description": "Send Pink Calla Lily Potted Plant across the USA with BlossomPot.",
-      "price": 89.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/pink-calla-lily-potted-plant.jpg"
-      ],
-      "sku": "pink-calla-lily-potted-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pink-calla-lily-potted-plant",
-      "seoTitle": "Pink Calla Lily Potted Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pink Calla Lily Potted Plant for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "one-dozen-roses-with-chocolate-drizzled-oreos",
       "name": "One Dozen Roses with Chocolate Drizzled Oreos",
       "description": "Send One Dozen Roses with Chocolate Drizzled Oreos across the USA with BlossomPot.",
@@ -16621,28 +14250,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/one-dozen-red-and-pink-roses-with-chocolates-and-a-bear",
       "seoTitle": "One Dozen Red and Pink Roses with Chocolates and a Bear | USA Delivery | BlossomPot",
       "seoDescription": "Order One Dozen Red and Pink Roses with Chocolates and a Bear for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "sweet-for-you-succulent-bouquet",
-      "name": "Sweet For You Succulent Bouquet",
-      "description": "Send Sweet For You Succulent Bouquet across the USA with BlossomPot.",
-      "price": 112.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/sweet-for-you-succulent-bouquet.jpg"
-      ],
-      "sku": "sweet-for-you-succulent-bouquet",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/sweet-for-you-succulent-bouquet",
-      "seoTitle": "Sweet For You Succulent Bouquet | USA Delivery | BlossomPot",
-      "seoDescription": "Order Sweet For You Succulent Bouquet for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -16889,28 +14496,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "white-rose-succulent-bouquet-premium",
-      "name": "White Rose Succulent Bouquet Premium",
-      "description": "Send White Rose Succulent Bouquet Premium across the USA with BlossomPot.",
-      "price": 118.99,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20251023210010/white-rose-succulent-bouquet-premium.jpg"
-      ],
-      "sku": "white-rose-succulent-bouquet-premium",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/white-rose-succulent-bouquet-premium",
-      "seoTitle": "White Rose Succulent Bouquet Premium | USA Delivery | BlossomPot",
-      "seoDescription": "Order White Rose Succulent Bouquet Premium for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "diyas-with-delights",
       "name": "Diyas With Delights",
       "description": "Send Diyas With Delights across the USA with BlossomPot.",
@@ -16951,94 +14536,6 @@
       "sourceUrl": "https://www.fnp.com/usa/gift/merry-moments-mug",
       "seoTitle": "Merry Moments Mug | USA Delivery | BlossomPot",
       "seoDescription": "Order Merry Moments Mug for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "pink-azalea-bonsai",
-      "name": "Pink Azalea Bonsai",
-      "description": "Send Pink Azalea Bonsai across the USA with BlossomPot.",
-      "price": 89.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260625153515/pink-azalea-bonsai.jpg"
-      ],
-      "sku": "pink-azalea-bonsai",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pink-azalea-bonsai",
-      "seoTitle": "Pink Azalea Bonsai | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pink Azalea Bonsai for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "heart-bamboo-plant",
-      "name": "Heart Bamboo Plant",
-      "description": "Send Heart Bamboo Plant across the USA with BlossomPot.",
-      "price": 56.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/heart-bamboo-plant.jpg"
-      ],
-      "sku": "heart-bamboo-plant",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/heart-bamboo-plant",
-      "seoTitle": "Heart Bamboo Plant | USA Delivery | BlossomPot",
-      "seoDescription": "Order Heart Bamboo Plant for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "pink-rose-succulent-garden-regular",
-      "name": "Pink Rose Succulent Garden Regular",
-      "description": "Send Pink Rose Succulent Garden Regular across the USA with BlossomPot.",
-      "price": 65.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20251023210007/pink-rose-succulent-garden-regular.jpg"
-      ],
-      "sku": "pink-rose-succulent-garden-regular",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/pink-rose-succulent-garden-regular",
-      "seoTitle": "Pink Rose Succulent Garden Regular | USA Delivery | BlossomPot",
-      "seoDescription": "Order Pink Rose Succulent Garden Regular for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
-      "slug": "glad-tidings-money-tree",
-      "name": "Glad Tidings Money Tree",
-      "description": "Send Glad Tidings Money Tree across the USA with BlossomPot.",
-      "price": 89.49,
-      "currency": "USD",
-      "categorySlug": "plants",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/glad-tidings-money-tree.jpg"
-      ],
-      "sku": "glad-tidings-money-tree",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/glad-tidings-money-tree",
-      "seoTitle": "Glad Tidings Money Tree | USA Delivery | BlossomPot",
-      "seoDescription": "Order Glad Tidings Money Tree for USA delivery. Price and product details match the FNP USA product list.",
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
@@ -17901,28 +15398,6 @@
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
     {
-      "slug": "ferrero-rocher-with-kaju-katli-and-almonds",
-      "name": "Ferrero Rocher With Kaju Katli And Almonds",
-      "description": "Send Ferrero Rocher With Kaju Katli And Almonds across the USA with BlossomPot.",
-      "price": 59.49,
-      "currency": "USD",
-      "categorySlug": "gift-hampers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170926/ferrero-rocher-with-kaju-katli-and-almonds.jpg"
-      ],
-      "sku": "ferrero-rocher-with-kaju-katli-and-almonds",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/ferrero-rocher-with-kaju-katli-and-almonds",
-      "seoTitle": "Ferrero Rocher With Kaju Katli And Almonds | USA Delivery | BlossomPot",
-      "seoDescription": "Order Ferrero Rocher With Kaju Katli And Almonds for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
-    {
       "slug": "refreshing-fruits",
       "name": "Refreshing Fruits",
       "description": "Send Refreshing Fruits across the USA with BlossomPot.",
@@ -18591,13 +16066,6 @@
       "slug": "gift-hampers",
       "description": "Luxury curated gift boxes with treats and blooms.",
       "sortOrder": 9,
-      "published": true
-    },
-    {
-      "name": "Plants",
-      "slug": "plants",
-      "description": "Living green gifts that last beyond the celebration.",
-      "sortOrder": 10,
       "published": true
     },
     {
