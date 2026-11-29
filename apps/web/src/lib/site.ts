@@ -201,7 +201,6 @@ export const categoryOrder = [
   "valentines-day-gifts",
   "mothers-day-gifts",
   "wedding-gifts",
-  "plants",
   "celebration-gifts",
 ] as const;
 

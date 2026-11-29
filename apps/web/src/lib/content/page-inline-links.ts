@@ -43,8 +43,6 @@ export const storefrontPageNameLinks = [
   { phrase: "flower", href: categoryHref("flowers") },
   { phrase: "cakes", href: categoryHref("cakes") },
   { phrase: "cake", href: categoryHref("cakes") },
-  { phrase: "plants", href: categoryHref("plants") },
-  { phrase: "plant", href: categoryHref("plants") },
   { phrase: "weddings", href: categoryHref("wedding-gifts") },
   { phrase: "wedding", href: categoryHref("wedding-gifts") },
   { phrase: "combos", href: "/combos" },
@@ -102,7 +100,6 @@ export const categoryPageInlineLinks: Record<string, readonly { phrase: string; 
   ],
   "mothers-day-gifts": [
     { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "plants", href: categoryHref("plants") },
     { phrase: "bouquet", href: categoryHref("flower-bouquets") },
   ],
   "wedding-gifts": [
@@ -120,11 +117,6 @@ export const categoryPageInlineLinks: Record<string, readonly { phrase: string; 
     { phrase: "corporate-friendly", href: "/corporate-gifting" },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
-  ],
-  plants: [
-    { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
-    { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "gift", href: categoryHref("personalized-gifts") },
   ],
   "same-day-gifts": [
     { phrase: "flowers", href: categoryHref("flowers") },
@@ -384,7 +376,6 @@ export const blogPageInlineLinks: Record<string, readonly { phrase: string; href
     { phrase: "bouquet", href: categoryHref("flower-bouquets") },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "roses", href: "/flower-guide/rose" },
-    { phrase: "plants", href: categoryHref("plants") },
   ],
   "rose-color-meanings-for-gifting": [
     { phrase: "Valentine's Day", href: categoryHref("valentines-day-gifts") },
@@ -491,7 +482,6 @@ export const blogPageInlineLinks: Record<string, readonly { phrase: string; href
   "mothers-day-flower-delivery-online": [
     { phrase: "Mother's Day", href: categoryHref("mothers-day-gifts") },
     { phrase: "flowers", href: categoryHref("flowers") },
-    { phrase: "plants", href: categoryHref("plants") },
     { phrase: "bouquets", href: categoryHref("flower-bouquets") },
   ],
   "how-to-choose-a-gift-hamper-for-someone": [

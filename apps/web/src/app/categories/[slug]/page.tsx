@@ -53,6 +53,7 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (!isKnownCategorySlug(slug)) notFound();
   const path = await requestSeoPath(categoryHref(slug));
   await notFoundIfShoppingCountryDisabled(path);
   const seo = resolveCategoryPageSeo(slug, path);

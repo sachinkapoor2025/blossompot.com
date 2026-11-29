@@ -14,7 +14,6 @@ export const CATEGORY_PUBLIC_SLUG: Record<string, string> = {
   "wedding-gifts": "wedding-gifts",
   "personalized-gifts": "personalized-gifts",
   "gift-hampers": "gift-hampers",
-  plants: "plants",
   "same-day-gifts": "same-day-delivery",
   "celebration-gifts": "celebration-gifts",
 };

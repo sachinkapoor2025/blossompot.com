@@ -94,7 +94,7 @@ describe("in-memory combo initialization", { concurrency: 1 }, () => {
     assert.equal(saved?.description, "Edited by admin");
     assert.equal(saved?.createdAt, "2026-01-01T00:00:00.000Z");
 
-    await putProduct("plant", "plants", "Plant");
+    await putProduct("hamper", "gift-hampers", "Hamper");
     const second = await publishSeededMemoryCombos();
     assert.equal(second.ran, true);
     if (!second.ran) return;

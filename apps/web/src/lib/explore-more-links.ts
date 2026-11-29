@@ -54,7 +54,7 @@ export function exploreMoreLinksForProduct(productSlug?: string, categorySlug?: 
       { label: "Valentine's flower guide", href: "/blog/valentines-day-flowers-delivery" },
     ],
     "mothers-day-gifts": [
-      { label: "Plants", href: categoryHref("plants") },
+      { label: "Fresh flowers", href: categoryHref("flowers") },
       { label: "Flower bouquets", href: categoryHref("flower-bouquets") },
       { label: "Mother's Day flower guide", href: "/blog/mothers-day-flower-delivery-online" },
     ],

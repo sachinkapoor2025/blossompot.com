@@ -31,14 +31,14 @@ describe("category country SEO", () => {
 
   it("keeps neutral copy for a country category without approved content", () => {
     const flowers = resolveCategoryPageSeo("flowers", "/flowers-to-uk");
-    const plants = resolveCategoryPageSeo("plants", "/plants-to-usa");
+    const wedding = resolveCategoryPageSeo("wedding-gifts", "/wedding-gifts-to-usa");
     assert.equal(flowers.source, "neutral");
     assert.equal(flowers.article, null);
     assert.equal(flowers.h1, "Flowers for UK");
-    assert.equal(plants.source, "neutral");
-    assert.equal(plants.h1, "Plants for USA");
+    assert.equal(wedding.source, "neutral");
+    assert.equal(wedding.h1, "Wedding Gifts for USA");
     assertNeutral(`${flowers.title} ${flowers.description} ${flowers.h1}`);
-    assertNeutral(`${plants.title} ${plants.description} ${plants.h1}`);
+    assertNeutral(`${wedding.title} ${wedding.description} ${wedding.h1}`);
   });
 
   it("uses distinct approved USA copy for the category routes", () => {
