@@ -336,7 +336,7 @@ describe("storefront-compatible combo publishing", { concurrency: false }, () =>
     assert.equal(Object.values(byVendor).reduce((sum, count) => sum + count, 0), dryRun.candidates.length);
     assert.notEqual(dryRun.candidates.length, 20);
     assert.equal(dryRun.vendorsConsidered >= 4, true);
-    assert.equal(dryRun.candidates.some((combo) => combo.components.some((part) => part.slug === "undimensioned-plant")), true);
+    assert.equal(dryRun.candidates.some((combo) => combo.components.some((part) => part.slug === "undimensioned-plant")), false);
     assert.equal(dryRun.candidates.some((combo) => combo.components.some((part) => part.slug.startsWith("oc-"))), false);
     assert.equal(dryRun.candidates.some((combo) => combo.components.some((part) => part.slug.startsWith("zip-"))), false);
     assert.equal(dryRun.candidates.some((combo) => combo.components.some((part) => part.slug.startsWith("closed-"))), false);
@@ -353,6 +353,7 @@ describe("storefront-compatible combo publishing", { concurrency: false }, () =>
     assert.equal((reasons.get("country-not-visible") ?? 0) >= 2, true);
     assert.equal((reasons.get("gbo-hidden") ?? 0) >= 1, true);
     assert.equal((reasons.get("unpublished") ?? 0) >= 1, true);
+    assert.equal((reasons.get("rakhi-hidden") ?? 0) >= 1, true);
     assert.equal((reasons.get("not-storefront-visible") ?? 0) >= 1, true);
     assert.equal(dryRun.skips.some((skip) => skip.slug === "collision-cake-collision-roses" && skip.reason === "product-slug"), true);
     assert.equal(dryRun.expectedWrites, dryRun.candidates.length - dryRun.skips.length);
@@ -410,7 +411,7 @@ describe("storefront-compatible combo publishing", { concurrency: false }, () =>
     assert.equal(plant.Item?.weight, undefined);
     assert.equal(
       (await store.queryCombos()).some((combo) => combo.productSlugs.includes("undimensioned-plant")),
-      true
+      false
     );
 
     await docClient.send(
