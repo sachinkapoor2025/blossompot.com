@@ -3,14 +3,12 @@
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  SCHEDULE_DELIVERY_HORIZON_DAYS,
   calendarDaysUntilDelivery,
   deliveryDateShippingLabel,
   deliveryDateShippingTier,
   isScheduleDeliveryClosedDay,
   isValidScheduleDeliveryDate,
   quoteCartDeliveryDateShipping,
-  scheduleDeliveryMaxDate,
   type DeliveryDateShippingTier,
 } from "@blossompot/shared";
 import { useCurrency } from "@/lib/currency-context";
@@ -48,14 +46,6 @@ function shiftDays(dateYmd: string, days: number): string {
 
 function monthKey(dateYmd: string): string {
   return dateYmd.slice(0, 7);
-}
-
-function lastOpenDate(min: string, max: string): string {
-  let cursor = max;
-  while (cursor >= min && isScheduleDeliveryClosedDay(cursor)) {
-    cursor = shiftDays(cursor, -1);
-  }
-  return cursor;
 }
 
 function monthCells(viewMonth: string): { ymd: string; inMonth: boolean }[] {
@@ -127,19 +117,13 @@ function deliveryMethods(min: string, max: string): Array<{ tier: DeliveryDateSh
 /** Customer-selectable delivery date. Saturday and Sunday stay closed. */
 export function ScheduleDeliveryPicker({
   className = "",
-  compact = false,
-  productNoun = "gift",
   onDateChange,
 }: {
   className?: string;
-  compact?: boolean;
-  /** Dynamic noun from product category, e.g. flowers / cake / gift */
-  productNoun?: string;
   /** Fired when the stored or newly chosen date changes. Empty when cleared. */
   onDateChange?: (dateYmd: string) => void;
 }) {
   const { min, max } = preferredDeliveryDateBounds();
-  const through = lastOpenDate(min, max);
   const { formatDisplay, displayCurrency, usdInrRate } = useCurrency();
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
@@ -201,13 +185,6 @@ export function ScheduleDeliveryPicker({
       <label htmlFor={fieldId} className="block text-sm font-semibold text-primary mb-1">
         Schedule delivery
       </label>
-      {!compact && (
-        <p className="text-xs text-slate-600 mb-2">
-          Choose when you want your {productNoun} delivered. Saturday and Sunday are unavailable.
-          You can pick any weekday in the next {SCHEDULE_DELIVERY_HORIZON_DAYS} days (through{" "}
-          <strong>{formatLong(through || scheduleDeliveryMaxDate())}</strong>).
-        </p>
-      )}
       <div className="relative max-w-xs">
         <button
           id={fieldId}

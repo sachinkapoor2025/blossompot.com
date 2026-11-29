@@ -36,12 +36,14 @@ function withPageNameLinks(links: readonly PhraseLink[]): PhraseLink[] {
 export function applyInlineLinks(
   text: string,
   links: readonly PhraseLink[],
-  options?: InlineLinkOptions
+  options?: InlineLinkOptions & { pageNames?: boolean }
 ): ReactNode {
   const used = options?.usedHrefs ?? new Set<string>();
   const usedPhrases = options?.usedPhrases ?? new Set<string>();
-  const matches = planInlineLinks(text, withPageNameLinks(links), {
-    ...options,
+  const { pageNames, ...planOptions } = options ?? {};
+  const source = pageNames === false ? links : withPageNameLinks(links);
+  const matches = planInlineLinks(text, source, {
+    ...planOptions,
     usedHrefs: used,
     usedPhrases,
     allOccurrences: options?.allOccurrences ?? true,

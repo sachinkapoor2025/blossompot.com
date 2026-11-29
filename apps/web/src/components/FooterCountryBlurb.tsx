@@ -16,7 +16,7 @@ export function FooterCountryBlurb() {
           iso
         ),
         [],
-        { currentPath: pathname }
+        { currentPath: pathname, pageNames: pathname === "/" ? false : undefined }
       )}
     </p>
   );

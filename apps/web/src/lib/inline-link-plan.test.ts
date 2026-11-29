@@ -242,13 +242,18 @@ describe("configured contextual links", () => {
         ...article.closing.paragraphs,
       ];
       if (page === "home") {
-        const names = planInlineLinks(paragraphs.join(" "), storefrontPageNameLinks, { allOccurrences: true });
-        assert.ok(names.some((match) => match.href === "/cakes"), "homepage copy links cakes");
-        assert.ok(names.some((match) => match.href === "/anniversary-gifts"), "homepage copy links anniversary");
-        assert.ok(
-          names.some((match) => match.href === "/valentines-day-gifts"),
-          "homepage copy links Valentine’s Day"
-        );
+        const body = [
+          ...paragraphs,
+          ...article.sections.flatMap((section) => (section.items ?? []).flatMap((item) => [item.title, item.text])),
+          ...article.faqs.flatMap((item) => [item.q, item.a]),
+        ].join("\n");
+        const names = planInlineLinks(body, seoArticleInlineLinks.home, { allOccurrences: true });
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "flower delivery to usa" && match.href === "/flowers-to-usa"), true);
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "cake delivery to usa" && match.href === "/cakes-to-usa"), true);
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "anniversary gifts to usa" && match.href === "/anniversary-gifts-to-usa"), true);
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "anniversary gifts delivery to usa"), true);
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "cake"), false);
+        assert.equal(names.some((match) => match.phrase.toLowerCase() === "flower"), false);
         continue;
       }
       const blocked = new Set(countrySeoHrefs(article).map(normalizeInternalPath));

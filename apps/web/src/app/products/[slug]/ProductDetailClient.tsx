@@ -129,11 +129,6 @@ export function ProductDetailClient({
     product.categorySlug,
     deliveryDestinationName(selectedIso, catalogName)
   );
-  const productNoun = product.categorySlug.includes("cake")
-    ? "cake"
-    : product.categorySlug.includes("flower") || product.categorySlug.includes("bouquet")
-      ? "flowers"
-      : "gift";
   const sessionId = useSessionId();
   const captureLead = useDebouncedLeadCapture(sessionId);
   const captureLeadNow = useLeadCapture(sessionId);
@@ -345,7 +340,7 @@ export function ProductDetailClient({
             </p>
           )}
 
-          <ScheduleDeliveryPicker className="mb-4" productNoun={productNoun} />
+          <ScheduleDeliveryPicker className="mb-4" />
 
           {!purchaseAllowed ? (
             <p className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700">

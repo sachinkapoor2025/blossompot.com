@@ -8,7 +8,7 @@ import { useStorefrontCountryIso } from "@/lib/use-storefront-country";
 export function WhyTrustUsSection() {
   const iso = useStorefrontCountryIso() ?? "US";
   const copy = (value: string) => localizeCopyForCountry(value, iso);
-  const linked = (value: string) => applyInlineLinks(copy(value), [], { currentPath: "/" });
+  const linked = (value: string) => applyInlineLinks(copy(value), [], { currentPath: "/", pageNames: false });
 
   return (
     <section className="bg-white border-y border-slate-100" aria-labelledby="why-trust-heading">

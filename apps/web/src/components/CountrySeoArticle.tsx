@@ -71,9 +71,10 @@ export function CountrySeoArticle({
 }) {
   const Heading = headingLevel;
   const inlineLinks = seoArticleInlineLinks[article.page] ?? [];
+  const phraseLinksOnly = article.page === "home";
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
-  const linkOpts = { usedHrefs, usedPhrases, currentPath };
+  const linkOpts = { usedHrefs, usedPhrases, currentPath, pageNames: phraseLinksOnly ? false : undefined };
   const linked = (paragraph: string) => applyInlineLinks(paragraph, inlineLinks, linkOpts);
   const stepSeparator = article.stepSeparator ?? " — ";
   const previewParagraphCount = 3;
@@ -117,10 +118,12 @@ export function CountrySeoArticle({
           {section.items.map((item) => (
             <div key={item.title}>
               <h3 className="font-display font-semibold text-primary">
-                {item.href ? (
+                {item.href && !phraseLinksOnly ? (
                   <Link href={item.href} className="hover:underline">
                     {item.title}
                   </Link>
+                ) : phraseLinksOnly ? (
+                  linked(item.title)
                 ) : (
                   item.title
                 )}
@@ -156,7 +159,11 @@ export function CountrySeoArticle({
         <h2 className={`font-display text-xl font-semibold text-primary mb-6${centerFaq ? " text-center" : ""}`}>
           {article.faqHeading ?? "Frequently asked questions"}
         </h2>
-        <FaqAccordion items={article.faqs} />
+        <FaqAccordion
+          items={article.faqs}
+          links={phraseLinksOnly ? inlineLinks : []}
+          pageNames={!phraseLinksOnly}
+        />
       </section>
     ) : null;
 
