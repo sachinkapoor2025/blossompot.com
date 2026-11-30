@@ -62,6 +62,11 @@ export const EMAIL_IMAGES = {
   anniversary: cdnImage("editorial/tile-anniversary.jpg", 1800, 1671),
   bouquets: cdnImage("editorial/tile-bouquets.jpg", 1920, 1357),
   hampersEditorial: cdnImage("editorial/tile-hampers.jpg", 2560, 1920),
+  /** Real catalog photos, converted from WebP to JPEG for Outlook and Gmail. */
+  gardenRomance: siteImage("email-templates/products/garden-romance-premium.jpg", 800, 800),
+  meantToBeBouquet: siteImage("email-templates/products/meant-to-be-bouquet-deluxe.jpg", 800, 800),
+  congratsCake: siteImage("email-templates/products/the-congrats-cake.jpg", 800, 800),
+  elegantRoseHamper: siteImage("email-templates/products/elegant-rose-indulgence-hamper.jpg", 800, 800),
   /** Same-origin JPEGs. The CDN copies of these files return 403. */
   hamperNutsLove: siteImage("uploads/orange-county/TFUSA003/TFUSA003.jpg", 1400, 1400),
   hamperDryFruit: siteImage("uploads/orange-county/TFUSRH2026-3/TFUSRH2026-3.jpg", 1500, 1500),

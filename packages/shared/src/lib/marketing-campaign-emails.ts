@@ -67,6 +67,11 @@ export type OfferStyleEmailConfig = {
   heroImageHeight?: number;
   /** Fallback behind the hero while the image loads. */
   heroImageBg?: string;
+  /**
+   * When false, the email does not include a homepage hero image.
+   * Birthday gifts uses catalogue product cards instead of the storefront banner.
+   */
+  includeHeroImage?: boolean;
   /** Display height of the header logo at width 168. */
   logoDisplayHeight?: number;
   offerEyebrow: string;
@@ -254,6 +259,54 @@ export const ANNIVERSARY_EMAIL_CONFIG = {
   unsubscribeLabel: "Unsubscribe",
 } as const;
 
+/**
+ * Published catalogue products used in the birthday email.
+ * Identity and price match `blossompot-catalog.json`.
+ * Photos are the same-origin JPEGs in EMAIL_IMAGES — Outlook does not render WebP,
+ * and several catalogue `.jpg` URLs are not safe to embed.
+ */
+export const BIRTHDAY_EMAIL_PRODUCTS = [
+  {
+    slug: "garden-romance-premium",
+    name: "Garden Romance Premium",
+    description: "Send Garden Romance Premium across the USA with BlossomPot.",
+    price: 89.49,
+    image: EMAIL_IMAGES.gardenRomance,
+  },
+  {
+    slug: "meant-to-be-bouquet-deluxe",
+    name: "Meant To Be Bouquet Deluxe",
+    description: "Send Meant To Be Bouquet Deluxe across the USA with BlossomPot.",
+    price: 89.49,
+    image: EMAIL_IMAGES.meantToBeBouquet,
+  },
+  {
+    slug: "the-congrats-cake",
+    name: "The CONGRATS Cake",
+    description: "Send The CONGRATS Cake across the USA with BlossomPot.",
+    price: 68.49,
+    image: EMAIL_IMAGES.congratsCake,
+  },
+  {
+    slug: "elegant-rose-indulgence-hamper",
+    name: "Elegant Rose Indulgence Hamper",
+    description: "Send Elegant Rose Indulgence Hamper across the USA with BlossomPot.",
+    price: 82.49,
+    image: EMAIL_IMAGES.elegantRoseHamper,
+  },
+] as const;
+
+function birthdayProductCards(): CampaignCard[] {
+  return BIRTHDAY_EMAIL_PRODUCTS.map((product) => ({
+    name: product.name,
+    description: product.description,
+    ...emailCardImage(product.image),
+    href: `${SITE}/products/${product.slug}`,
+    buttonText: "Buy Now",
+    priceLabel: `$${product.price.toFixed(2)}`,
+  }));
+}
+
 /** ═══════════════ TEMPLATE — Birthday gifts ═══════════════ */
 export const BIRTHDAY_EMAIL_CONFIG = {
   templateId: "birthday-gifts",
@@ -263,11 +316,12 @@ export const BIRTHDAY_EMAIL_CONFIG = {
     "Birthday cakes, bright bouquets, and gift hampers delivered across the USA.",
   logoUrl: LOGO,
   logoHref: SITE,
-  heroImageUrl: `${SITE}/banners/home-banner-birthday.jpg`,
-  heroImageHref: `${SITE}/birthday-gifts`,
-  heroImageAlt: "Birthday cakes and gifts from BlossomPot",
+  /** Homepage hero is not included. These fields stay so the shared offer type is satisfied. */
+  includeHeroImage: false,
+  heroImageUrl: EMAIL_IMAGES.gardenRomance.url,
+  heroImageHref: `${SITE}/products/garden-romance-premium`,
+  heroImageAlt: "Garden Romance Premium",
   logoDisplayHeight: emailDisplayHeight(EMAIL_IMAGES.logo, 168),
-  heroImageHeight: emailDisplayHeight(EMAIL_IMAGES.birthdayBanner, 600),
   offerEyebrow: "BIRTHDAY COLLECTION",
   offerHeadline: "Make Their Birthday Bloom",
   offerSubhead: "Cakes, flowers & gifts delivered on the day they celebrate",
@@ -283,37 +337,8 @@ export const BIRTHDAY_EMAIL_CONFIG = {
     { icon: "🎁", title: "Hampers & extras", description: "Complete the surprise with a curated gift box." },
   ] satisfies CampaignBenefit[],
   categoriesHeading: "Everything for the Birthday",
-  categoriesSubheading: "Start with a cake, add flowers, or send a full hamper — all in one order.",
-  categories: [
-    {
-      name: "Birthday Gifts",
-      description: "Occasion-ready picks for friends, family, and colleagues.",
-      ...emailCardImage(EMAIL_IMAGES.birthdayExtra),
-      href: `${SITE}/birthday-gifts`,
-      buttonText: "Shop Now",
-    },
-    {
-      name: "Cakes",
-      description: "The centerpiece of any birthday table.",
-      ...emailCardImage(EMAIL_IMAGES.cakes),
-      href: `${SITE}/cakes`,
-      buttonText: "Shop Now",
-    },
-    {
-      name: "Flowers",
-      description: "Fresh stems and mixed bouquets for a colorful hello.",
-      ...emailCardImage(EMAIL_IMAGES.freshFlowers),
-      href: `${SITE}/flowers`,
-      buttonText: "Shop Now",
-    },
-    {
-      name: "Gift Hampers",
-      description: "Treats and extras when you want to go bigger.",
-      ...emailCardImage(EMAIL_IMAGES.gourmet),
-      href: `${SITE}/gift-hampers`,
-      buttonText: "Shop Now",
-    },
-  ] satisfies CampaignCard[],
+  categoriesSubheading: "Fresh flowers, a celebration cake, and a rose hamper — each ready to send.",
+  categories: birthdayProductCards(),
   midCtaHeading: "Do Not Miss Their Special Day",
   midCtaBody: "Choose a delivery date, add a cake or bouquet, and we will deliver the celebration.",
   midCtaText: "Browse Birthday Gifts",
@@ -1206,7 +1231,10 @@ export function buildFreeShippingEmailHtml(
   const heroCell = cfg.heroImageBg
     ? ` align="center" bgcolor="${cfg.heroImageBg}" style="padding:0;line-height:0;font-size:0;background-color:${cfg.heroImageBg};"`
     : ` align="center" style="padding:0;line-height:0;font-size:0;"`;
-  const bodyRows = `
+  const heroRow =
+    cfg.includeHeroImage === false
+      ? ""
+      : `
           <!-- Hero image -->
           <tr>
             <td${heroCell}>
@@ -1214,7 +1242,8 @@ export function buildFreeShippingEmailHtml(
                 <img class="fluid" src="${escAttr(cfg.heroImageUrl)}" width="600"${heroHeight} alt="${escAttr(cfg.heroImageAlt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
               </a>
             </td>
-          </tr>
+          </tr>`;
+  const bodyRows = `${heroRow}
           <!-- Offer hero -->
           <tr>
             <td class="mobile-pad" align="center" bgcolor="${CREAM}" style="padding:36px 28px 32px 28px;background-color:${CREAM};border-bottom:1px solid #efe6d6;">
@@ -1291,10 +1320,32 @@ export function buildAnniversaryEmailHtml(
   return buildFreeShippingEmailHtml(cfg);
 }
 
+const BIRTHDAY_PRODUCT_IMAGE_PREFIX = `${SITE}/email-templates/products/`;
+
+function birthdayProductImageOrigin(assetOrigin?: string): string | null {
+  const trimmed = assetOrigin?.trim();
+  if (!trimmed) return null;
+  let origin: string;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    origin = url.origin;
+  } catch {
+    return null;
+  }
+  if (origin === SITE) return null;
+  if (origin === "http://localhost:3000" || origin === "http://127.0.0.1:3000") return null;
+  return origin;
+}
+
 export function buildBirthdayEmailHtml(
-  cfg: OfferStyleEmailConfig = BIRTHDAY_EMAIL_CONFIG
+  cfg: OfferStyleEmailConfig = BIRTHDAY_EMAIL_CONFIG,
+  options?: { assetOrigin?: string }
 ): string {
-  return buildFreeShippingEmailHtml(cfg);
+  const html = buildFreeShippingEmailHtml(cfg);
+  const origin = birthdayProductImageOrigin(options?.assetOrigin);
+  if (!origin) return html;
+  return html.replaceAll(BIRTHDAY_PRODUCT_IMAGE_PREFIX, `${origin}/email-templates/products/`);
 }
 
 /** Template 2 HTML — Starting at ₹343 / $3.99. */
