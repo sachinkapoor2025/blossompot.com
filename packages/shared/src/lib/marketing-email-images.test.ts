@@ -61,10 +61,12 @@ describe("installed marketing email images", () => {
     const html = buildBirthdayEmailHtml();
     assertInstalledEmail(html, [
       /https:\/\/www\.blossompot\.com\/birthday-gifts/,
-      /https:\/\/www\.blossompot\.com\/cakes/,
-      /https:\/\/www\.blossompot\.com\/flowers/,
-      /https:\/\/www\.blossompot\.com\/gift-hampers/,
+      /https:\/\/www\.blossompot\.com\/products\/garden-romance-premium/,
+      /https:\/\/www\.blossompot\.com\/products\/meant-to-be-bouquet-deluxe/,
+      /https:\/\/www\.blossompot\.com\/products\/the-congrats-cake/,
+      /https:\/\/www\.blossompot\.com\/products\/elegant-rose-indulgence-hamper/,
     ]);
+    assert.doesNotMatch(html, /banners\/home-banner|banner-independence-day/);
     assert.equal(readFileSync(join(PUBLIC_DIR, "birthday-gifts.html"), "utf8").replace(/\r\n/g, "\n"), html);
   });
 
