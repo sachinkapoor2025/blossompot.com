@@ -307,7 +307,7 @@ export function ProductDetailClient({
                     }`}
                   >
                     {option.label}
-                    {applicableCatalogShipping === 0
+                    {option.price === 0
                       ? " · Free"
                       : ` · ${format(option.price, product.currency)}`}
                   </button>

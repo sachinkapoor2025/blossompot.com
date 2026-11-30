@@ -307,19 +307,13 @@ export function quoteAddressShipmentShipping(input: {
   const catalogItems = input.items.filter((i) => i.shippingFee != null);
   const otherItems = input.items.filter((i) => i.shippingFee == null);
 
-  const catalogSubtotal = catalogItems.reduce(
-    (sum, i) => sum + cartLineUnitTotal(i) * i.quantity,
-    0
-  );
-  const catalogSubtotalUsd = toUsd(catalogSubtotal, input.currency, input.usdInrRate);
+  // Sheet fees stay on the product. The $14 threshold applies only to items
+  // that do not carry their own shippingFee.
   const rawCatalogCharge = catalogItems.reduce(
     (sum, i) => sum + (i.shippingFee ?? 0) * i.quantity,
     0
   );
-  const catalogCharge = roundDisplayAmount(
-    catalogSubtotalUsd >= FREE_SHIPPING_MIN_SUBTOTAL_USD ? 0 : rawCatalogCharge,
-    input.currency
-  );
+  const catalogCharge = roundDisplayAmount(rawCatalogCharge, input.currency);
 
   const byVendor = new Map<
     string,
@@ -373,11 +367,10 @@ export function quoteAddressShipmentShipping(input: {
  * Sheet-shipping amount to show on one cart or product line, in the same
  * currency as `line.shippingFee`.
  *
- * Catalog sheet fees are one bucket inside `quoteAddressShipmentShipping`:
- * the bucket is waived for every catalog line, or each line keeps
- * `shippingFee * quantity`. This does not re-decide the $14 threshold.
- * Threshold, Gift Baskets Overseas, and flash-combo charges are not split
- * onto lines — those items have no `shippingFee`, so this returns null.
+ * Sheet shipping stays on its own line as `shippingFee * quantity`.
+ * A catalog bucket whose fees are all zero is free. The $14 threshold is
+ * not applied here. Threshold, Gift Baskets Overseas, and flash-combo
+ * charges are not split onto lines — those items have no `shippingFee`.
  */
 export function applicableCatalogLineShippingCharge(
   quote: { perVendor: Array<Pick<FreeShippingQuote, "charge" | "policy">> },

@@ -114,6 +114,9 @@ export function productFitsMenuCategory(product: MenuProductText, categorySlug: 
   const additional = product.additionalCategorySlugs ?? [];
   if (additional.includes(category)) return true;
   if (hasExplicitMenuCategory(product)) return false;
+  // Sheet imports already have a real category. Do not also guess them onto
+  // Birthday, Hampers, or other menus from words in the name or description.
+  if ((product.tags ?? []).includes("tf-usa")) return false;
   const primary = (product.categorySlug ?? "").trim();
   if (!STOCKED_MENU_SOURCES.has(primary)) return false;
   const text = menuText(product);
