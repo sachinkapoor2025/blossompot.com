@@ -126,7 +126,7 @@ export const DEFAULT_PREMIUM_MARKETING_EMAIL_CONTENT: MarketingEmailContent = {
   footerTagline: "Connecting Hearts Across Borders",
   websiteUrl: SITE,
   websiteLabel: "www.blossompot.com",
-  orderEmail: "order@blossompot.com",
+  orderEmail: "support@blossompot.com",
   facebookUrl: "https://www.facebook.com/profile.php?id=61594220485535",
   facebookIconUrl: CDN_FB,
   instagramUrl: "https://www.instagram.com/blossompot_official/",
