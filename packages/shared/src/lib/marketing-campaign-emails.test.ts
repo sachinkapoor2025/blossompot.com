@@ -81,6 +81,20 @@ describe("birthday marketing email", () => {
     assert.equal(readFileSync(PUBLIC_BIRTHDAY_HTML, "utf8").replace(/\r\n/g, "\n"), html);
   });
 
+  it("serves product photographs from the Dev host without moving Buy Now links", () => {
+    const dev = "https://dev.dsjdlmcsa1pdc.amplifyapp.com";
+    const html = buildBirthdayEmailHtml(BIRTHDAY_EMAIL_CONFIG, { assetOrigin: dev });
+    for (const product of BIRTHDAY_EMAIL_PRODUCTS) {
+      assert.match(html, new RegExp(`src="${dev}/email-templates/products/${product.slug}\\.jpg"`));
+      assert.match(html, new RegExp(`href="https://www\\.blossompot\\.com/products/${product.slug}"`));
+      assert.doesNotMatch(html, new RegExp(`src="https://www\\.blossompot\\.com/email-templates/products/${product.slug}\\.jpg"`));
+    }
+    assert.match(html, /src="https:\/\/www\.blossompot\.com\/logo\.png"/);
+    assert.doesNotMatch(html, /localhost/);
+    assert.doesNotMatch(html, /src="http:/);
+    assert.equal(buildBirthdayEmailHtml(BIRTHDAY_EMAIL_CONFIG, { assetOrigin: "http://localhost:3000" }).includes("localhost"), false);
+  });
+
   it("matches published catalogue name, description, and price", () => {
     const catalogPath = join(
       dirname(fileURLToPath(import.meta.url)),

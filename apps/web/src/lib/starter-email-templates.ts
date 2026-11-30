@@ -108,7 +108,15 @@ export const STARTER_EMAIL_TEMPLATES: StarterEmailTemplateMeta[] = [
     templateId: BIRTHDAY_TEMPLATE_ID,
     name: BIRTHDAY_EMAIL_CONFIG.name,
     subject: BIRTHDAY_EMAIL_CONFIG.subject,
-    buildHtml: () => buildBirthdayEmailHtml(),
+    // Product JPEGs are served by the site that installed this template.
+    // Production does not have these files yet, so a Dev send must not point at www.
+    buildHtml: () =>
+      buildBirthdayEmailHtml(BIRTHDAY_EMAIL_CONFIG, {
+        assetOrigin: resolveCelebrateMomentsImageOrigin({
+          windowOrigin: typeof window !== "undefined" ? window.location.origin : undefined,
+          siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+        }),
+      }),
     htmlPath: "/email-templates/birthday-gifts.html",
   },
   {

@@ -1320,10 +1320,32 @@ export function buildAnniversaryEmailHtml(
   return buildFreeShippingEmailHtml(cfg);
 }
 
+const BIRTHDAY_PRODUCT_IMAGE_PREFIX = `${SITE}/email-templates/products/`;
+
+function birthdayProductImageOrigin(assetOrigin?: string): string | null {
+  const trimmed = assetOrigin?.trim();
+  if (!trimmed) return null;
+  let origin: string;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    origin = url.origin;
+  } catch {
+    return null;
+  }
+  if (origin === SITE) return null;
+  if (origin === "http://localhost:3000" || origin === "http://127.0.0.1:3000") return null;
+  return origin;
+}
+
 export function buildBirthdayEmailHtml(
-  cfg: OfferStyleEmailConfig = BIRTHDAY_EMAIL_CONFIG
+  cfg: OfferStyleEmailConfig = BIRTHDAY_EMAIL_CONFIG,
+  options?: { assetOrigin?: string }
 ): string {
-  return buildFreeShippingEmailHtml(cfg);
+  const html = buildFreeShippingEmailHtml(cfg);
+  const origin = birthdayProductImageOrigin(options?.assetOrigin);
+  if (!origin) return html;
+  return html.replaceAll(BIRTHDAY_PRODUCT_IMAGE_PREFIX, `${origin}/email-templates/products/`);
 }
 
 /** Template 2 HTML — Starting at ₹343 / $3.99. */
