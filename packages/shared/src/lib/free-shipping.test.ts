@@ -197,9 +197,9 @@ describe("quoteAddressShipmentShipping", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(flower.totalCharge, 0);
+    assert.equal(flower.totalCharge, 5);
     assert.equal(flower.perVendor[0]?.policy, "catalog");
-    assert.equal(flower.perVendor[0]?.qualifiesForFreeShipping, true);
+    assert.equal(flower.perVendor[0]?.qualifiesForFreeShipping, false);
 
     const cake = quoteAddressShipmentShipping({
       items: [
@@ -213,7 +213,7 @@ describe("quoteAddressShipmentShipping", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(cake.totalCharge, 0);
+    assert.equal(cake.totalCharge, 15.99);
 
     const freeHamper = quoteAddressShipmentShipping({
       items: [{ price: 107.49, quantity: 1, shippingFee: 0, productSlug: "happy-candy-box" }],
@@ -230,7 +230,7 @@ describe("quoteAddressShipmentShipping", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(mixedCart.totalCharge, BELOW_THRESHOLD_SHIPPING_USD);
+    assert.equal(mixedCart.totalCharge, 5 + BELOW_THRESHOLD_SHIPPING_USD);
   });
 });
 
@@ -246,7 +246,7 @@ describe("applicableCatalogLineShippingCharge", () => {
     assert.equal(applicableCatalogLineShippingCharge(quote, items[0]), 5);
   });
 
-  it("shows free shipping for a qualifying catalog line with a $5 sheet fee", () => {
+  it("keeps the $5 sheet fee when the product is above $14", () => {
     const items = [
       { price: 89.99, quantity: 1, shippingFee: 5, productSlug: "sweet-moments-bouquet" },
     ];
@@ -255,12 +255,12 @@ describe("applicableCatalogLineShippingCharge", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(quote.totalCharge, 0);
+    assert.equal(quote.totalCharge, 5);
     assert.equal(quote.perVendor[0]?.policy, "catalog");
-    assert.equal(applicableCatalogLineShippingCharge(quote, items[0]), 0);
+    assert.equal(applicableCatalogLineShippingCharge(quote, items[0]), 5);
   });
 
-  it("multiplies the sheet fee by quantity only while the bucket is still charged", () => {
+  it("multiplies the sheet fee by quantity even when the product total is above $14", () => {
     const charged = [{ price: 6, quantity: 2, shippingFee: 5, productSlug: "small-tf-sku" }];
     const chargedQuote = quoteAddressShipmentShipping({
       items: charged,
@@ -270,17 +270,17 @@ describe("applicableCatalogLineShippingCharge", () => {
     assert.equal(chargedQuote.totalCharge, 10);
     assert.equal(applicableCatalogLineShippingCharge(chargedQuote, charged[0]), 10);
 
-    const waived = [{ price: 8, quantity: 2, shippingFee: 5, productSlug: "small-tf-sku" }];
-    const waivedQuote = quoteAddressShipmentShipping({
-      items: waived,
+    const above = [{ price: 8, quantity: 2, shippingFee: 5, productSlug: "small-tf-sku" }];
+    const aboveQuote = quoteAddressShipmentShipping({
+      items: above,
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(waivedQuote.totalCharge, 0);
-    assert.equal(applicableCatalogLineShippingCharge(waivedQuote, waived[0]), 0);
+    assert.equal(aboveQuote.totalCharge, 10);
+    assert.equal(applicableCatalogLineShippingCharge(aboveQuote, above[0]), 10);
   });
 
-  it("waives every catalog line together once the combined subtotal qualifies", () => {
+  it("keeps each sheet fee when the combined product total is above $14", () => {
     const qualifying = [
       { price: 10, quantity: 1, shippingFee: 5, productSlug: "roses" },
       { price: 5, quantity: 1, shippingFee: 5, productSlug: "tulips" },
@@ -290,9 +290,9 @@ describe("applicableCatalogLineShippingCharge", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(qualifyingQuote.totalCharge, 0);
-    assert.equal(applicableCatalogLineShippingCharge(qualifyingQuote, qualifying[0]), 0);
-    assert.equal(applicableCatalogLineShippingCharge(qualifyingQuote, qualifying[1]), 0);
+    assert.equal(qualifyingQuote.totalCharge, 10);
+    assert.equal(applicableCatalogLineShippingCharge(qualifyingQuote, qualifying[0]), 5);
+    assert.equal(applicableCatalogLineShippingCharge(qualifyingQuote, qualifying[1]), 5);
 
     const under = [
       { price: 10, quantity: 1, shippingFee: 5, productSlug: "roses" },
@@ -337,7 +337,7 @@ describe("applicableCatalogLineShippingCharge", () => {
     assert.equal(applicableCatalogLineShippingCharge(flashQuote, flash[0]), null);
   });
 
-  it("keeps a non-catalog seller fee in the total when a catalog line is waived", () => {
+  it("adds the sheet fee and the other seller's threshold fee", () => {
     const items = [
       { price: 89.99, quantity: 1, shippingFee: 5, productSlug: "sweet-moments-bouquet" },
       { price: 3.99, quantity: 1, productSlug: "classic-red-rose-bouquet" },
@@ -347,8 +347,8 @@ describe("applicableCatalogLineShippingCharge", () => {
       currency: "USD",
       usdInrRate: 96,
     });
-    assert.equal(quote.totalCharge, BELOW_THRESHOLD_SHIPPING_USD);
-    assert.equal(applicableCatalogLineShippingCharge(quote, items[0]), 0);
+    assert.equal(quote.totalCharge, 5 + BELOW_THRESHOLD_SHIPPING_USD);
+    assert.equal(applicableCatalogLineShippingCharge(quote, items[0]), 5);
     assert.equal(applicableCatalogLineShippingCharge(quote, items[1]), null);
   });
 });

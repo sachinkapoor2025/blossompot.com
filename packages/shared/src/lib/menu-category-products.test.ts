@@ -99,6 +99,32 @@ describe("menu category product matching", () => {
     assert.equal(productFitsMenuCategory(gift("cakes", "Grand Vanilla Cake"), "gift-hampers"), false);
   });
 
+  it("keeps sheet products on their own category instead of guessing from the name", () => {
+    const hamperNamedFlower = {
+      ...gift("flower-bouquets", "Luxury Bloom Vase Hamper (Not Real)"),
+      tags: ["tf-usa", "flowers"],
+      description: "Perfect for birthdays, anniversaries, and festive gifting.",
+    };
+    assert.equal(productFitsMenuCategory(hamperNamedFlower, "gift-hampers"), false);
+    assert.equal(productFitsMenuCategory(hamperNamedFlower, "birthday-gifts"), false);
+    assert.equal(productFitsMenuCategory(hamperNamedFlower, "anniversary-gifts"), false);
+    assert.equal(productFitsMenuCategory(hamperNamedFlower, "christmas"), false);
+
+    const cake = {
+      ...gift("cakes", "New York Cheesecake"),
+      tags: ["tf-usa", "cakes"],
+      description: "Perfect for birthdays and anniversaries. Contains chocolate.",
+    };
+    assert.equal(productFitsMenuCategory(cake, "birthday-gifts"), false);
+    assert.equal(productFitsMenuCategory(cake, "gift-hampers"), false);
+
+    const explicitlyListed = {
+      ...hamperNamedFlower,
+      additionalCategorySlugs: ["gift-hampers"],
+    };
+    assert.equal(productFitsMenuCategory(explicitlyListed, "gift-hampers"), true);
+  });
+
   it("does not match stocked products onto Flowers or unrelated categories", () => {
     assert.equal(productFitsMenuCategory(gift("cakes", "Birthday Strawberry Funfetti Cake"), "flowers"), false);
     assert.equal(productFitsMenuCategory(gift("cakes", "Birthday Strawberry Funfetti Cake"), "plants"), false);
