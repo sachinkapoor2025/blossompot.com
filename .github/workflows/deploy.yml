@@ -407,6 +407,8 @@ jobs:
           NEXT_PUBLIC_APP_ENV: dev
           NEXT_PUBLIC_COGNITO_REGION: ${{ env.AWS_REGION }}
           NEXT_PUBLIC_USD_INR_RATE: ${{ secrets.NEXT_PUBLIC_USD_INR_RATE }}
+          NEXT_STATIC_CPUS: "1"
+          NEXT_STATIC_CONCURRENCY: "2"
 
       - name: Wait for Amplify dev deployment
         run: |
