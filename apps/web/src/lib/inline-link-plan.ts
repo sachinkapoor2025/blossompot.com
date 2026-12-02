@@ -41,6 +41,11 @@ function eligibleLinks(links: readonly PhraseLink[]): PhraseLink[] {
     .sort((a, b) => b.phrase.length - a.phrase.length);
 }
 
+/** One-word anchors such as "flowers" or "cakes" are not linked. Phrases stay. */
+function isMultiWordPhrase(phrase: string): boolean {
+  return phrase.trim().split(/\s+/).length >= 2;
+}
+
 /**
  * Links every whole-word occurrence. Longer phrases claim their span first so
  * "gift hampers" is not also linked as "hampers".
@@ -57,6 +62,7 @@ function planEveryOccurrence(
   const lowerText = text.toLowerCase();
 
   for (const { phrase, href } of eligibleLinks(links)) {
+    if (!isMultiWordPhrase(phrase)) continue;
     if (max != null && matches.length >= max) break;
     const normalized = normalizeInternalPath(href);
     if (!normalized || normalized === current) continue;
@@ -88,6 +94,61 @@ function planEveryOccurrence(
 }
 
 /**
+ * First reading-order match for each phrase and each destination.
+ * At any position the longest phrase wins, so "cakes to USA" is not also linked as "cakes".
+ */
+export function planFirstOccurrences(
+  text: string,
+  links: readonly PhraseLink[],
+  options?: InlineLinkOptions
+): PlannedInlineLink[] {
+  const max = options?.max ?? Number.POSITIVE_INFINITY;
+  const used = options?.usedHrefs ?? new Set<string>();
+  const usedPhrases = options?.usedPhrases ?? new Set<string>();
+  const blocked = options?.blockedHrefs ?? new Set<string>();
+  const current = options?.currentPath ? normalizeInternalPath(options.currentPath) : "";
+  const localHrefs = new Set(used);
+  const localPhrases = new Set(usedPhrases);
+  const candidates = eligibleLinks(links).flatMap((link) => {
+    if (!isMultiWordPhrase(link.phrase)) return [];
+    const href = normalizeInternalPath(link.href);
+    if (!href || href === current || blocked.has(href)) return [];
+    return [{ phrase: link.phrase, needle: link.phrase.toLowerCase(), href }];
+  });
+  const lowerText = text.toLowerCase();
+  const matches: PlannedInlineLink[] = [];
+
+  let index = 0;
+  while (index < text.length && matches.length < max) {
+    let best: { phrase: string; href: string; end: number } | null = null;
+    if (!isWordChar(text[index - 1])) {
+      for (const candidate of candidates) {
+        if (localHrefs.has(candidate.href) || localPhrases.has(phraseKey(candidate.phrase))) continue;
+        if (index + candidate.needle.length > text.length) continue;
+        if (lowerText.slice(index, index + candidate.needle.length) !== candidate.needle) continue;
+        if (isWordChar(text[index + candidate.needle.length])) continue;
+        if (!best || candidate.needle.length > best.end - index) {
+          best = {
+            phrase: text.slice(index, index + candidate.needle.length),
+            href: candidate.href,
+            end: index + candidate.needle.length,
+          };
+        }
+      }
+    }
+    if (best) {
+      matches.push({ start: index, end: best.end, phrase: best.phrase, href: best.href });
+      localHrefs.add(best.href);
+      localPhrases.add(phraseKey(best.phrase));
+      index = best.end;
+    } else {
+      index += 1;
+    }
+  }
+  return matches;
+}
+
+/**
  * Picks between {@link MIN_INLINE_LINKS} and {@link MAX_INLINE_LINKS} non-overlapping phrases when the copy contains them.
  * Longer phrases win first so "gift hampers" is not split into "hampers".
  * The same anchor text and the same destination are used only once.
@@ -111,6 +172,7 @@ export function planInlineLinks(
   const lowerText = text.toLowerCase();
 
   for (const { phrase, href } of candidates) {
+    if (!isMultiWordPhrase(phrase)) continue;
     if (used.size + matches.length >= max) break;
     const normalized = normalizeInternalPath(href);
     if (!normalized || normalized === current) continue;

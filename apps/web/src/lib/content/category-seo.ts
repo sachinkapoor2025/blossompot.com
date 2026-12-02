@@ -38,13 +38,13 @@ export const categoryPageSeo: Record<
       "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
     description:
       "Send Christmas gifts to USA with BlossomPot. Surprise parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats.",
-    h1: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+    h1: "Send Christmas Gifts to USA",
   },
   "new-year": {
     title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
     description:
       "Send New Year gifts to USA with BlossomPot. Surprise family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats.",
-    h1: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+    h1: "Send New Year Gifts to USA",
   },
   "valentines-day-gifts": {
     title: "Shop Valentine’s Day Gifts | BlossomPot",
@@ -92,4 +92,22 @@ export const categoryPageSeo: Record<
 
 export function getCategoryPageSeo(slug: string) {
   return categoryPageSeo[slug];
+}
+
+/** Last shop breadcrumb: "Birthday Gifts to USA". */
+export function toUsaBreadcrumbLabel(label: string): string {
+  const trimmed = label.trim();
+  if (/ to USA$/i.test(trimmed)) return trimmed;
+  return `${trimmed} to USA`;
+}
+
+export function categoryBreadcrumbLabel(categorySlug: string): string {
+  const seo = getCategoryPageSeo(categorySlug);
+  const base = seo?.h1
+    ? seo.h1.replace(/^Send\s+/i, "").replace(/\s+to USA$/i, "").trim()
+    : categorySlug
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+  return toUsaBreadcrumbLabel(base);
 }

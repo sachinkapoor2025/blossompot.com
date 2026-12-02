@@ -33,6 +33,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ReturnsPage() {
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linkOpts = { usedHrefs, usedPhrases, currentPath: "/returns" };
   return (
     <div className="site-container py-12">
       <JsonLd data={faqJsonLd(returnFaqs)} />
@@ -41,9 +44,7 @@ export default function ReturnsPage() {
         <p>
           At {site.name}, we know a gift is more than an item — it&apos;s a moment you&apos;re creating for
           someone you care about. Whether it&apos;s{" "}
-          {applyInlineLinks("fresh flowers, a cake, or a curated hamper", marketingPageInlineLinks.returns, {
-            currentPath: "/returns",
-          })}
+          {applyInlineLinks("fresh flowers, a cake, or a curated hamper", marketingPageInlineLinks.returns, linkOpts)}
           , we want every
           delivery to arrive exactly as you imagined. If something goes wrong, we will make it right.
         </p>
@@ -52,7 +53,7 @@ export default function ReturnsPage() {
         <ul className="list-disc pl-5 space-y-2">
           <li>48-hour reporting window for damaged, defective, wilted, or incorrect items</li>
           <li>Free replacement or full refund for qualifying issues</li>
-          <li>{applyInlineLinks("Freshness commitment on flowers and cakes", [], { currentPath: "/returns" })}</li>
+          <li>{applyInlineLinks("Freshness commitment on flowers and cakes", [], linkOpts)}</li>
           <li>Real-time tracking support if your delivery is delayed</li>
           <li>Easy cancellations before your order ships</li>
           <li>Support available over WhatsApp and email, every day of the week</li>
@@ -63,7 +64,7 @@ export default function ReturnsPage() {
           {applyInlineLinks(
             "We work with trusted local florists, bakers, and packers to get every order out in top condition — but transit and weather can occasionally affect delicate items. If your flowers, cake, or hamper arrives damaged, wilted, defective, or different from what you ordered, we'll fix it quickly.",
             [],
-            { currentPath: "/returns" }
+            linkOpts
           )}
         </p>
         <p className="font-semibold text-slate-800">What to do:</p>
@@ -73,7 +74,7 @@ export default function ReturnsPage() {
             {applyInlineLinks(
               "Share your order number and clear photos of the item (bouquet, cake, or hamper as received, including any visible damage).",
               [],
-              { currentPath: "/returns" }
+              linkOpts
             )}
           </li>
           <li>We&apos;ll review and confirm a resolution within 1–2 business days.</li>
@@ -86,7 +87,7 @@ export default function ReturnsPage() {
           {applyInlineLinks(
             "This covers items that arrive wilted or crushed, cakes that are melted, damaged, or the wrong flavor/design, missing items from a hamper, or anything that doesn't match your order confirmation.",
             [],
-            { currentPath: "/returns" }
+            linkOpts
           )}
         </p>
 
@@ -95,20 +96,20 @@ export default function ReturnsPage() {
           {applyInlineLinks(
             "Flowers and cakes are perishable, so freshness matters most in the first 24–48 hours after delivery.",
             [],
-            { currentPath: "/returns" }
+            linkOpts
           )}
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            <strong>{applyInlineLinks("Flowers", [], { currentPath: "/returns" })}:</strong>{" "}
+            <strong>{applyInlineLinks("Flowers", [], linkOpts)}:</strong>{" "}
             {applyInlineLinks(
               "should look vibrant and hydrated on arrival. Minor bud closure or petal settling during transit is normal and not a defect — but visibly wilted, broken stems, or dead flowers on arrival are covered.",
               [],
-              { currentPath: "/returns" }
+              linkOpts
             )}
           </li>
           <li>
-            <strong>{applyInlineLinks("Cakes", [], { currentPath: "/returns" })}:</strong> should arrive intact and true to the flavor/design ordered. We recommend
+            <strong>{applyInlineLinks("Cakes", [], linkOpts)}:</strong> should arrive intact and true to the flavor/design ordered. We recommend
             refrigerating promptly and consuming within the timeframe noted on the product page.
           </li>
         </ul>
@@ -165,7 +166,7 @@ export default function ReturnsPage() {
           <li>
             If the shipment is lost or significantly delayed, we&apos;ll offer a replacement, expedited
             reshipment, or refund depending on the situation — especially important for time-sensitive
-            occasions like {applyInlineLinks("birthdays and anniversaries", [], { currentPath: "/returns" })}.
+            occasions like {applyInlineLinks("birthdays and anniversaries", [], linkOpts)}.
           </li>
         </ul>
         <p>
@@ -181,9 +182,7 @@ export default function ReturnsPage() {
         </p>
         <p>
           <strong>After dispatch:</strong>{" "}
-          {applyInlineLinks("Once an order has shipped or a cake/bouquet has been prepared,", [], {
-            currentPath: "/returns",
-          })}
+          {applyInlineLinks("Once an order has shipped or a cake/bouquet has been prepared,", [], linkOpts)}
           cancellation usually isn&apos;t possible. Contact us right away and we&apos;ll do everything we can,
           but we can&apos;t guarantee a stop once preparation has started.
         </p>
@@ -209,7 +208,7 @@ export default function ReturnsPage() {
               <h3 className="font-semibold text-slate-800">
                 {i + 1}. {f.q}
               </h3>
-              <p className="mt-1">{applyInlineLinks(f.a, [], { currentPath: "/returns" })}</p>
+              <p className="mt-1">{applyInlineLinks(f.a, [], linkOpts)}</p>
             </div>
           ))}
         </div>

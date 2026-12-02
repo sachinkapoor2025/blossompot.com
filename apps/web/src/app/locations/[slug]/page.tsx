@@ -18,6 +18,7 @@ import { ListingPageSkeleton } from "@/components/route-skeletons";
 import { loadProducts, toListingCardProducts } from "@/lib/product-loader";
 import { giftsCatalogCountryIso, giftsCatalogLocationHref } from "@/lib/location-seo-urls";
 import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
+import { getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { pageMetadata } from "@/lib/seo";
 import ProductsPage, { generateMetadata as generateProductsMetadata } from "../../products/page";
 
@@ -45,10 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) {
     return { title: "Gift Delivery", robots: { index: false, follow: false } };
   }
+  const path = locationPublicPath(slug);
+  const doc = getApprovedDoc(path);
   return pageMetadata({
-    title: geoPageTitle(geo),
-    description: geoPageDescription(geo),
-    path: locationPublicPath(slug),
+    title: doc?.title || geoPageTitle(geo),
+    description: doc?.description || geoPageDescription(geo),
+    path,
     absoluteTitle: true,
   });
 }

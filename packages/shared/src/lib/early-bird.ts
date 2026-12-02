@@ -40,11 +40,16 @@ function addIsoDays(ymd: string, days: number): string {
 }
 
 /**
- * First selectable delivery date = today in America/New_York.
- * Saturday and Sunday stay closed, so a weekend start moves to Monday.
+ * First selectable delivery date = the next open weekday after today
+ * in America/New_York. Same-day is not offered. Saturday and Sunday are closed.
  */
 export function scheduleDeliveryMinDate(date = new Date()): string {
-  return calendarDayKeyAmericaNy(date);
+  let cursor = addIsoDays(calendarDayKeyAmericaNy(date), 1);
+  const max = scheduleDeliveryMaxDate(date);
+  while (cursor <= max && isScheduleDeliveryClosedDay(cursor)) {
+    cursor = addIsoDays(cursor, 1);
+  }
+  return cursor;
 }
 
 /** Latest selectable delivery date (inclusive) = today in America/New_York + horizon. */

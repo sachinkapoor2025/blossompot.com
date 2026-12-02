@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { CATEGORY_PUBLIC_SLUG } from "@/lib/category-urls";
 import { blogPosts } from "@/lib/content/blog-posts";
 import { categoryRichContent } from "@/lib/content/category-rich-content";
+import { approvedDocLinks, getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { countrySeoContent, countrySeoHrefs, type CountrySeoPage } from "@/lib/content/country-seo-registry";
 import {
   flowerDeliveryCountryIso,
@@ -25,11 +26,12 @@ import {
   seoArticleInlineLinks,
 } from "@/lib/content/page-inline-links";
 import { locationPublicPath } from "@/lib/content/seo-data";
-import { categoryLocationHref } from "@/lib/location-seo-urls";
+import { categoryLocationHref, giftsCatalogLocationHref } from "@/lib/location-seo-urls";
 import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
 import {
   MAX_INLINE_LINKS,
   MIN_INLINE_LINKS,
+  planFirstOccurrences,
   planInlineLinks,
   planInlineLinksAcross,
   normalizeInternalPath,
@@ -71,9 +73,10 @@ const STATIC = new Set([
 
 const categoryPaths = new Set(Object.values(CATEGORY_PUBLIC_SLUG).map((slug) => `/${slug}`));
 const locationCategoryPaths = new Set(
-  (["US", "GB", "CA", "AU", "AE", "IN"] as const).flatMap((iso) =>
-    Object.keys(CATEGORY_PUBLIC_SLUG).map((slug) => categoryLocationHref(slug, iso))
-  )
+  (["US", "GB", "CA", "AU", "AE", "IN"] as const).flatMap((iso) => [
+    ...Object.keys(CATEGORY_PUBLIC_SLUG).map((slug) => categoryLocationHref(slug, iso)),
+    giftsCatalogLocationHref(iso),
+  ])
 );
 const geoPaths = new Set(publishedGeoLocations().map((geo) => locationPublicPath(geo.slug)));
 const intlPaths = new Set(publishedInternationalLocations().map((loc) => internationalPath(loc)));
@@ -108,22 +111,20 @@ function assertBudget(label: string, matches: { phrase: string; href: string }[]
 }
 
 describe("planInlineLinks", () => {
-  it("links at most five unique phrases and skips words inside longer words", () => {
+  it("links at most five unique phrases and skips single words", () => {
     const links: PhraseLink[] = [
       { phrase: "cake", href: "/cakes" },
-      { phrase: "cakes", href: "/birthday-gifts" },
-      { phrase: "flowers", href: "/flowers" },
+      { phrase: "birthday gifts", href: "/birthday-gifts" },
+      { phrase: "flower delivery", href: "/flowers" },
       { phrase: "gift hampers", href: "/gift-hampers" },
-      { phrase: "bouquets", href: "/bouquets" },
+      { phrase: "flower bouquets", href: "/bouquets" },
+      { phrase: "same-day delivery", href: "/same-day-delivery" },
     ];
-    const text = "Send cakes and flowers with gift hampers, not a single cake, plus bouquets.";
+    const text = "Send a cake and flower delivery with gift hampers, birthday gifts, flower bouquets, and same-day delivery.";
     const matches = planInlineLinks(text, links);
     assertBudget("sample", matches);
-    const standaloneCake = matches.find((match) => match.phrase === "cake");
-    assert.ok(standaloneCake);
-    assert.equal(text.slice(standaloneCake.start - 1, standaloneCake.start), " ");
-    assert.equal(matches.some((match) => match.phrase === "cakes"), true);
-    assert.equal(matches.some((match) => match.href === "/gift-hampers"), true);
+    assert.equal(matches.some((match) => match.phrase === "cake"), false);
+    assert.equal(matches.some((match) => match.phrase === "gift hampers"), true);
     assert.equal(matches.length, 5);
   });
 
@@ -150,36 +151,53 @@ describe("planInlineLinks", () => {
     );
   });
 
-  it("links every page-name occurrence to its shop page", () => {
-    const text = "Order a cake for an anniversary or New Year, then another cake. Skip cheesecake.";
+  it("links phrase names and skips single words", () => {
+    const text = "Order a cake for an anniversary or New Year, then another cake. Skip cheesecake. Send flowers to USA.";
     const matches = planInlineLinks(text, storefrontPageNameLinks, { allOccurrences: true });
     assert.deepEqual(
       matches.map((match) => [match.phrase, match.href]),
       [
-        ["cake", "/cakes"],
-        ["anniversary", "/anniversary-gifts"],
         ["New Year", "/new-year-gifts"],
-        ["cake", "/cakes"],
+        ["Send flowers to USA", "/flowers-to-usa"],
       ]
     );
+    assert.equal(matches.some((match) => match.phrase.toLowerCase() === "cake"), false);
+    assert.equal(matches.some((match) => match.phrase.toLowerCase() === "flowers"), false);
     assert.equal(matches.some((match) => text.slice(match.start, match.end) === "cheesecake"), false);
-    const onCakes = planInlineLinks(text, storefrontPageNameLinks, {
-      allOccurrences: true,
-      currentPath: "/cakes",
+  });
+
+  it("links each USA category phrase once on a page", () => {
+    const text = "Send cakes to USA today. Later, send cakes to USA again, plus flowers to USA and flowers to USA.";
+    const usedHrefs = new Set<string>();
+    const usedPhrases = new Set<string>();
+    const first = planFirstOccurrences(text, storefrontPageNameLinks, { usedHrefs, usedPhrases });
+    for (const match of first) {
+      usedHrefs.add(match.href);
+      usedPhrases.add(match.phrase.toLowerCase());
+    }
+    const second = planFirstOccurrences("More cakes to USA and birthday gifts to USA.", storefrontPageNameLinks, {
+      usedHrefs,
+      usedPhrases,
     });
-    assert.equal(onCakes.some((match) => match.href === "/cakes"), false);
-    assert.equal(onCakes.some((match) => match.href === "/anniversary-gifts"), true);
+    assert.equal(first.filter((match) => match.phrase.toLowerCase() === "send cakes to usa").length, 1);
+    assert.equal(first.some((match) => match.phrase.toLowerCase() === "cakes to usa"), false);
+    assert.equal(first.some((match) => match.href === "/flowers-to-usa"), true);
+    assert.equal(second.some((match) => match.href === "/cakes-to-usa" || match.href === "/flowers-to-usa"), false);
+    assert.equal(second.some((match) => match.href === "/birthday-gifts-to-usa"), true);
   });
 
   it("does not repeat an anchor or destination across paragraphs", () => {
     const links: PhraseLink[] = [
-      { phrase: "flowers", href: "/flowers" },
-      { phrase: "Flowers", href: "/bouquets" },
-      { phrase: "cakes", href: "/cakes" },
+      { phrase: "flower delivery", href: "/flowers" },
+      { phrase: "Flower delivery", href: "/bouquets" },
+      { phrase: "celebration cakes", href: "/cakes" },
     ];
-    const matches = planInlineLinksAcross(["Shop flowers today.", "Flowers and cakes tomorrow."], links);
+    const matches = planInlineLinksAcross(
+      ["Shop flower delivery today.", "Flower delivery and celebration cakes tomorrow."],
+      links
+    );
     assertBudget("paragraphs", matches);
-    assert.equal(matches.filter((match) => match.phrase.toLowerCase() === "flowers").length, 1);
+    assert.equal(matches.filter((match) => match.phrase.toLowerCase() === "flower delivery").length, 1);
   });
 });
 
@@ -207,8 +225,11 @@ describe("configured contextual links", () => {
       const matches = planInlineLinksAcross(paragraphs, blogPageInlineLinks[post.slug] ?? [], {
         currentPath: `/blog/${post.slug}`,
       });
-      if (matches.length < MIN_INLINE_LINKS || matches.length > MAX_INLINE_LINKS) {
+      if (matches.length > MAX_INLINE_LINKS) {
         problems.push(`${post.slug}: ${matches.length} links (${matches.map((match) => match.phrase).join(", ")})`);
+      }
+      if (matches.some((match) => match.phrase.trim().split(/\s+/).length < 2)) {
+        problems.push(`${post.slug}: single-word link`);
       }
       const anchors = matches.map((match) => match.phrase.toLowerCase());
       if (new Set(anchors).size !== anchors.length) problems.push(`${post.slug}: duplicate anchor`);
@@ -242,23 +263,21 @@ describe("configured contextual links", () => {
         ...article.closing.paragraphs,
       ];
       if (page === "home") {
-        const body = [
-          ...paragraphs,
-          ...article.sections.flatMap((section) => (section.items ?? []).flatMap((item) => [item.title, item.text])),
-          ...article.faqs.flatMap((item) => [item.q, item.a]),
-        ].join("\n");
-        const names = planInlineLinks(body, seoArticleInlineLinks.home, { allOccurrences: true });
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "flower delivery to usa" && match.href === "/flowers-to-usa"), true);
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "cake delivery to usa" && match.href === "/cakes-to-usa"), true);
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "anniversary gifts to usa" && match.href === "/anniversary-gifts-to-usa"), true);
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "anniversary gifts delivery to usa"), true);
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "cake"), false);
-        assert.equal(names.some((match) => match.phrase.toLowerCase() === "flower"), false);
+        const links = approvedDocLinks(getApprovedDoc("/")!);
+        const hrefFor = (phrase: string) => links.find((link) => link.label.toLowerCase() === phrase)?.href;
+        assert.equal(hrefFor("send flowers to usa"), "/flowers-to-usa");
+        assert.equal(hrefFor("flower delivery to usa"), "/flowers-to-usa");
+        assert.equal(hrefFor("gift hampers delivery to usa"), "/hampers-to-usa");
+        assert.equal(hrefFor("birthday gifts to usa"), "/birthday-gifts-to-usa");
+        assert.equal(hrefFor("cake delivery to usa"), undefined);
+        assert.equal(hrefFor("anniversary gifts to usa"), undefined);
+        assert.equal(links.length, 4);
         continue;
       }
       const blocked = new Set(countrySeoHrefs(article).map(normalizeInternalPath));
       const matches = planInlineLinksAcross(paragraphs, seoArticleInlineLinks[page] ?? [], { blockedHrefs: blocked });
-      assertBudget(`seo:${page}`, matches, MIN_INLINE_LINKS);
+      assertBudget(`seo:${page}`, matches);
+      assert.equal(matches.some((match) => match.phrase.trim().split(/\s+/).length < 2), false);
     }
   });
 
@@ -280,7 +299,8 @@ describe("configured contextual links", () => {
         countryPageInlineLinks[country] ?? [],
         { blockedHrefs: blocked, currentPath: page.href }
       );
-      assertBudget(`country:${country}`, matches, MIN_INLINE_LINKS);
+      assertBudget(`country:${country}`, matches);
+      assert.equal(matches.some((match) => match.phrase.trim().split(/\s+/).length < 2), false);
     }
 
     for (const [slug, content] of Object.entries(categoryRichContent)) {
@@ -294,7 +314,8 @@ describe("configured contextual links", () => {
         categoryPageInlineLinks[slug] ?? [],
         { currentPath: `/${slug === "flower-bouquets" ? "bouquets" : slug}` }
       );
-      assertBudget(`category:${slug}`, matches, MIN_INLINE_LINKS);
+      assertBudget(`category:${slug}`, matches);
+      assert.equal(matches.some((match) => match.phrase.trim().split(/\s+/).length < 2), false);
     }
 
     const thinGeo: string[] = [];
@@ -302,7 +323,7 @@ describe("configured contextual links", () => {
       const matches = planInlineLinksAcross([geo.introParagraph], cityPageInlineLinks, {
         currentPath: locationPublicPath(geo.slug),
       });
-      if (matches.length < MIN_INLINE_LINKS || matches.length > MAX_INLINE_LINKS) {
+      if (matches.length > MAX_INLINE_LINKS || matches.some((match) => match.phrase.trim().split(/\s+/).length < 2)) {
         thinGeo.push(`${geo.slug}:${matches.length}`);
       }
     }
@@ -310,40 +331,27 @@ describe("configured contextual links", () => {
   });
 
   it("links the Christmas and New Year phrases marked in the page content", () => {
-    function body(page: CountrySeoPage): string {
-      const article = countrySeoContent("US", page);
-      return [
-        ...article.intro,
-        ...article.sections.flatMap((section) => [
-          ...section.paragraphs,
-          ...(section.items ?? []).map((item) => item.text),
-          ...(section.paragraphsAfter ?? []),
-        ]),
-        ...article.faqs.map((item) => `${item.q} ${item.a}`),
-      ].join("\n");
-    }
-    function linked(page: CountrySeoPage, currentPath: string) {
-      return planInlineLinks(body(page), [...(seoArticleInlineLinks[page] ?? []), ...storefrontPageNameLinks], {
-        allOccurrences: true,
-        currentPath,
-      });
-    }
     function hrefFor(matches: { phrase: string; href: string }[], phrase: string): string | undefined {
       return matches.find((match) => match.phrase.toLowerCase() === phrase.toLowerCase())?.href;
     }
 
-    const christmas = linked("christmas", "/christmas-gifts-to-usa");
+    const christmas = approvedDocLinks(getApprovedDoc("/christmas-gifts-to-usa")!).map((link) => ({
+      phrase: link.label,
+      href: link.href,
+    }));
     assert.equal(hrefFor(christmas, "gift hampers to USA"), "/hampers-to-usa");
-    assert.equal(hrefFor(christmas, "flower bouquet for the USA"), "/bouquets-to-usa");
     assert.equal(hrefFor(christmas, "cakes to USA"), "/cakes-to-usa");
     assert.equal(hrefFor(christmas, "send flowers to USA"), "/flowers-to-usa");
     assert.equal(hrefFor(christmas, "new year gifts to USA"), "/new-year-gifts-to-usa");
 
-    const newYear = linked("new-year", "/new-year-gifts-to-usa");
-    assert.equal(hrefFor(newYear, "gift hampers to USA"), "/hampers-to-usa");
+    const newYear = approvedDocLinks(getApprovedDoc("/new-year-gifts-to-usa")!).map((link) => ({
+      phrase: link.label,
+      href: link.href,
+    }));
     assert.equal(hrefFor(newYear, "flower bouquet to USA"), "/bouquets-to-usa");
-    assert.equal(hrefFor(newYear, "cakes to USA"), "/cakes-to-usa");
     assert.equal(hrefFor(newYear, "send flowers to USA"), "/flowers-to-usa");
+    assert.equal(hrefFor(newYear, "gift hampers to USA"), undefined);
+    assert.equal(hrefFor(newYear, "cakes to USA"), undefined);
     assert.equal(hrefFor(newYear, "Christmas gifts to USA"), "/christmas-gifts-to-usa");
   });
 

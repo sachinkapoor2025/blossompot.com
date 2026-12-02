@@ -20,6 +20,9 @@ import {
   sendTestEmailSchema,
   renderSesTemplate,
   resolveSesTemplateHtml,
+  CHRISTMAS_CAMPAIGN_TEMPLATE_ID,
+  CHRISTMAS_CAMPAIGN_EMPTY_WARNING,
+  christmasCampaignCanSend,
   PREMIUM_MARKETING_EMAIL_LAYOUT,
   DEFAULT_SENDER_MESSAGE_FOOTER,
   sesEmailKeys,
@@ -428,6 +431,8 @@ export async function updateCampaign(event: APIGatewayProxyEventV2) {
     if (!["draft", "scheduled", "paused"].includes(existing.status)) {
       return badRequest("Cannot send from current status");
     }
+    const emptyChristmas = emptyChristmasCampaignMessage(existing);
+    if (emptyChristmas) return badRequest(emptyChristmas);
     const recipientEmails = await listCampaignRecipientEmails(existing.campaignId);
     existing.recipientCount = recipientEmails.size;
     if (recipientEmails.size === 0) {
@@ -659,6 +664,12 @@ async function getTemplate(templateId: string): Promise<SesTemplate | null> {
   );
   if (!res.Item) return null;
   return toTemplateResponse(res.Item as Record<string, unknown>);
+}
+
+function emptyChristmasCampaignMessage(campaign: { templateId?: string; htmlBody?: string }): string | null {
+  if (campaign.templateId !== CHRISTMAS_CAMPAIGN_TEMPLATE_ID) return null;
+  if (christmasCampaignCanSend(campaign.htmlBody ?? "")) return null;
+  return CHRISTMAS_CAMPAIGN_EMPTY_WARNING;
 }
 
 function looksLikeDefaultCampaignHtml(html: string): boolean {
@@ -1243,6 +1254,11 @@ export async function sendTest(event: APIGatewayProxyEventV2) {
     if (!content.htmlBody || !content.subject) {
       return badRequest("Subject and HTML body required (load a template or enter content)");
     }
+    const emptyChristmas = emptyChristmasCampaignMessage({
+      templateId: campaign.templateId,
+      htmlBody: content.htmlBody,
+    });
+    if (emptyChristmas) return badRequest(emptyChristmas);
 
     const settings = await loadSettings();
     const fromName = (campaign.senderName || settings.defaultSenderName || "BlossomPot").trim();
@@ -1491,6 +1507,14 @@ export async function processSesEmailJobs() {
 
   for (const item of scheduled.Items ?? []) {
     const campaign = item as SesCampaign;
+    const emptyChristmas = emptyChristmasCampaignMessage(campaign);
+    if (emptyChristmas) {
+      campaign.status = "failed";
+      campaign.updatedAt = now();
+      await saveCampaign(campaign);
+      await addNotification(`${campaign.name}: ${emptyChristmas}`, "error");
+      continue;
+    }
     campaign.status = "preparing";
     campaign.updatedAt = now();
     await saveCampaign(campaign);

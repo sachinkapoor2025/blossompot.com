@@ -1,14 +1,13 @@
 /**
- * Simple gifting promo for Gmail, Outlook, and Apple Mail.
- * One site-hosted photo plus text buttons. Category photos on the CDN were
- * the images that arrived blank.
+ * Gifting promo for Gmail, Outlook, and Apple Mail.
+ * The opening visual is a product grid (flowers, bouquets, cakes, hampers),
+ * not the storefront homepage banner. Photos are same-origin JPEGs.
  *
- * Change copy, the hero image, links, and CTAs via GIFTING_MARKETING_EMAIL_CONFIG
+ * Change copy, links, and CTAs via GIFTING_MARKETING_EMAIL_CONFIG
  * or pass overrides into buildGiftingMarketingEmailHtml().
  */
 
 import { EMAIL_IMAGES, emailImgAttributes } from "./email-images";
-import { homePageBannerUrl } from "./home-page-banners";
 import { BLOSSOMPOT_SOCIAL_LINKS } from "./order-confirmed-email";
 
 const SITE = "https://www.blossompot.com";
@@ -32,6 +31,16 @@ const SAGE = "#2F8F6B";
 export type GiftingEmailCategory = {
   name: string;
   description: string;
+  imageUrl: string;
+  imageAlt: string;
+  href: string;
+  buttonText: string;
+};
+
+export type GiftingEmailProduct = {
+  eyebrow: string;
+  name: string;
+  priceLabel: string;
   imageUrl: string;
   imageAlt: string;
   href: string;
@@ -68,6 +77,8 @@ export type GiftingMarketingEmailConfig = {
   categoriesHeading: string;
   categoriesSubheading: string;
   categories: readonly GiftingEmailCategory[];
+  productsHeading: string;
+  products: readonly GiftingEmailProduct[];
   worldwide: {
     heading: string;
     message: string;
@@ -102,9 +113,9 @@ export const GIFTING_MARKETING_EMAIL_CONFIG: GiftingMarketingEmailConfig = {
   logoHref: SITE,
   logoAlt: "BlossomPot",
   hero: {
-    imageUrl: homePageBannerUrl("flowers"),
-    imageAlt: "Fresh flowers and gifting from BlossomPot",
-    imageHref: `${SITE}/flowers`,
+    imageUrl: EMAIL_IMAGES.gardenRomance.url,
+    imageAlt: "Garden Romance Premium fresh flowers",
+    imageHref: `${SITE}/products/garden-romance-premium`,
     headline: "Send a Gift They'll Never Forget",
     message: "Fresh flowers, celebration cakes, and curated hampers, delivered with care for birthdays, anniversaries, and every day in between.",
     ctaText: "Shop Now",
@@ -115,27 +126,74 @@ export const GIFTING_MARKETING_EMAIL_CONFIG: GiftingMarketingEmailConfig = {
   categories: [
     {
       name: "Flowers",
-      description: "Fresh bouquets for every occasion.",
-      imageUrl: EMAIL_IMAGES.flowers.url,
-      imageAlt: "Shop flowers",
+      description: "Fresh stems for every occasion.",
+      imageUrl: EMAIL_IMAGES.gardenRomance.url,
+      imageAlt: "Garden Romance Premium",
       href: `${SITE}/flowers`,
       buttonText: "Shop Flowers",
     },
     {
+      name: "Bouquets",
+      description: "Hand-arranged flower bouquets.",
+      imageUrl: EMAIL_IMAGES.meantToBeBouquet.url,
+      imageAlt: "Meant To Be Bouquet Deluxe",
+      href: `${SITE}/bouquets`,
+      buttonText: "Shop Bouquets",
+    },
+    {
       name: "Cakes",
       description: "Celebration cakes delivered fresh.",
-      imageUrl: EMAIL_IMAGES.birthdayBanner.url,
-      imageAlt: "Shop cakes",
+      imageUrl: EMAIL_IMAGES.congratsCake.url,
+      imageAlt: "The CONGRATS Cake",
       href: `${SITE}/cakes`,
       buttonText: "Shop Cakes",
     },
     {
       name: "Gift Hampers",
       description: "Curated treats in one beautiful gift.",
-      imageUrl: EMAIL_IMAGES.gourmet.url,
-      imageAlt: "Shop gift hampers",
+      imageUrl: EMAIL_IMAGES.elegantRoseHamper.url,
+      imageAlt: "Elegant Rose Indulgence Hamper",
       href: `${SITE}/gift-hampers`,
       buttonText: "Shop Hampers",
+    },
+  ],
+  productsHeading: "Shop these gifts",
+  products: [
+    {
+      eyebrow: "Flowers",
+      name: "Garden Romance Premium",
+      priceLabel: "$89.49",
+      imageUrl: EMAIL_IMAGES.gardenRomance.url,
+      imageAlt: "Garden Romance Premium",
+      href: `${SITE}/products/garden-romance-premium`,
+      buttonText: "Shop Flowers",
+    },
+    {
+      eyebrow: "Bouquets",
+      name: "Meant To Be Bouquet Deluxe",
+      priceLabel: "$89.49",
+      imageUrl: EMAIL_IMAGES.meantToBeBouquet.url,
+      imageAlt: "Meant To Be Bouquet Deluxe",
+      href: `${SITE}/products/meant-to-be-bouquet-deluxe`,
+      buttonText: "Shop Bouquet",
+    },
+    {
+      eyebrow: "Cakes",
+      name: "The CONGRATS Cake",
+      priceLabel: "$68.49",
+      imageUrl: EMAIL_IMAGES.congratsCake.url,
+      imageAlt: "The CONGRATS Cake",
+      href: `${SITE}/products/the-congrats-cake`,
+      buttonText: "Shop Cake",
+    },
+    {
+      eyebrow: "Gift Hampers",
+      name: "Elegant Rose Indulgence Hamper",
+      priceLabel: "$82.49",
+      imageUrl: EMAIL_IMAGES.elegantRoseHamper.url,
+      imageAlt: "Elegant Rose Indulgence Hamper",
+      href: `${SITE}/products/elegant-rose-indulgence-hamper`,
+      buttonText: "Shop Hamper",
     },
   ],
   worldwide: {
@@ -146,13 +204,12 @@ export const GIFTING_MARKETING_EMAIL_CONFIG: GiftingMarketingEmailConfig = {
     ctaHref: `${SITE}/gift-catalog`,
   },
   featured: {
-    imageUrl: EMAIL_IMAGES.freshFlowers.url,
-    imageAlt: "Fresh flowers from BlossomPot",
-    name: "Classic Red Rose Bouquet",
-    description:
-      "A timeless dozen of premium red roses arranged with fresh greens and elegant wrapping, perfect for anniversaries and I-love-you moments.",
-    priceLabel: "$49.99",
-    href: `${SITE}/products/classic-red-rose-bouquet`,
+    imageUrl: EMAIL_IMAGES.elegantRoseHamper.url,
+    imageAlt: "Elegant Rose Indulgence Hamper",
+    name: "Elegant Rose Indulgence Hamper",
+    description: "Roses and sweet treats packed as one ready-to-send gift.",
+    priceLabel: "$82.49",
+    href: `${SITE}/products/elegant-rose-indulgence-hamper`,
     ctaText: "Shop Now",
   },
   footer: {
@@ -223,25 +280,28 @@ function ctaButton(href: string, label: string, opts?: { width?: number; fill?: 
                     <!--<![endif]-->`;
 }
 
-function categoryCard(cat: GiftingEmailCategory): string {
-  const href = escAttr(cat.href);
+function productCard(product: GiftingEmailProduct): string {
+  const href = escAttr(product.href);
   return `
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background-color:${WHITE};border:1px solid ${LINE};border-radius:16px;overflow:hidden;">
                       <tr>
                         <td align="center" style="padding:0;line-height:0;font-size:0;background-color:${PETAL};">
                           <a href="${href}" target="_blank" style="text-decoration:none;">
-                            <img class="fluid" src="${escAttr(cat.imageUrl)}" ${emailImgAttributes(cat.imageUrl, 188)} alt="${escAttr(cat.imageAlt)}" style="display:block;width:100%;max-width:188px;height:auto;border:0;margin:0 auto;" />
+                            <img class="fluid card-img" src="${escAttr(product.imageUrl)}" ${emailImgAttributes(product.imageUrl, 268)} alt="${escAttr(product.imageAlt)}" style="display:block;width:100%;max-width:268px;height:auto;border:0;margin:0 auto;" />
                           </a>
                         </td>
                       </tr>
                       <tr>
-                        <td align="center" style="padding:16px 14px 20px 14px;">
-                          <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:22px;font-weight:bold;color:${INK};padding-bottom:6px;">${escapeHtml(cat.name)}</div>
-                          <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:${MUTED};padding-bottom:14px;">${escapeHtml(cat.description)}</div>
-                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                        <td align="center" style="padding:14px 12px 16px 12px;">
+                          <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:${SAGE};padding-bottom:4px;">${escapeHtml(product.eyebrow)}</div>
+                          <div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:21px;font-weight:bold;color:${INK};padding-bottom:6px;">
+                            <a href="${href}" target="_blank" style="color:${INK};text-decoration:none;">${escapeHtml(product.name)}</a>
+                          </div>
+                          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:${PRIMARY};padding-bottom:12px;">${escapeHtml(product.priceLabel)}</div>
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
                             <tr>
                               <td align="center" bgcolor="${PRIMARY}" style="background-color:${PRIMARY};border-radius:22px;">
-                                <a href="${href}" target="_blank" style="display:inline-block;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:22px;">${escapeHtml(cat.buttonText)}</a>
+                                <a href="${href}" target="_blank" style="display:inline-block;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:22px;">${escapeHtml(product.buttonText)}</a>
                               </td>
                             </tr>
                           </table>
@@ -250,22 +310,21 @@ function categoryCard(cat: GiftingEmailCategory): string {
                     </table>`;
 }
 
-function categoriesRow(categories: readonly GiftingEmailCategory[]): string {
-  const cats = categories.slice(0, 3);
-  const cells = cats
-    .map((cat, i) => {
-      const pad = i === 0 ? "0 6px 0 0" : i === cats.length - 1 ? "0 0 0 6px" : "0 6px";
-      return `
-                  <td class="stack-col" width="33%" valign="top" style="width:33.33%;padding:${pad};">
-                    ${categoryCard(cat)}
-                  </td>`;
-    })
-    .join("");
+function productGrid(products: readonly GiftingEmailProduct[]): string {
+  const items = products.slice(0, 4);
+  const row = (left: GiftingEmailProduct, right: GiftingEmailProduct) => `
+                <tr>
+                  <td class="stack-col" width="50%" valign="top" style="width:50%;padding:0 6px 12px 0;">
+                    ${productCard(left)}
+                  </td>
+                  <td class="stack-col" width="50%" valign="top" style="width:50%;padding:0 0 12px 6px;">
+                    ${productCard(right)}
+                  </td>
+                </tr>`;
   return `
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">
-                <tr>
-                  ${cells}
-                </tr>
+                ${row(items[0]!, items[1]!)}
+                ${row(items[2]!, items[3]!)}
               </table>`;
 }
 
@@ -310,6 +369,7 @@ function mergeConfig(overrides?: Partial<GiftingMarketingEmailConfig>): GiftingM
     featured: { ...base.featured, ...overrides.featured },
     footer: { ...base.footer, ...overrides.footer },
     categories: overrides.categories ?? base.categories,
+    products: overrides.products ?? base.products,
   };
 }
 
@@ -322,12 +382,10 @@ export function buildGiftingMarketingEmailHtml(
   const price = featured.priceLabel
     ? `<div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:${PRIMARY};padding-bottom:14px;">${escapeHtml(featured.priceLabel)}</div>`
     : "";
-  const buttons = cfg.categories
-    .slice(0, 3)
-    .map(
-      (cat) => `
-                        <td align="center" style="padding:6px;">
-                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+  const categoryCells = cfg.categories.slice(0, 4).map(
+    (cat) => `
+                        <td class="stack-col" width="50%" align="center" style="width:50%;padding:6px;">
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
                             <tr>
                               <td align="center" bgcolor="${PRIMARY}" style="background-color:${PRIMARY};border-radius:24px;">
                                 <a href="${escAttr(cat.href)}" target="_blank" style="display:inline-block;padding:12px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:24px;">${escapeHtml(cat.buttonText)}</a>
@@ -335,8 +393,35 @@ export function buildGiftingMarketingEmailHtml(
                             </tr>
                           </table>
                         </td>`
-    )
-    .join("");
+  );
+  const buttons = `
+                <tr>${categoryCells[0] ?? ""}${categoryCells[1] ?? ""}</tr>
+                <tr>${categoryCells[2] ?? ""}${categoryCells[3] ?? ""}</tr>`;
+
+  const featuredBlock = overrides?.featured
+    ? `
+          <tr>
+            <td align="center" style="padding:8px 28px 32px 28px;">
+              <a href="${escAttr(featured.href)}" target="_blank" style="text-decoration:none;">
+                <img class="fluid" src="${escAttr(featured.imageUrl)}" ${emailImgAttributes(featured.imageUrl, 360)} alt="${escAttr(featured.imageAlt)}" style="display:block;width:100%;max-width:360px;height:auto;border:0;margin:0 auto 16px auto;" />
+              </a>
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:${INK};padding-bottom:8px;">
+                <a href="${escAttr(featured.href)}" target="_blank" style="color:${INK};text-decoration:none;">${escapeHtml(featured.name)}</a>
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:${MUTED};padding-bottom:12px;">
+                ${escapeHtml(featured.description)}
+              </div>
+              ${price}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
+                <tr>
+                  <td align="center" bgcolor="${PRIMARY}" style="background-color:${PRIMARY};border-radius:24px;">
+                    <a href="${escAttr(featured.href)}" target="_blank" style="display:inline-block;padding:12px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;">${escapeHtml(featured.ctaText)}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -344,7 +429,16 @@ export function buildGiftingMarketingEmailHtml(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="x-apple-disable-message-reformatting" />
   <title>${escapeHtml(hero.headline)} | BlossomPot</title>
+  <style type="text/css">
+    @media only screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .fluid, .card-img { width: 100% !important; max-width: 100% !important; height: auto !important; }
+      .stack-col { display: block !important; width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+      .mobile-pad { padding-left: 18px !important; padding-right: 18px !important; }
+    }
+  </style>
 </head>
 <body style="margin:0;padding:0;background-color:${PAGE_BG};">
   <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
@@ -353,7 +447,7 @@ export function buildGiftingMarketingEmailHtml(
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background-color:${PAGE_BG};">
     <tr>
       <td align="center" style="padding:24px 12px;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="border-collapse:collapse;width:600px;max-width:600px;background-color:${WHITE};">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="email-container" style="border-collapse:collapse;width:600px;max-width:600px;background-color:${WHITE};">
 
           <tr>
             <td align="center" style="padding:28px 24px 16px 24px;">
@@ -364,22 +458,23 @@ export function buildGiftingMarketingEmailHtml(
           </tr>
 
           <tr>
-            <td align="center" style="padding:0;line-height:0;font-size:0;">
-              <a href="${escAttr(hero.imageHref)}" target="_blank" style="text-decoration:none;">
-                <img src="${escAttr(hero.imageUrl)}" ${emailImgAttributes(hero.imageUrl, 600)} alt="${escAttr(hero.imageAlt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
-              </a>
+            <td class="mobile-pad" align="center" style="padding:8px 28px 8px 28px;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:36px;font-weight:bold;color:${INK};padding-bottom:12px;">
+                ${escapeHtml(hero.headline)}
+              </div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:${MUTED};padding-bottom:8px;">
+                ${escapeHtml(hero.message)}
+              </div>
             </td>
           </tr>
 
           <tr>
-            <td align="center" style="padding:32px 28px 8px 28px;">
-              <div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:36px;font-weight:bold;color:${INK};padding-bottom:12px;">
-                ${escapeHtml(hero.headline)}
+            <td class="mobile-pad" align="center" style="padding:12px 16px 4px 16px;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:${INK};padding-bottom:14px;">
+                ${escapeHtml(cfg.productsHeading)}
               </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:${MUTED};padding-bottom:22px;">
-                ${escapeHtml(hero.message)}
-              </div>
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
+              ${productGrid(cfg.products)}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:8px auto 0 auto;">
                 <tr>
                   <td align="center" bgcolor="${PRIMARY}" style="background-color:${PRIMARY};border-radius:24px;">
                     <a href="${escAttr(hero.ctaHref)}" target="_blank" style="display:inline-block;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;">${escapeHtml(hero.ctaText)}</a>
@@ -397,10 +492,8 @@ export function buildGiftingMarketingEmailHtml(
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:${MUTED};padding-bottom:16px;">
                 ${escapeHtml(cfg.categoriesSubheading)}
               </div>
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
-                <tr>
-                  ${buttons}
-                </tr>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 auto;">
+                ${buttons}
               </table>
             </td>
           </tr>
@@ -423,24 +516,7 @@ export function buildGiftingMarketingEmailHtml(
             </td>
           </tr>
 
-          <tr>
-            <td align="center" style="padding:28px 28px 32px 28px;">
-              <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:${INK};padding-bottom:8px;">
-                <a href="${escAttr(featured.href)}" target="_blank" style="color:${INK};text-decoration:none;">${escapeHtml(featured.name)}</a>
-              </div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:${MUTED};padding-bottom:12px;">
-                ${escapeHtml(featured.description)}
-              </div>
-              ${price}
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 auto;">
-                <tr>
-                  <td align="center" bgcolor="${PRIMARY}" style="background-color:${PRIMARY};border-radius:24px;">
-                    <a href="${escAttr(featured.href)}" target="_blank" style="display:inline-block;padding:12px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;">${escapeHtml(featured.ctaText)}</a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+          ${featuredBlock}
 
           <tr>
             <td align="center" style="padding:28px 20px 32px 20px;background-color:${FOOTER_BG};">

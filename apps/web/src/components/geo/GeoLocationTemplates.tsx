@@ -17,6 +17,8 @@ import {
   tzDisplayName,
 } from "@/lib/content/geo/locations";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, serviceAreaJsonLd } from "@/lib/seo";
+import { ApprovedDocArticle } from "@/components/ApprovedDocArticle";
+import { approvedDocPlain, getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { applyInlineLinks } from "@/lib/inline-links";
 import { cityPageInlineLinks, statePageInlineLinks } from "@/lib/content/page-inline-links";
 import type { Product } from "@blossompot/shared";
@@ -85,6 +87,12 @@ export function StateGeoTemplate({
     : neighbors;
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
+  const approvedDoc = getApprovedDoc(path);
+  const docFaqs = approvedDoc
+    ? approvedDoc.blocks.flatMap((block) =>
+        block.type === "faq" ? [{ q: block.q, a: approvedDocPlain(block.a) }] : []
+      )
+    : null;
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/products" },
@@ -98,7 +106,7 @@ export function StateGeoTemplate({
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs.map((c) => ({ name: c.label, path: c.href ?? path }))),
-          faqJsonLd(geo.localFaqs),
+          faqJsonLd(docFaqs ?? geo.localFaqs),
           serviceAreaJsonLd({ label: place, slug: geo.slug }),
           itemListJsonLd(
             `Gifts to ${place}`,
@@ -118,9 +126,13 @@ export function StateGeoTemplate({
         ))}
       </div>
 
-      <p className="text-slate-600 mb-4 leading-relaxed">
-        {applyInlineLinks(geo.introParagraph, statePageInlineLinks, { usedHrefs, usedPhrases, currentPath: path })}
-      </p>
+      {approvedDoc ? (
+        <ApprovedDocArticle page={approvedDoc} variant="embedded" omitHeading />
+      ) : (
+        <p className="text-slate-600 mb-4 leading-relaxed">
+          {applyInlineLinks(geo.introParagraph, statePageInlineLinks, { usedHrefs, usedPhrases, currentPath: path })}
+        </p>
+      )}
 
       <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
         <SameDayCountdown
@@ -162,6 +174,7 @@ export function StateGeoTemplate({
         </section>
       )}
 
+      {approvedDoc ? null : (
       <section className="mt-12">
         <VisualHeading as={compactSeo ? "p" : "h2"} className="text-xl font-bold text-primary mb-2">
           Cake delivery {place} &amp; same day gift delivery {place}
@@ -178,6 +191,7 @@ export function StateGeoTemplate({
           ))}
         </div>
       </section>
+      )}
     </div>
   );
 }
@@ -198,6 +212,12 @@ export function CityGeoTemplate({
   const showNearby = nearbyLinks.length >= 3;
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
+  const approvedDoc = getApprovedDoc(path);
+  const docFaqs = approvedDoc
+    ? approvedDoc.blocks.flatMap((block) =>
+        block.type === "faq" ? [{ q: block.q, a: approvedDocPlain(block.a) }] : []
+      )
+    : null;
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/products" },
@@ -213,7 +233,7 @@ export function CityGeoTemplate({
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs.map((c) => ({ name: c.label, path: c.href ?? path }))),
-          faqJsonLd(geo.localFaqs),
+          faqJsonLd(docFaqs ?? geo.localFaqs),
           serviceAreaJsonLd({ label: geo.name, slug: geo.slug, state: geo.state }),
           itemListJsonLd(
             `Gifts to ${place}`,
@@ -233,9 +253,13 @@ export function CityGeoTemplate({
         ))}
       </div>
 
-      <p className="text-slate-600 mb-4 leading-relaxed">
-        {applyInlineLinks(geo.introParagraph, cityPageInlineLinks, { usedHrefs, usedPhrases, currentPath: path })}
-      </p>
+      {approvedDoc ? (
+        <ApprovedDocArticle page={approvedDoc} variant="embedded" omitHeading />
+      ) : (
+        <p className="text-slate-600 mb-4 leading-relaxed">
+          {applyInlineLinks(geo.introParagraph, cityPageInlineLinks, { usedHrefs, usedPhrases, currentPath: path })}
+        </p>
+      )}
 
       <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
         <SameDayCountdown
@@ -284,6 +308,7 @@ export function CityGeoTemplate({
         </section>
       )}
 
+      {approvedDoc ? null : (
       <section className="mt-12">
         <h2 className="text-xl font-bold text-primary mb-2">
           Cake delivery {geo.name} &amp; same day gift delivery {geo.name}
@@ -297,6 +322,7 @@ export function CityGeoTemplate({
           ))}
         </div>
       </section>
+      )}
     </div>
   );
 }

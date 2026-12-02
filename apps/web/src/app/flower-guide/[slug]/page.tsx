@@ -69,7 +69,9 @@ export default async function FlowerGuidePage({ params }: Props) {
   }
   const relatedProducts = productsForFlower(products, guide, 4);
   const pagePath = `/flower-guide/${guide.slug}`;
-  const linked = (text: string) => applyInlineLinks(text, [], { currentPath: pagePath });
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linked = (text: string) => applyInlineLinks(text, [], { usedHrefs, usedPhrases, currentPath: pagePath });
   const locations = featuredFlowerLocations(6);
   const hero = guide.images[0];
   const path = `/flower-guide/${guide.slug}`;

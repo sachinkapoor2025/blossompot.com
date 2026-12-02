@@ -11,6 +11,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function TermsPage() {
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linkOpts = { usedHrefs, usedPhrases, currentPath: "/terms" };
   return (
     <div className="site-container py-12">
       <h1 className="text-3xl font-bold text-primary mb-6">Terms &amp; Conditions</h1>
@@ -38,14 +41,14 @@ export default function TermsPage() {
           {applyInlineLinks(
             "We offer flowers, bouquets, cakes, gift hampers, plants, and other related gifts for delivery worldwide.",
             [],
-            { currentPath: "/terms" }
+            linkOpts
           )}
         </p>
         <p>
           {applyInlineLinks(
             "Flowers, cakes, and other perishable products are naturally unique and may vary in appearance. Colors,",
             [],
-            { currentPath: "/terms" }
+            linkOpts
           )}
           varieties, garnishes, and arrangement styles may vary depending on the season and local availability while
           remaining reasonably comparable in quality, value, and overall appearance. Product images are representative,
@@ -90,8 +93,8 @@ export default function TermsPage() {
         </p>
         <p>
           Standard delivery times are estimates and may vary depending on the product, destination, weather conditions,
-          holidays, customs requirements, and carrier performance. Same-day delivery is available only in select cities
-          and for eligible products when the order is placed before the applicable local cut-off time.
+          holidays, customs requirements, and carrier performance. Delivery starts the next open weekday. At checkout
+          you can choose next-day, within 3 days, or within 5 days. Saturday and Sunday are not delivery days.
         </p>
         <p>
           You are responsible for providing a complete and accurate delivery address, recipient information, contact
@@ -188,7 +191,7 @@ export default function TermsPage() {
           {applyInlineLinks(
             "Fresh flowers, cakes, plants, and other perishable products are naturally subject to variations in appearance, availability, and condition. We address product-quality concerns through our applicable returns, replacement, and customer-support processes rather than guaranteeing an identical appearance to product images.",
             [],
-            { currentPath: "/terms" }
+            linkOpts
           )}
         </p>
         <p>

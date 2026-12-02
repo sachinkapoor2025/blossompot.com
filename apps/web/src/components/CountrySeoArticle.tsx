@@ -3,7 +3,10 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ReadMore } from "@/components/ReadMore";
 import { type CountrySeoContent, type SeoSection } from "@/lib/content/country-seo-registry";
+import { getApprovedDoc } from "@/lib/content/approved-doc-copy";
+import { ApprovedDocArticle } from "@/components/ApprovedDocArticle";
 import { seoArticleInlineLinks } from "@/lib/content/page-inline-links";
+import { requestInlineLinkBudget } from "@/lib/inline-link-budget";
 import { applyInlineLinks } from "@/lib/inline-links";
 import type { SeoLink } from "@/lib/content/country-seo-registry";
 
@@ -69,11 +72,25 @@ export function CountrySeoArticle({
   /** Show the first three paragraphs, and put the rest behind Read more. */
   readMore?: boolean;
 }) {
+  const docPath =
+    article.countryCode === "US" ? currentPath ?? (article.page === "home" ? "/" : undefined) : undefined;
+  const approvedDoc = docPath ? getApprovedDoc(docPath) : undefined;
+  if (approvedDoc) {
+    return (
+      <ApprovedDocArticle
+        page={approvedDoc}
+        omitHeading={omitHeading}
+        centerFaq={centerFaq}
+        readMore={readMore}
+        headingClassName={headingClassName}
+      />
+    );
+  }
+
   const Heading = headingLevel;
   const inlineLinks = seoArticleInlineLinks[article.page] ?? [];
   const phraseLinksOnly = article.page === "home";
-  const usedHrefs = new Set<string>();
-  const usedPhrases = new Set<string>();
+  const { usedHrefs, usedPhrases } = requestInlineLinkBudget();
   const linkOpts = { usedHrefs, usedPhrases, currentPath, pageNames: phraseLinksOnly ? false : undefined };
   const linked = (paragraph: string) => applyInlineLinks(paragraph, inlineLinks, linkOpts);
   const stepSeparator = article.stepSeparator ?? " — ";
@@ -153,16 +170,16 @@ export function CountrySeoArticle({
       ))}
     </section>
   );
-  const faq =
+  const faqBlock = () =>
     article.faqs.length > 0 ? (
       <section className="mt-12 pt-10 border-t border-slate-200">
         <h2 className={`font-display text-xl font-semibold text-primary mb-6${centerFaq ? " text-center" : ""}`}>
           {article.faqHeading ?? "Frequently asked questions"}
         </h2>
         <FaqAccordion
-          items={article.faqs}
-          links={phraseLinksOnly ? inlineLinks : []}
-          pageNames={!phraseLinksOnly}
+          items={article.faqs.map((item) => ({ q: item.q, a: linked(item.a) }))}
+          links={[]}
+          pageNames={false}
         />
       </section>
     ) : null;
@@ -231,7 +248,7 @@ export function CountrySeoArticle({
             </section>
           ) : null}
 
-          {article.faqBeforeClosing ? faq : null}
+          {article.faqBeforeClosing ? faqBlock() : null}
 
           {article.closing.heading ? (
             <section>
@@ -243,11 +260,11 @@ export function CountrySeoArticle({
               ))}
             </section>
           ) : null}
-          {readMore && !article.faqBeforeClosing ? faq : null}
+          {readMore && !article.faqBeforeClosing ? faqBlock() : null}
           </ArticleRemainder>
         </article>
 
-        {readMore || article.faqBeforeClosing ? null : faq}
+        {readMore || article.faqBeforeClosing ? null : faqBlock()}
       </div>
     </section>
   );

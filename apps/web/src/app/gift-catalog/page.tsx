@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { OverseasGiftGrid } from "@/components/OverseasGiftGrid";
+import { toUsaBreadcrumbLabel } from "@/lib/content/category-seo";
 import { ListingPageSkeleton } from "@/components/route-skeletons";
 import { loadProducts, toListingCardProducts } from "@/lib/product-loader";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
@@ -46,7 +48,14 @@ async function GiftCatalogContent({
 
   return (
     <div className="site-container py-10">
-      <h1 className="text-3xl font-bold text-primary mb-2">Flower & Cake Combo</h1>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Shop", href: "/products" },
+          { label: toUsaBreadcrumbLabel("Flower & Cake Combos") },
+        ]}
+      />
+      <h1 className="text-3xl font-bold text-primary mb-2">Send Flower & Cake Combos to USA</h1>
       <p className="text-sm text-slate-600 mb-8">
         {products.length
           ? `${products.length} flower & cake combos for ${destinationName}. Scroll for more.`

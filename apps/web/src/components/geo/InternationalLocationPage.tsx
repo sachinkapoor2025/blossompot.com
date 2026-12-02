@@ -31,6 +31,9 @@ export function InternationalLocationPage({
 }) {
   const children = childLocations(loc);
   const related = relatedLocationLinks(loc);
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linkOpts = { usedHrefs, usedPhrases, currentPath: loc.path };
   const crumbs = loc.crumbs.map((c, i) =>
     i === loc.crumbs.length - 1 ? { label: c.label } : { label: c.label, href: c.path }
   );
@@ -53,7 +56,7 @@ export function InternationalLocationPage({
       ) : null}
 
       <p className="text-slate-600 mb-6 leading-relaxed">
-        {applyInlineLinks(loc.intro, [], { currentPath: loc.path })}
+        {applyInlineLinks(loc.intro, [], linkOpts)}
       </p>
 
       <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
@@ -67,7 +70,7 @@ export function InternationalLocationPage({
       <section className="mb-10">
         <h2 className="text-xl font-bold text-primary mb-3">How ordering works from {loc.label}</h2>
         <p className="text-slate-700 leading-relaxed">
-          {applyInlineLinks(loc.howItWorks, [], { currentPath: loc.path })}
+          {applyInlineLinks(loc.howItWorks, [], linkOpts)}
         </p>
       </section>
 
@@ -77,7 +80,7 @@ export function InternationalLocationPage({
           {applyInlineLinks(
             "The live catalog is flowers, bouquets, cakes, and gift hampers for delivery to a United States address. Open a product page for inventory and timing — we do not invent local stock lists for cities where we are only an origin market.",
             catalogLinks,
-            { currentPath: loc.path }
+            linkOpts
           )}
         </p>
       </section>
@@ -115,7 +118,7 @@ export function InternationalLocationPage({
       <section className="mb-10">
         <h2 className="text-xl font-bold text-primary mb-3">Local notes</h2>
         <p className="text-slate-700 leading-relaxed">
-          {applyInlineLinks(loc.localNotes, [], { currentPath: loc.path })}
+          {applyInlineLinks(loc.localNotes, [], linkOpts)}
         </p>
       </section>
 

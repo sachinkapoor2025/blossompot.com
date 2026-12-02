@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { currencyForCountryCode, SHOPPING_COUNTRY_ISO, SHOPPING_COUNTRY_UNAVAILABLE_MESSAGE, type ShippingAddress } from "@blossompot/shared";
 import { isListedShoppingCountry } from "@/lib/gbo-delivery-countries";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
@@ -18,6 +18,11 @@ import {
   formatAddressLine,
   type SavedShippingAddress,
 } from "@/lib/shipping-address";
+import {
+  giftMessageChoice,
+  loadCheckoutGiftMessages,
+  type GiftMessageChoice,
+} from "@/lib/gift-messages";
 
 function splitPhone(phone: string): { iso: string; local: string } {
   const digits = phone.replace(/\D/g, "");
@@ -57,7 +62,20 @@ export function ShippingAddressForm({
   const [phoneLocal, setPhoneLocal] = useState("");
   const { countries } = useGboDeliveryCountries();
   const [addressNotice, setAddressNotice] = useState("");
+  const [giftMessages, setGiftMessages] = useState<string[]>([]);
+  const [messageChoice, setMessageChoice] = useState<GiftMessageChoice>("unset");
+  const messageChoiceLocked = useRef(false);
   const { setDisplayCurrency } = useCurrency();
+
+  useEffect(() => {
+    const messages = loadCheckoutGiftMessages();
+    setGiftMessages(messages);
+  }, []);
+
+  useEffect(() => {
+    if (messageChoiceLocked.current || giftMessages.length === 0) return;
+    setMessageChoice(giftMessageChoice(value.senderMessage ?? "", giftMessages));
+  }, [giftMessages, value.senderMessage]);
 
   useEffect(() => {
     const addresses = loadSavedAddresses();
@@ -90,6 +108,23 @@ export function ShippingAddressForm({
     );
     if (match) setSelectedId(match.id);
   }, [saved, value.line1, value.city, value.postalCode, value.name]);
+
+  const chooseGiftMessage = (index: number) => {
+    messageChoiceLocked.current = true;
+    setMessageChoice(index);
+    update("senderMessage", giftMessages[index] ?? "");
+  };
+
+  const chooseCustomGiftMessage = () => {
+    messageChoiceLocked.current = true;
+    const current = value.senderMessage ?? "";
+    const matchesSuggestion =
+      typeof messageChoice === "number"
+        ? current === giftMessages[messageChoice]
+        : giftMessages.includes(current.trim());
+    setMessageChoice("custom");
+    if (matchesSuggestion) update("senderMessage", "");
+  };
 
   const update = (field: keyof ShippingAddress, fieldValue: string) => {
     onChange({ ...value, [field]: fieldValue });
@@ -252,23 +287,68 @@ export function ShippingAddressForm({
             required
             autoComplete="nickname"
           />
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+          <fieldset className="space-y-2">
+            <legend className="block text-sm font-medium text-slate-700 mb-2">
               Message For Your Loved Ones
-            </label>
-            <textarea
-              value={value.senderMessage ?? ""}
-              onChange={(e) => update("senderMessage", e.target.value)}
-              required
-              rows={4}
-              maxLength={500}
-              placeholder="Write a personal note — it will appear on the shipping label"
-              className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent text-sm leading-relaxed"
-            />
-            <p className="text-xs text-slate-500 mt-1">
-              Printed on the shipping label · {(value.senderMessage ?? "").length}/500
-            </p>
-          </div>
+            </legend>
+            <div className="space-y-2" role="radiogroup" aria-label="Message For Your Loved Ones">
+              {giftMessages.map((message, index) => {
+                const selected = messageChoice === index;
+                return (
+                  <label
+                    key={message}
+                    className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 cursor-pointer text-sm leading-snug ${
+                      selected ? "border-nav bg-violet-50/60" : "border-slate-200 hover:border-slate-300"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="gift-message"
+                      checked={selected}
+                      onChange={() => chooseGiftMessage(index)}
+                      className="mt-0.5 shrink-0 text-nav focus:ring-accent"
+                    />
+                    <span>{message}</span>
+                  </label>
+                );
+              })}
+              <label
+                className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 cursor-pointer text-sm ${
+                  messageChoice === "custom"
+                    ? "border-nav bg-violet-50/60"
+                    : "border-slate-200 hover:border-slate-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="gift-message"
+                  checked={messageChoice === "custom"}
+                  onChange={chooseCustomGiftMessage}
+                  className="shrink-0 text-nav focus:ring-accent"
+                />
+                <span className="font-medium text-slate-800">Write Your Own Message</span>
+              </label>
+            </div>
+            {messageChoice !== "unset" ? (
+              <div>
+                <textarea
+                  value={value.senderMessage ?? ""}
+                  onChange={(e) => update("senderMessage", e.target.value)}
+                  required
+                  rows={4}
+                  maxLength={500}
+                  placeholder="Write a personal note — it will appear on the shipping label"
+                  aria-label="Gift message"
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent text-sm leading-relaxed"
+                />
+                <p className="text-xs text-slate-500 mt-1">
+                  Printed on the shipping label · {(value.senderMessage ?? "").length}/500
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">Choose a message, or write your own.</p>
+            )}
+          </fieldset>
           <LeadCaptureInput
             label="Recipient name"
             value={value.name}

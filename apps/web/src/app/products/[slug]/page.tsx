@@ -11,7 +11,7 @@ import { resolveImageUrl } from "@/lib/images";
 import { loadProductForCountry, loadProducts, getStaticProductSlugs } from "@/lib/product-loader";
 import { api } from "@/lib/api";
 import { categoryHref } from "@/lib/category-urls";
-import { getCategoryPageSeo } from "@/lib/content/category-seo";
+import { categoryBreadcrumbLabel } from "@/lib/content/category-seo";
 import {
   productAvailabilityNotice,
   productPageShowsDetail,
@@ -29,18 +29,6 @@ import {
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
 import { RelatedProducts } from "@/components/RelatedProducts";
-
-function categoryBreadcrumbLabel(categorySlug: string): string {
-  const seo = getCategoryPageSeo(categorySlug);
-  if (seo?.h1) {
-    // Normalize legacy SEO title prefixes
-    return seo.h1.replace(/^Send\s+/i, "").replace(/\s+to USA$/i, "").trim();
-  }
-  return categorySlug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
 
 interface Props {
   params: Promise<{ slug: string }>;

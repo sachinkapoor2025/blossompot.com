@@ -1,5 +1,4 @@
 import type { ShippingAddress } from "@blossompot/shared";
-import { DEFAULT_SENDER_MESSAGE } from "@blossompot/shared";
 
 const STORAGE_KEY = "hr_ecom_saved_addresses";
 
@@ -75,7 +74,7 @@ export function emptyShippingAddress(): ShippingAddress {
     phone: "",
     email: "",
     senderName: "",
-    senderMessage: DEFAULT_SENDER_MESSAGE,
+    senderMessage: "",
   };
 }
 

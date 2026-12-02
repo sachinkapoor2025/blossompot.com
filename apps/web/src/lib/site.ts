@@ -83,7 +83,7 @@ export const navItems = [
   { label: "Christmas", href: categoryHref("christmas"), category: "christmas" },
   { label: "New Year", href: categoryHref("new-year"), category: "new-year" },
   { label: "Valentine's", href: categoryHref("valentines-day-gifts"), category: "valentines-day-gifts" },
-  { label: "Combos to USA", href: "/combos" },
+  { label: "Hampers", href: categoryHref("gift-hampers"), category: "gift-hampers" },
   { label: "Flower & Cake Combo", href: "/gift-catalog" },
 ] as const;
 
@@ -140,6 +140,19 @@ export const countriesMenu = {
 } as const;
 
 export const homeBanners = [
+  {
+    src: "/banners/home-banner-christmas-magic.jpg",
+    alt: "BlossomPot Christmas Magic, Delivered — flowers, cakes, and thoughtful gifts across the USA",
+    href: "/christmas-gifts",
+    layout: "full" as const,
+    imageFit: "contain" as const,
+    eyebrow: "BLOSSOMPOT PRESENTS",
+    title: "Christmas magic,",
+    titleAccent: "delivered",
+    description: "Send love and holiday cheer across the USA with flowers, cakes, and thoughtful gifts.",
+    cta: "Shop Christmas Gifts",
+    pill: "Flowers · Cakes · Thoughtful gifts",
+  },
   {
     src: "/banners/home-banner-birthday-extra-special.jpg",
     alt: "Birthday gifts from blossompot.com — flowers, cakes, plushies and more",

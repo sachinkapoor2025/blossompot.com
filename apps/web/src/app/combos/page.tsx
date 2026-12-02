@@ -10,6 +10,7 @@ import { CatalogLoadError } from "@/components/CatalogLoadError";
 import { JsonLd } from "@/components/JsonLd";
 import { ListingPageSkeleton } from "@/components/route-skeletons";
 import { COMBOS_HEADING, COMBOS_PATH, loadCombosPage, sortStorefrontCombos } from "@/lib/combos-page";
+import { toUsaBreadcrumbLabel } from "@/lib/content/category-seo";
 import { countrySeoContent } from "@/lib/content/country-seo-registry";
 import { countryDisplayName } from "@/lib/location-seo-urls";
 import { requestSeoPath } from "@/lib/request-seo-path";
@@ -62,7 +63,7 @@ async function CombosPageContent({ searchParams }: Props) {
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/products" },
-    { label: COMBOS_HEADING },
+    { label: toUsaBreadcrumbLabel(COMBOS_HEADING) },
   ];
 
   return (

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { applyInlineLinks, type PhraseLink } from "@/lib/inline-links";
 
-export type FaqItem = { q: string; a: string };
+export type FaqItem = { q: string; a: ReactNode };
 
 export function FaqAccordion({
   items,
@@ -46,7 +46,9 @@ export function FaqAccordion({
             </h3>
             {expanded ? (
               <p id={panelId} role="region" aria-labelledby={buttonId} className="px-5 pb-4 text-slate-600 leading-relaxed">
-                {applyInlineLinks(faq.a, links, { usedHrefs, usedPhrases, currentPath: pathname, pageNames })}
+                {typeof faq.a === "string"
+                  ? applyInlineLinks(faq.a, links, { usedHrefs, usedPhrases, currentPath: pathname, pageNames })
+                  : faq.a}
               </p>
             ) : null}
           </div>

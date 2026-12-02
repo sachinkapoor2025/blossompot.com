@@ -324,7 +324,7 @@ export function Header() {
       {/* Desktop nav */}
       <nav className="hidden md:block border-t border-slate-100 bg-white overflow-visible">
         <div className="mx-auto w-full max-w-7xl px-3 py-2">
-          <div className="flex flex-nowrap items-center justify-center gap-1 lg:gap-1.5 [&_.btn-nav]:shrink-0 [&_.btn-nav]:px-3 [&_.btn-nav]:py-1.5 [&_.btn-nav]:text-[13px]">
+          <div className="flex flex-nowrap items-center justify-center gap-1 xl:gap-1.5 [&_.btn-nav]:shrink-0 [&_.btn-nav]:px-2 xl:[&_.btn-nav]:px-3 [&_.btn-nav]:py-1.5 [&_.btn-nav]:text-[13px]">
             {navItems.map((item) =>
               "category" in item && item.category === "valentines-day-gifts" ? (
                 <ValentineWeekDesktop
