@@ -33,15 +33,14 @@ interface Props {
 }
 
 /**
- * Short ISR — avoids year-long stale catalog prices while cutting DynamoDB GetItem volume.
- * Paired with product-loader `CATALOG_REVALIDATE_SECONDS` (45s).
+ * Render each product when it is requested. An empty `generateStaticParams` list keeps
+ * the Amplify build from prerendering the live catalog (that pass stalls on the API and
+ * the builder is killed). `force-dynamic` matches the other slug routes so Amplify
+ * serves the page. Catalog reads still go through the product-loader fetch cache.
  */
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-/**
- * Product pages stay on-demand. Prerendering the live catalog during the Amplify
- * build renders every product, stalls on the API, and the 8–16 GB builder is killed.
- */
 export function generateStaticParams() {
   return getStaticProductSlugs().map((slug) => ({ slug }));
 }
