@@ -14,6 +14,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PressPage() {
   const inlineLinks = marketingPageInlineLinks.press;
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linkOpts = { usedHrefs, usedPhrases, currentPath: "/press" };
   return (
     <div className="site-container py-12">
       <h1 className="text-3xl font-bold text-primary mb-6">Press & media</h1>
@@ -23,21 +26,15 @@ export default function PressPage() {
           <p>
             {site.name} ({siteUrl}) is an online florist and gifting store operated by Divit Global
             Ventures, helping shoppers send premium{" "}
-            {applyInlineLinks("flowers, cakes, and curated gifts across the United States", inlineLinks, {
-              currentPath: "/press",
-            })}
+            {applyInlineLinks("flowers, cakes, and curated gifts across the United States", inlineLinks, linkOpts)}
             . Orders fulfill domestically with clear delivery expectations on every product page.
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              {applyInlineLinks("Flowers, bouquets, cakes, and gift hampers for worldwide delivery", [], {
-                currentPath: "/press",
-              })}
+              {applyInlineLinks("Flowers, bouquets, cakes, and gift hampers for worldwide delivery", [], linkOpts)}
             </li>
             <li>
-              {applyInlineLinks("Occasion collections for birthdays, anniversaries, and celebrations", [], {
-                currentPath: "/press",
-              })}
+              {applyInlineLinks("Occasion collections for birthdays, anniversaries, and celebrations", [], linkOpts)}
             </li>
             <li>Secure checkout in USD (Stripe) and INR (Razorpay)</li>
           </ul>
@@ -46,14 +43,10 @@ export default function PressPage() {
           <h2 className="text-xl font-semibold text-primary">Story angles</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              {applyInlineLinks("How long-distance families send celebration gifts across the USA", [], {
-                currentPath: "/press",
-              })}
+              {applyInlineLinks("How long-distance families send celebration gifts across the USA", [], linkOpts)}
             </li>
             <li>
-              {applyInlineLinks("Modern flower and cake gifting with transparent shipping windows", [], {
-                currentPath: "/press",
-              })}
+              {applyInlineLinks("Modern flower and cake gifting with transparent shipping windows", [], linkOpts)}
             </li>
             <li>California-based fulfillment for domestic US delivery</li>
           </ul>

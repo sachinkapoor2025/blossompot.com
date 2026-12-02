@@ -8,7 +8,7 @@ export function TrustStrip() {
   const iso = useStorefrontCountryIso() ?? "US";
   return (
     <div
-      className="bg-primary/5 border-y border-primary/10"
+      className="hidden md:block bg-primary/5 border-y border-primary/10"
       aria-label="Why customers trust BlossomPot"
     >
       <div className="site-container py-3">

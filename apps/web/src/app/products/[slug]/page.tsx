@@ -9,9 +9,8 @@ import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata } from 
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { resolveImageUrl } from "@/lib/images";
 import { loadProductForCountry, loadProducts, getStaticProductSlugs } from "@/lib/product-loader";
-import { api } from "@/lib/api";
 import { categoryHref } from "@/lib/category-urls";
-import { getCategoryPageSeo } from "@/lib/content/category-seo";
+import { categoryBreadcrumbLabel } from "@/lib/content/category-seo";
 import {
   productAvailabilityNotice,
   productPageShowsDetail,
@@ -24,46 +23,26 @@ import {
   isProductStorefrontVisible,
   productVisibleForDeliveryCountry,
   resolveDeliveryCountry,
-  type Product,
 } from "@blossompot/shared";
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
 import { RelatedProducts } from "@/components/RelatedProducts";
-
-function categoryBreadcrumbLabel(categorySlug: string): string {
-  const seo = getCategoryPageSeo(categorySlug);
-  if (seo?.h1) {
-    // Normalize legacy SEO title prefixes
-    return seo.h1.replace(/^Send\s+/i, "").replace(/\s+to USA$/i, "").trim();
-  }
-  return categorySlug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 /**
- * Short ISR — avoids year-long stale catalog prices while cutting DynamoDB GetItem volume.
- * Paired with product-loader `CATALOG_REVALIDATE_SECONDS` (45s).
+ * Render each product when it is requested. An empty `generateStaticParams` list keeps
+ * the Amplify build from prerendering the live catalog (that pass stalls on the API and
+ * the builder is killed). `force-dynamic` matches the other slug routes so Amplify
+ * serves the page. Catalog reads still go through the product-loader fetch cache.
  */
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-/** Keep for discoverability; with force-dynamic these are not baked as static HTML. */
-export async function generateStaticParams() {
-  const slugs = getStaticProductSlugs();
-  if (slugs.length > 0) {
-    return slugs.map((slug) => ({ slug }));
-  }
-  try {
-    const data = await api<{ products: Product[] }>("/products", { revalidate: 300 });
-    return data.products.map((p) => ({ slug: p.slug }));
-  } catch {
-    return [];
-  }
+export function generateStaticParams() {
+  return getStaticProductSlugs().map((slug) => ({ slug }));
 }
 
 async function loadProductForHint(slug: string) {

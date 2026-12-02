@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-12-02T13:32:54.484Z",
+  "workbook": "C:/Users/nites/Downloads/Christmas & New year catalogue 2027.xlsx",
+  "bucket": "blossompot-prod-uploadbucket-477egxwp8t34",
+  "cdn": "d2d01h4hac5hqs.cloudfront.net",
+  "products": [
+    {
+      "sku": "CH2026-01",
+      "slug": "christmas-cottage-charm",
+      "name": "Christmas Cottage Charm",
+      "price": 197.08,
+      "vendorCost": 89.58,
+      "categorySlug": "plants",
+      "additionalCategorySlugs": [
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-01/CH2026-01.png"
+      ]
+    },
+    {
+      "sku": "CH2026-02",
+      "slug": "crimson-christmas",
+      "name": "Crimson Christmas",
+      "price": 154.84,
+      "vendorCost": 70.38,
+      "categorySlug": "flower-bouquets",
+      "additionalCategorySlugs": [
+        "flowers",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-02/CH2026-02.jpg"
+      ]
+    },
+    {
+      "sku": "CH2026-03",
+      "slug": "candy-cane-christmas-garden",
+      "name": "Candy Cane Christmas Garden",
+      "price": 211.16,
+      "vendorCost": 95.98,
+      "categorySlug": "flower-bouquets",
+      "additionalCategorySlugs": [
+        "flowers",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-03/CH2026-03.png"
+      ]
+    },
+    {
+      "sku": "CH2026-04",
+      "slug": "merry-strawberry-chocolate-box",
+      "name": "Merry Strawberry Chocolate Box",
+      "price": 211.16,
+      "vendorCost": 95.98,
+      "categorySlug": "chocolates",
+      "additionalCategorySlugs": [
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-04/CH2026-04.jpg"
+      ]
+    },
+    {
+      "sku": "CH2026-05",
+      "slug": "the-holiday-dessert-tower",
+      "name": "The Holiday Dessert Tower",
+      "price": 197.08,
+      "vendorCost": 89.58,
+      "categorySlug": "gift-hampers",
+      "additionalCategorySlugs": [
+        "new-year",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-05/CH2026-05.jpg"
+      ]
+    },
+    {
+      "sku": "CH2026-06",
+      "slug": "the-holiday-sweet-collection",
+      "name": "The Holiday Sweet Collection",
+      "price": 211.16,
+      "vendorCost": 95.98,
+      "categorySlug": "gift-hampers",
+      "additionalCategorySlugs": [
+        "new-year",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-06/CH2026-06.png"
+      ]
+    },
+    {
+      "sku": "CH2026-07",
+      "slug": "the-christmas-cozy-treats-basket",
+      "name": "The Christmas Cozy Treats Basket",
+      "price": 211.16,
+      "vendorCost": 95.98,
+      "categorySlug": "gift-hampers",
+      "additionalCategorySlugs": [
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-07/CH2026-07.jpg"
+      ]
+    },
+    {
+      "sku": "CH2026-08",
+      "slug": "christmas-treat-delight-15-pieces",
+      "name": "Christmas Treat Delight - 15 Pieces",
+      "price": 183,
+      "vendorCost": 83.18,
+      "categorySlug": "chocolates",
+      "additionalCategorySlugs": [
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-08/CH2026-08.jpg"
+      ]
+    },
+    {
+      "sku": "CH2026-09",
+      "slug": "peppermint-striped-stargazer-lilies",
+      "name": "Peppermint Striped Stargazer Lilies",
+      "price": 183,
+      "vendorCost": 83.18,
+      "categorySlug": "flower-bouquets",
+      "additionalCategorySlugs": [
+        "flowers",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-09/CH2026-09.png"
+      ]
+    },
+    {
+      "sku": "CH2026-10",
+      "slug": "red-velvet-christmas-blooms",
+      "name": "Red Velvet Christmas Blooms",
+      "price": 197.08,
+      "vendorCost": 89.58,
+      "categorySlug": "flower-bouquets",
+      "additionalCategorySlugs": [
+        "flowers",
+        "christmas"
+      ],
+      "images": [
+        "https://d2d01h4hac5hqs.cloudfront.net/uploads/christmas-2027/CH2026-10/CH2026-10.png"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-01",
+      "slug": "christmas-cottage-charm",
+      "status": "created",
+      "price": 197.08
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-02",
+      "slug": "crimson-christmas",
+      "status": "created",
+      "price": 154.84
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-03",
+      "slug": "candy-cane-christmas-garden",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-04",
+      "slug": "merry-strawberry-chocolate-box",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-05",
+      "slug": "the-holiday-dessert-tower",
+      "status": "created",
+      "price": 197.08
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-06",
+      "slug": "the-holiday-sweet-collection",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-07",
+      "slug": "the-christmas-cozy-treats-basket",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-08",
+      "slug": "christmas-treat-delight-15-pieces",
+      "status": "created",
+      "price": 183
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-09",
+      "slug": "peppermint-striped-stargazer-lilies",
+      "status": "created",
+      "price": 183
+    },
+    {
+      "table": "blossompot-products-dev",
+      "sku": "CH2026-10",
+      "slug": "red-velvet-christmas-blooms",
+      "status": "created",
+      "price": 197.08
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-01",
+      "slug": "christmas-cottage-charm",
+      "status": "created",
+      "price": 197.08
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-02",
+      "slug": "crimson-christmas",
+      "status": "created",
+      "price": 154.84
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-03",
+      "slug": "candy-cane-christmas-garden",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-04",
+      "slug": "merry-strawberry-chocolate-box",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-05",
+      "slug": "the-holiday-dessert-tower",
+      "status": "created",
+      "price": 197.08
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-06",
+      "slug": "the-holiday-sweet-collection",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-07",
+      "slug": "the-christmas-cozy-treats-basket",
+      "status": "created",
+      "price": 211.16
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-08",
+      "slug": "christmas-treat-delight-15-pieces",
+      "status": "created",
+      "price": 183
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-09",
+      "slug": "peppermint-striped-stargazer-lilies",
+      "status": "created",
+      "price": 183
+    },
+    {
+      "table": "blossompot-products-prod",
+      "sku": "CH2026-10",
+      "slug": "red-velvet-christmas-blooms",
+      "status": "created",
+      "price": 197.08
+    }
+  ]
+}

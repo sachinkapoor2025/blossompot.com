@@ -166,7 +166,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full aspect-[2/1] overflow-hidden rounded-xl sm:rounded-2xl bg-slate-50"
+                  ? "relative w-full aspect-[2/1] overflow-hidden rounded-xl sm:rounded-2xl bg-[#fff4e8]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >

@@ -17,7 +17,7 @@ describe("combos SEO article", () => {
       article.description,
       "Shop gift combos for delivery in the USA. Pair beautiful flower bouquets with cakes, treats and curated gifts to make every celebration special."
     );
-    assert.equal(article.heading, "Combo Gifts Delivered to the USA — Make Every Gift More Special");
+    assert.equal(article.heading, "Send Gift Combos to USA");
     assert.equal(canonical("/combos").endsWith("/combos"), true);
   });
 

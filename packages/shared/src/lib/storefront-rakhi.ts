@@ -37,10 +37,19 @@ export function isRakhiRelatedText(...parts: Array<string | null | undefined>): 
   );
 }
 
+const SEASONAL_STOREFRONT_CATEGORIES = new Set(["christmas", "new-year"]);
+
+function isSeasonalStorefrontProduct(product: { additionalCategorySlugs?: string[] }): boolean {
+  return (product.additionalCategorySlugs ?? []).some((slug) =>
+    SEASONAL_STOREFRONT_CATEGORIES.has(slug.trim())
+  );
+}
+
 function isPlantListing(product: {
   categorySlug?: string;
   additionalCategorySlugs?: string[];
 }): boolean {
+  if (isSeasonalStorefrontProduct(product)) return false;
   if ((product.categorySlug ?? "").trim() === PLANT_CATEGORY) return true;
   return (product.additionalCategorySlugs ?? []).some((slug) => slug.trim() === PLANT_CATEGORY);
 }
@@ -55,7 +64,8 @@ export function isIndianSweetText(...parts: Array<string | null | undefined>): b
 /**
  * True when a public product should leave the storefront.
  * Orange County hampers stay, including responses that no longer carry vendorSlug.
- * Plant listings and Indian sweets stay off too, even when a database row remains.
+ * Desk-plant listings and Indian sweets stay off too, even when a database row remains.
+ * A plant that is also filed under Christmas or New Year stays available.
  */
 export function isRakhiRelatedProduct(product: {
   name?: string;

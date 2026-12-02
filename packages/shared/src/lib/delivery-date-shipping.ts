@@ -10,17 +10,14 @@ import {
   scheduleDeliveryMinDate,
 } from "./early-bird";
 
-/** Same calendar day as today in America/New_York. */
-export const SAME_DAY_SHIPPING_USD = 20;
-/** Tomorrow in America/New_York. */
+/** Next open delivery day (tomorrow, or Monday when tomorrow is a weekend). */
 export const NEXT_DAY_SHIPPING_USD = 18;
-/** 2 or 3 calendar days from today. */
+/** The next two open delivery days after next-day. */
 export const WITHIN_3_DAYS_SHIPPING_USD = 16;
-/** 4 or 5 calendar days from today, and any later scheduled date. */
+/** The fourth and fifth open delivery days, and any later scheduled date. */
 export const WITHIN_5_DAYS_SHIPPING_USD = 0;
 
 export type DeliveryDateShippingTier =
-  | "same_day"
   | "next_day"
   | "within_3_days"
   | "within_5_days"
@@ -32,7 +29,7 @@ function addIsoDays(ymd: string, days: number): string {
   return next.toISOString().slice(0, 10);
 }
 
-/** First weekday the existing calendar can select (tomorrow or the next open day). */
+/** First weekday the calendar can select. Same-day is closed. */
 export function earliestOpenScheduleDeliveryDate(now = new Date()): string {
   let cursor = scheduleDeliveryMinDate(now);
   const max = scheduleDeliveryMaxDate(now);
@@ -48,14 +45,13 @@ export function earliestOpenScheduleDeliveryDate(now = new Date()): string {
  */
 export function effectiveScheduleDeliveryDate(selected: string, now = new Date()): string {
   const trimmed = selected.trim();
+  const earliest = earliestOpenScheduleDeliveryDate(now);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed) || isScheduleDeliveryClosedDay(trimmed)) {
-    return earliestOpenScheduleDeliveryDate(now);
+    return earliest;
   }
-  const today = calendarDayKeyAmericaNy(now);
   const max = scheduleDeliveryMaxDate(now);
-  // Today is same-day shipping. The picker still starts tomorrow.
-  if (trimmed >= today && trimmed <= max) return trimmed;
-  return earliestOpenScheduleDeliveryDate(now);
+  if (trimmed >= earliest && trimmed <= max) return trimmed;
+  return earliest;
 }
 
 /** Calendar days from today (America/New_York) until `deliveryYmd`. */
@@ -68,18 +64,53 @@ export function calendarDaysUntilDelivery(deliveryYmd: string, now = new Date())
   return Math.round((to - from) / 86_400_000);
 }
 
-export function deliveryDateShippingTier(daysFromToday: number): DeliveryDateShippingTier {
-  if (daysFromToday <= 0) return "same_day";
-  if (daysFromToday === 1) return "next_day";
-  if (daysFromToday <= 3) return "within_3_days";
-  if (daysFromToday <= 5) return "within_5_days";
-  return "later";
+function openDeliveryDays(now: Date): Array<{ ymd: string; days: number }> {
+  const today = calendarDayKeyAmericaNy(now);
+  const max = scheduleDeliveryMaxDate(now);
+  const open: Array<{ ymd: string; days: number }> = [];
+  let cursor = addIsoDays(today, 1);
+  while (cursor <= max) {
+    if (!isScheduleDeliveryClosedDay(cursor)) {
+      open.push({ ymd: cursor, days: calendarDaysUntilDelivery(cursor, now) });
+    }
+    cursor = addIsoDays(cursor, 1);
+  }
+  return open;
+}
+
+/**
+ * Next-day is the next open weekday. Within 3 days is calendar days 2–3, and
+ * within 5 days is calendar days 4–5. If a window is only Saturday and Sunday,
+ * that option moves to the next open weekday so it still appears.
+ */
+export function deliveryDateShippingTier(deliveryYmd: string, now = new Date()): DeliveryDateShippingTier {
+  const open = openDeliveryDays(now);
+  const claimed = new Map<string, DeliveryDateShippingTier>();
+  const claim = (ymd: string | undefined, tier: DeliveryDateShippingTier) => {
+    if (ymd && !claimed.has(ymd)) claimed.set(ymd, tier);
+  };
+
+  claim(open[0]?.ymd, "next_day");
+
+  const within3 = open.filter((day) => day.days >= 2 && day.days <= 3 && !claimed.has(day.ymd));
+  if (within3.length > 0) {
+    for (const day of within3) claim(day.ymd, "within_3_days");
+  } else {
+    claim(open.find((day) => day.days > 3 && !claimed.has(day.ymd))?.ymd, "within_3_days");
+  }
+
+  const within5 = open.filter((day) => day.days >= 4 && day.days <= 5 && !claimed.has(day.ymd));
+  if (within5.length > 0) {
+    for (const day of within5) claim(day.ymd, "within_5_days");
+  } else {
+    claim(open.find((day) => day.days > 5 && !claimed.has(day.ymd))?.ymd, "within_5_days");
+  }
+
+  return claimed.get(deliveryYmd) ?? "later";
 }
 
 export function deliveryDateShippingUsd(tier: DeliveryDateShippingTier): number {
   switch (tier) {
-    case "same_day":
-      return SAME_DAY_SHIPPING_USD;
     case "next_day":
       return NEXT_DAY_SHIPPING_USD;
     case "within_3_days":
@@ -92,8 +123,6 @@ export function deliveryDateShippingUsd(tier: DeliveryDateShippingTier): number 
 
 export function deliveryDateShippingLabel(tier: DeliveryDateShippingTier): string {
   switch (tier) {
-    case "same_day":
-      return "Same-day delivery";
     case "next_day":
       return "Next-day delivery";
     case "within_3_days":
@@ -126,7 +155,7 @@ export function quoteCartDeliveryDateShipping(input: {
   const now = input.now ?? new Date();
   const deliveryDate = effectiveScheduleDeliveryDate(input.deliveryDate, now);
   const daysFromToday = calendarDaysUntilDelivery(deliveryDate, now);
-  const tier = deliveryDateShippingTier(daysFromToday);
+  const tier = deliveryDateShippingTier(deliveryDate, now);
   const perUnitUsd = deliveryDateShippingUsd(tier);
   const units = input.items.reduce((sum, item) => sum + Math.max(0, item.quantity), 0);
   const totalCharge = convertCurrency(perUnitUsd * units, "USD", input.currency, input.usdInrRate);

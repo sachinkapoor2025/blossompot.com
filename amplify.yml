@@ -30,6 +30,9 @@ applications:
                 set -eu
                 # Values are published by GitHub Actions onto this branch. This build does not call CloudFormation.
                 npx tsx scripts/ci/deploy-target.ts write-dev-frontend-env --out "$ENV_FILE"
+                # One static worker stays inside the 8 GB standard builder. Page output is unchanged.
+                export NEXT_STATIC_CPUS=1
+                export NEXT_STATIC_CONCURRENCY=2
                 npm run build -w @blossompot/web
               elif [ "$BRANCH" = "main" ]; then
                 STACK_NAME="${STACK_NAME:-blossompot-prod}"

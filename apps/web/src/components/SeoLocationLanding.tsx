@@ -76,15 +76,17 @@ interface Props {
 export function SeoLocationLanding({ location, related }: Props) {
   const content = buildLocationContent(location);
   const place = displayName(location);
+  const currentPath = locationPublicPath(location.slug);
+  const usedHrefs = new Set<string>();
+  const usedPhrases = new Set<string>();
+  const linkOpts = { usedHrefs, usedPhrases, currentPath };
 
   return (
     <div className="mt-12 pt-10 border-t border-slate-200">
       {location.isCaliforniaWarehouse && (
         <div className="mb-8 rounded-xl bg-nav/5 border border-nav/20 px-5 py-4 text-sm text-slate-700">
           <strong className="text-nav">California fulfillment advantage:</strong> Faster regional support for {place} —{" "}
-          {applyInlineLinks("flowers, cakes, and gifts packed carefully for USA delivery.", [], {
-            currentPath: locationPublicPath(location.slug),
-          })}
+          {applyInlineLinks("flowers, cakes, and gifts packed carefully for USA delivery.", [], linkOpts)}
         </div>
       )}
 
@@ -94,7 +96,7 @@ export function SeoLocationLanding({ location, related }: Props) {
             <h2 className="text-2xl font-bold text-primary mb-4">{content.headline}</h2>
             {content.intro.map((p, i) => (
               <p key={i} className="mb-4">
-                {applyInlineLinks(p, [], { currentPath: locationPublicPath(location.slug) })}
+                {applyInlineLinks(p, [], linkOpts)}
               </p>
             ))}
           </header>
@@ -103,7 +105,7 @@ export function SeoLocationLanding({ location, related }: Props) {
             <h3 className="font-display text-xl font-semibold text-primary mb-3">{content.delivery.heading}</h3>
             {content.delivery.paragraphs.map((p, i) => (
               <p key={i} className="mb-3">
-                {applyInlineLinks(p, [], { currentPath: locationPublicPath(location.slug) })}
+                {applyInlineLinks(p, [], linkOpts)}
               </p>
             ))}
           </section>
@@ -130,7 +132,7 @@ export function SeoLocationLanding({ location, related }: Props) {
                     {cat.label}
                   </Link>
                   <p className="text-slate-500 mt-0.5">
-                    {applyInlineLinks(cat.text, [], { currentPath: locationPublicPath(location.slug) })}
+                    {applyInlineLinks(cat.text, [], linkOpts)}
                   </p>
                 </li>
               ))}
@@ -159,7 +161,7 @@ export function SeoLocationLanding({ location, related }: Props) {
             <div key={faq.q} className="bg-white border border-slate-100 rounded-xl p-5">
               <h4 className="font-semibold text-primary text-sm mb-2">{faq.q}</h4>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {applyInlineLinks(faq.a, [], { currentPath: locationPublicPath(location.slug) })}
+                {applyInlineLinks(faq.a, [], linkOpts)}
               </p>
             </div>
           ))}

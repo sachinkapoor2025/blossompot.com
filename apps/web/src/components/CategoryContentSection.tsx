@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categoryHref } from "@/lib/category-urls";
 import type { CategoryRichContent } from "@/lib/content/category-rich-content";
 import { categoryPageInlineLinks } from "@/lib/content/page-inline-links";
+import { requestInlineLinkBudget } from "@/lib/inline-link-budget";
 import { applyInlineLinks } from "@/lib/inline-links";
 import { whatsappChatUrl } from "@/lib/site";
 
@@ -16,8 +17,7 @@ interface Props {
 
 export function CategoryContentSection({ content, categoryName, deliveryCountryIso }: Props) {
   const inlineLinks = categoryPageInlineLinks[content.slug] ?? [];
-  const usedHrefs = new Set<string>();
-  const usedPhrases = new Set<string>();
+  const { usedHrefs, usedPhrases } = requestInlineLinkBudget();
   const linkOpts = { usedHrefs, usedPhrases, currentPath: categoryHref(content.slug) };
 
   return (

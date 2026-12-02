@@ -3,7 +3,6 @@
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  calendarDaysUntilDelivery,
   deliveryDateShippingLabel,
   deliveryDateShippingTier,
   isScheduleDeliveryClosedDay,
@@ -72,7 +71,6 @@ function monthCells(viewMonth: string): { ymd: string; inMonth: boolean }[] {
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
 
 const METHOD_ORDER: DeliveryDateShippingTier[] = [
-  "same_day",
   "next_day",
   "within_3_days",
   "within_5_days",
@@ -103,7 +101,7 @@ function deliveryMethods(min: string, max: string): Array<{ tier: DeliveryDateSh
   let cursor = min;
   while (cursor <= max) {
     if (!isScheduleDeliveryClosedDay(cursor) && isValidScheduleDeliveryDate(cursor)) {
-      const tier = deliveryDateShippingTier(calendarDaysUntilDelivery(cursor));
+      const tier = deliveryDateShippingTier(cursor);
       if (!found.has(tier)) found.set(tier, cursor);
     }
     cursor = shiftDays(cursor, 1);
@@ -133,7 +131,7 @@ export function ScheduleDeliveryPicker({
   const methods = deliveryMethods(min, max);
   const selectedTier =
     value && isValidScheduleDeliveryDate(value)
-      ? deliveryDateShippingTier(calendarDaysUntilDelivery(value))
+      ? deliveryDateShippingTier(value)
       : null;
 
   const chargeFor = (dateYmd: string) => {

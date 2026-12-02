@@ -43,7 +43,7 @@ describe("country SEO registry", () => {
       flowers.title,
       "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America | BlossomPot"
     );
-    assert.equal(flowers.heading, "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America");
+    assert.equal(flowers.heading, "Send Flowers to USA");
     assert.deepEqual(
       flowers.sections.map((section) => section.heading),
       [

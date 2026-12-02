@@ -3,19 +3,39 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
+import { ApprovedDocArticle } from "@/components/ApprovedDocArticle";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { BackToHome } from "@/components/BackToHome";
+import { approvedDocPlain, getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { faqsForCountry } from "@/lib/faqs-for-country";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { countryDisplayName } from "@/lib/location-seo-urls";
 import { applyInlineLinks } from "@/lib/inline-links";
 
-export const metadata: Metadata = pageMetadata({
-  title: "FAQ — Flowers, Cakes & Gifts Worldwide",
-  description:
-    "Frequently asked questions about BlossomPot: worldwide delivery windows, gift messages, payments, and returns.",
-  path: "/faq",
-});
+const usaFaq = getApprovedDoc("/faq");
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ country?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const country = await getStorefrontDeliveryCountry(params.country);
+  if (country === "US" && usaFaq?.title) {
+    return pageMetadata({
+      title: usaFaq.title,
+      description: usaFaq.description,
+      path: "/faq",
+      absoluteTitle: true,
+    });
+  }
+  return pageMetadata({
+    title: "FAQ — Flowers, Cakes & Gifts Worldwide",
+    description:
+      "Frequently asked questions about BlossomPot: worldwide delivery windows, gift messages, payments, and returns.",
+    path: "/faq",
+  });
+}
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +46,19 @@ export default async function FaqPage({
 }) {
   const params = await searchParams;
   const country = await getStorefrontDeliveryCountry(params.country);
+  if (country === "US" && usaFaq) {
+    const items = usaFaq.blocks.flatMap((block) =>
+      block.type === "faq" ? [{ q: block.q, a: approvedDocPlain(block.a) }] : []
+    );
+    return (
+      <div className="site-container py-12">
+        <JsonLd data={faqJsonLd(items)} />
+        <ApprovedDocArticle page={usaFaq} variant="embedded" headingClassName="text-3xl font-bold text-primary mb-2" />
+        <BackToHome className="mt-8" />
+      </div>
+    );
+  }
+
   const items = faqsForCountry(country);
   const destination = countryDisplayName(country);
 

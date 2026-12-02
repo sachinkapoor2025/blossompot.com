@@ -477,7 +477,7 @@ const usaCombos: CountrySeoContent = {
   title: "Combo Gifts to USA | Flower, Cake & Gift Combos | BlossomPot",
   description:
     "Shop gift combos for delivery in the USA. Pair beautiful flower bouquets with cakes, treats and curated gifts to make every celebration special.",
-  heading: "Combo Gifts Delivered to the USA — Make Every Gift More Special",
+  heading: "Send Gift Combos to USA",
   intro: [
     "Sometimes one gift says it all. Other times, combining two thoughtful gifts makes the moment even more memorable. BlossomPot brings together flowers, cakes, treats and curated gifts in combinations designed to make birthdays, anniversaries and everyday surprises feel special.",
     "Explore our available gift combos, discover pairings for different occasions and choose a combination that feels right for the person you are celebrating.",

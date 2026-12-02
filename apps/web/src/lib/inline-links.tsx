@@ -4,6 +4,7 @@ import { storefrontPageNameLinks } from "@/lib/content/page-inline-links";
 import {
   normalizeInternalPath,
   phraseKey,
+  planFirstOccurrences,
   planInlineLinks,
   type InlineLinkOptions,
   type PhraseLink,
@@ -14,6 +15,7 @@ export {
   MAX_INLINE_LINKS,
   normalizeInternalPath,
   phraseKey,
+  planFirstOccurrences,
   planInlineLinks,
   planInlineLinksAcross,
 } from "@/lib/inline-link-plan";
@@ -42,12 +44,19 @@ export function applyInlineLinks(
   const usedPhrases = options?.usedPhrases ?? new Set<string>();
   const { pageNames, ...planOptions } = options ?? {};
   const source = pageNames === false ? links : withPageNameLinks(links);
-  const matches = planInlineLinks(text, source, {
-    ...planOptions,
-    usedHrefs: used,
-    usedPhrases,
-    allOccurrences: options?.allOccurrences ?? true,
-  });
+  const matches =
+    options?.allOccurrences === true
+      ? planInlineLinks(text, source, {
+          ...planOptions,
+          usedHrefs: used,
+          usedPhrases,
+          allOccurrences: true,
+        })
+      : planFirstOccurrences(text, source, {
+          ...planOptions,
+          usedHrefs: used,
+          usedPhrases,
+        });
   if (matches.length === 0) return text;
 
   const parts: ReactNode[] = [];
@@ -68,19 +77,36 @@ export function applyInlineLinks(
 }
 
 /** Turns shop and occasion names in sanitized HTML into internal links. Leaves existing tags alone. */
-export function linkPageNamesInHtml(html: string, currentPath?: string): string {
-  return html.replace(/>([^<]+)</g, (_full, text: string) => `>${splicePageNameAnchors(text, currentPath)}<`);
+export function linkPageNamesInHtml(
+  html: string,
+  currentPath?: string,
+  budget?: { usedHrefs: Set<string>; usedPhrases: Set<string> }
+): string {
+  const usedHrefs = budget?.usedHrefs ?? new Set<string>();
+  const usedPhrases = budget?.usedPhrases ?? new Set<string>();
+  return html.replace(/>([^<]+)</g, (_full, text: string) => {
+    const linked = splicePageNameAnchors(text, currentPath, usedHrefs, usedPhrases);
+    return `>${linked}<`;
+  });
 }
 
-function splicePageNameAnchors(text: string, currentPath?: string): string {
-  const matches = planInlineLinks(text, [...storefrontPageNameLinks], {
-    allOccurrences: true,
+function splicePageNameAnchors(
+  text: string,
+  currentPath: string | undefined,
+  usedHrefs: Set<string>,
+  usedPhrases: Set<string>
+): string {
+  const matches = planFirstOccurrences(text, [...storefrontPageNameLinks], {
     currentPath,
+    usedHrefs,
+    usedPhrases,
   });
   if (matches.length === 0) return text;
   let cursor = 0;
   let out = "";
   for (const match of matches) {
+    usedHrefs.add(match.href);
+    usedPhrases.add(phraseKey(match.phrase));
     out += text.slice(cursor, match.start);
     out += `<a href="${match.href}" class="${standardInlineLinkClass}">${text.slice(match.start, match.end)}</a>`;
     cursor = match.end;

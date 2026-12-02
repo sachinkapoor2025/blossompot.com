@@ -24,7 +24,7 @@ describe("category country SEO", () => {
       seo.title,
       "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America | BlossomPot"
     );
-    assert.equal(seo.h1, "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America");
+    assert.equal(seo.h1, "Send Flowers to USA");
     assert.equal(seo.article?.heading, seo.h1);
     assert.match(seo.description, /Send flowers to USA with BlossomPot/);
   });
@@ -47,7 +47,7 @@ describe("category country SEO", () => {
         slug: "flower-bouquets",
         path: "/bouquets-to-usa",
         title: "Send Beautiful Flower Bouquets to USA Online – BlossomPot",
-        h1: "Send Beautiful Flower Bouquets to USA Online – BlossomPot",
+        h1: "Send Bouquets to USA",
         sections: [
           "Explore Flower Bouquets for USA Delivery",
           "Choose the Right Bouquet for the Occasion",
@@ -64,7 +64,7 @@ describe("category country SEO", () => {
         slug: "cakes",
         path: "/cakes-to-usa",
         title: "Send Cakes to USA Online – Celebration Cakes for Delivery in America | BlossomPot",
-        h1: "Send Cakes to USA Online – Celebration Cakes for Delivery in America",
+        h1: "Send Cakes to USA",
         sections: [
           "Explore Cakes for USA Delivery by Flavour",
           "Birthday Cakes for Loved Ones in the USA",
@@ -81,7 +81,7 @@ describe("category country SEO", () => {
         slug: "birthday-gifts",
         path: "/birthday-gifts-to-usa",
         title: "Send Birthday Gifts to USA to Make Every Celebration Special | BlossomPot",
-        h1: "Send Birthday Gifts to USA to Make Every Celebration Special",
+        h1: "Send Birthday Gifts to USA",
         sections: [
           "Explore the Best Birthday Gift Ideas for Your Loved Ones in USA",
           "Send Birthday Gifts to Everyone Special in Your Life",
@@ -95,7 +95,7 @@ describe("category country SEO", () => {
         slug: "anniversary-gifts",
         path: "/anniversary-gifts-to-usa",
         title: "Send Anniversary Gifts to USA to Celebrate Your Love | BlossomPot",
-        h1: "Send Anniversary Gifts to USA to Celebrate Your Love",
+        h1: "Send Anniversary Gifts to USA",
         sections: [
           "Explore Beautiful Anniversary Gifts for Your Loved Ones in USA",
           "Find the Perfect Anniversary Gift for Your Partner",
@@ -110,7 +110,7 @@ describe("category country SEO", () => {
         slug: "valentines-day-gifts",
         path: "/valentines-day-gifts-to-usa",
         title: "Send Valentine's Day Gifts to USA to Say \"I Love You\" from Anywhere | BlossomPot",
-        h1: "Send Valentine's Day Gifts to USA to Say \"I Love You\" from Anywhere",
+        h1: "Send Valentine's Gifts to USA",
         sections: [
           "Explore Valentine's Day Gifts for Your Loved One in USA",
           "Valentine's Day Gifts for Every Relationship",
@@ -143,7 +143,7 @@ describe("category country SEO", () => {
         path: "/christmas-gifts-to-usa",
         title:
           "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
-        h1: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+        h1: "Send Christmas Gifts to USA",
         sections: [
           "Explore Christmas Gift Ideas for Delivery in the USA",
           "Christmas Gifts for Family, Friends and Colleagues",
@@ -159,7 +159,7 @@ describe("category country SEO", () => {
         slug: "new-year",
         path: "/new-year-gifts-to-usa",
         title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
-        h1: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+        h1: "Send New Year Gifts to USA",
         sections: [
           "Explore New Year Gift Ideas for Delivery in the USA",
           "New Year Gifts for Family, Friends, Colleagues and Clients",

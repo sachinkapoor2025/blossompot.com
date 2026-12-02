@@ -43,7 +43,7 @@ export const usaFlowers = article("flowers", {
   title: "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America | BlossomPot",
   description:
     "Send flowers to USA with BlossomPot. Explore fresh bouquets, roses and floral gift boxes for birthdays, anniversaries, Valentine's Day and everyday surprises.",
-  heading: "Send Flowers to USA Online – Fresh Bouquets and Roses Delivered Across America",
+  heading: "Send Flowers to USA",
   intro: [
     "Distance should never stop you from being part of a celebration. With BlossomPot, you can send flowers to USA and surprise your family, friends or partner with a flower bouquet delivery in America that says everything you want to say. Whether it is a birthday, an anniversary, Valentine's Day or a simple \"thinking of you\", explore fresh bouquets, roses and floral gift boxes that can be sent across the United States.",
     "If you have been looking for an easy way to order flowers online for someone living abroad, BlossomPot keeps the process simple. Choose an arrangement, enter the recipient's complete US address and review the delivery availability at checkout. It is a convenient option for international flower delivery, whether you are ordering from India, the UK, Canada, Australia or any other country.",
@@ -160,7 +160,7 @@ export const usaBouquets = article("bouquets", {
   title: "Send Beautiful Flower Bouquets to USA Online – BlossomPot",
   description:
     "Send flower bouquets to USA with BlossomPot. Explore rose, mixed, hand tied and luxury bouquets for birthdays, anniversaries and everyday moments.",
-  heading: "Send Beautiful Flower Bouquets to USA Online – BlossomPot",
+  heading: "Send Bouquets to USA",
   intro: [
     "A bouquet says what words sometimes cannot. With BlossomPot, you can send flower bouquets to USA and make birthdays, anniversaries and everyday moments feel special for the people you love. Explore a range of flower bouquets online and choose one that matches the recipient's taste and the occasion.",
     "Whether you live in India or another country, you can order a bouquet online and arrange bouquet delivery in USA without visiting a local shop. It is a simple way to send a bouquet online and celebrate with family and friends across the distance.",
@@ -264,7 +264,7 @@ export const usaCakes = article("cakes", {
   title: "Send Cakes to USA Online – Celebration Cakes for Delivery in America | BlossomPot",
   description:
     "Send cakes to USA with BlossomPot. Explore chocolate, red velvet, cheesecake and celebration cakes for birthdays, anniversaries and family gatherings.",
-  heading: "Send Cakes to USA Online – Celebration Cakes for Delivery in America",
+  heading: "Send Cakes to USA",
   intro: [
     "Every celebration feels sweeter with a cake. With BlossomPot, you can send cakes to USA and share a delicious surprise with family, friends or your partner, even when you are thousands of miles away. From birthdays to anniversaries and family get-togethers, explore cakes that turn ordinary moments into memories.",
     "If you want a cake gift delivery in USA while living in India or another country, BlossomPot makes the process simple. Pick a cake, enter the recipient's address and review the delivery details before you pay. It is a convenient way to organise cake delivery in America without calling anyone or visiting a bakery.",
@@ -357,7 +357,7 @@ export const usaBirthdayGifts = article("birthday-gifts", {
   title: "Send Birthday Gifts to USA to Make Every Celebration Special | BlossomPot",
   description:
     "Send birthday gifts to USA with BlossomPot. Explore flowers, cakes, chocolates, keepsakes and hampers for friends, family and someone special.",
-  heading: "Send Birthday Gifts to USA to Make Every Celebration Special",
+  heading: "Send Birthday Gifts to USA",
   intro: [
     "A birthday is the perfect moment to remind someone how much they mean to you. Even when miles separate you, a thoughtful present can make their day feel closer and brighter. With BlossomPot, you can send birthday gifts to USA from anywhere in the world and surprise your friends, family or partner with a gesture they will remember.",
     "Explore a delightful range of birthday gifts for loved ones in USA, including fresh flowers, cakes, chocolates, keepsakes and curated hampers. Whether you want a birthday surprise package for your parents or a fun birthday gift box for a friend, you can find something that suits their personality. With easy birthday gifts online USA ordering, planning a celebration from far away has never been simpler.",
@@ -432,7 +432,7 @@ export const usaAnniversaryGifts = article("anniversary-gifts", {
   title: "Send Anniversary Gifts to USA to Celebrate Your Love | BlossomPot",
   description:
     "Send anniversary gifts to USA with BlossomPot. Explore romantic flowers, cakes, chocolates, keepsakes and hampers for your partner, parents and couples.",
-  heading: "Send Anniversary Gifts to USA to Celebrate Your Love",
+  heading: "Send Anniversary Gifts to USA",
   intro: [
     "An anniversary is a reminder of the love, trust and memories two people have built together. Whether it is your first year or a golden milestone, a thoughtful present makes the day even more meaningful. Even if your partner or parents live far away, BlossomPot helps you send anniversary gifts to USA and show that distance cannot dim your affection.",
     "Explore a lovely range of anniversary celebration gifts, including romantic anniversary packages, anniversary surprise boxes and anniversary gift bundles. You can also look at flowers, cakes, chocolates, keepsakes and hampers for your spouse, your parents or a couple you care about. Order from India or another country, add a heartfelt message where available and create a celebration they will remember.",
@@ -514,7 +514,7 @@ export const usaValentinesGifts = article("valentines-day-gifts", {
   title: "Send Valentine's Day Gifts to USA to Say \"I Love You\" from Anywhere | BlossomPot",
   description:
     "Send Valentine's Day gifts to USA with BlossomPot. Explore roses, chocolates, floral gift boxes and romantic packages for someone special.",
-  heading: "Send Valentine's Day Gifts to USA to Say \"I Love You\" from Anywhere",
+  heading: "Send Valentine's Gifts to USA",
   intro: [
     "Love does not need to stay within borders. With BlossomPot, you can send Valentine's Day gifts to USA and surprise your partner, spouse or someone special with a gesture that feels close, even when you are far apart. Explore roses, chocolates, floral boxes and curated packages created for romantic moments.",
     "Whether you are looking for valentine surprise boxes, valentine rose gifts or romantic valentine packages, you can order online from India or another country and arrange valentine treats delivery to a US address. Add a heartfelt message where the option is available and let your love travel the distance.",
@@ -696,7 +696,7 @@ export const usaChristmas = article("christmas", {
     "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones | BlossomPot",
   description:
     "Send Christmas gifts to USA with BlossomPot. Surprise parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats.",
-  heading: "Send Christmas Gifts to USA – Festive Hampers, Flowers and Sweet Treats for Loved Ones",
+  heading: "Send Christmas Gifts to USA",
   intro: [
     "Christmas is the season when everyone wants to be home, and when the miles between family feel the longest. A thoughtful present can close some of that distance. With BlossomPot, you can send Christmas gifts to USA and surprise your parents, siblings, friends or colleagues with festive hampers, flowers, cakes and sweet treats that arrive with your best wishes.",
     "Whether you are looking for a Christmas hamper for the whole family or a smaller festive gift box for a friend, you can browse the options online, enter the recipient's US address and review the delivery details before you pay. It is a simple way to send a holiday gift to family in USA, even if you are celebrating in India or another country this year.",
@@ -831,7 +831,7 @@ export const usaNewYear = article("new-year", {
   title: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right | BlossomPot",
   description:
     "Send New Year gifts to USA with BlossomPot. Surprise family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats.",
-  heading: "Send New Year Gifts to USA – Hampers, Flowers and Cakes to Start the Year Right",
+  heading: "Send New Year Gifts to USA",
   intro: [
     "A new year is a chance to begin again, and to remind the people you love that they are part of your plans. With BlossomPot, you can send New Year gifts to USA and surprise your family, friends, colleagues or clients with hampers, flowers, cakes and sweet treats that carry your best wishes across the miles.",
     "Whether you want a New Year gift hamper for a family celebration or a bouquet to say Happy New Year to a friend, you can browse online, enter the recipient's US address and review the delivery details before you order. If you are in India or another country, it is an easy way to take part in their celebration without being there.",

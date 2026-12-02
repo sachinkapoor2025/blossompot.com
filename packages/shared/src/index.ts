@@ -73,6 +73,7 @@ export * from "./lib/order-shipments";
 export * from "./lib/schedule-delivery";
 export * from "./lib/marketing-email-html";
 export * from "./lib/marketing-campaign-emails";
+export * from "./lib/seasonal-campaign";
 export * from "./lib/gifting-marketing-email";
 export * from "./lib/collection-2026-email";
 export * from "./lib/celebrate-moments-email";

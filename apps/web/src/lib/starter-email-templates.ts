@@ -13,6 +13,8 @@ import {
   buildShopMoreSaveMoreEmailHtml,
   buildAnniversaryEmailHtml,
   buildBirthdayEmailHtml,
+  buildChristmasCampaignEmailHtml,
+  CHRISTMAS_CAMPAIGN,
   buildCollection2026EmailHtml,
   buildCelebrateMomentsEmailHtml,
   buildCelebrateMomentsImageEmailHtml,
@@ -57,6 +59,7 @@ export const FREE_SHIPPING_TEMPLATE_ID = FREE_SHIPPING_EMAIL_CONFIG.templateId;
 export const SHOP_MORE_SAVE_MORE_TEMPLATE_ID = SHOP_MORE_SAVE_MORE_EMAIL_CONFIG.templateId;
 export const ANNIVERSARY_TEMPLATE_ID = ANNIVERSARY_EMAIL_CONFIG.templateId;
 export const BIRTHDAY_TEMPLATE_ID = BIRTHDAY_EMAIL_CONFIG.templateId;
+export const CHRISTMAS_TEMPLATE_ID = CHRISTMAS_CAMPAIGN.templateId;
 export const COLLECTION_2026_TEMPLATE_ID = COLLECTION_2026_EMAIL_TEMPLATE_ID;
 export const CELEBRATE_MOMENTS_TEMPLATE_ID = CELEBRATE_MOMENTS_EMAIL_TEMPLATE_ID;
 /** @deprecated removed Rakhi starters */
@@ -103,6 +106,13 @@ export const STARTER_EMAIL_TEMPLATES: StarterEmailTemplateMeta[] = [
     // of that HTML so the two cannot drift. Saved campaigns are not rewritten here.
     buildHtml: () => buildAnniversaryEmailHtml(),
     htmlPath: "/email-templates/anniversary-gifts.html",
+  },
+  {
+    templateId: CHRISTMAS_TEMPLATE_ID,
+    name: CHRISTMAS_CAMPAIGN.name,
+    subject: CHRISTMAS_CAMPAIGN.subject,
+    // Installed HTML is the shell. Compose replaces it with live Christmas products.
+    buildHtml: () => buildChristmasCampaignEmailHtml([]),
   },
   {
     templateId: BIRTHDAY_TEMPLATE_ID,

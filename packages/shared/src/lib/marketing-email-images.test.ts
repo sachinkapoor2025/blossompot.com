@@ -94,19 +94,27 @@ describe("installed marketing email images", () => {
 
   it("keeps premium gifts images on the verified allowlist", () => {
     assertInstalledEmail(buildPremiumMarketingEmailHtml(DEFAULT_PREMIUM_MARKETING_EMAIL_CONTENT), [
-      /https:\/\/www\.blossompot\.com\/products/,
-      /https:\/\/www\.blossompot\.com\/flowers/,
-      /https:\/\/www\.blossompot\.com\/cakes/,
-      /https:\/\/www\.blossompot\.com\/gift-hampers/,
+      /https:\/\/www\.blossompot\.com\/products\/garden-romance-premium/,
+      /https:\/\/www\.blossompot\.com\/products\/meant-to-be-bouquet-deluxe/,
+      /https:\/\/www\.blossompot\.com\/products\/the-congrats-cake/,
+      /https:\/\/www\.blossompot\.com\/products\/elegant-rose-indulgence-hamper/,
     ]);
+    assert.doesNotMatch(
+      buildPremiumMarketingEmailHtml(DEFAULT_PREMIUM_MARKETING_EMAIL_CONTENT),
+      /banners\/home-banner|banner-independence-day/
+    );
   });
 
   it("keeps the gifting promo images on the verified allowlist", () => {
     assertInstalledEmail(buildGiftingMarketingEmailHtml(), [
       /https:\/\/www\.blossompot\.com\/flowers/,
+      /https:\/\/www\.blossompot\.com\/bouquets/,
       /https:\/\/www\.blossompot\.com\/cakes/,
       /https:\/\/www\.blossompot\.com\/gift-hampers/,
-      /https:\/\/www\.blossompot\.com\/products\/classic-red-rose-bouquet/,
+      /https:\/\/www\.blossompot\.com\/products\/garden-romance-premium/,
+      /https:\/\/www\.blossompot\.com\/products\/meant-to-be-bouquet-deluxe/,
+      /https:\/\/www\.blossompot\.com\/products\/the-congrats-cake/,
+      /https:\/\/www\.blossompot\.com\/products\/elegant-rose-indulgence-hamper/,
     ]);
   });
 

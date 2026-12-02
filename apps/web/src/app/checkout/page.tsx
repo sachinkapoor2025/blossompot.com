@@ -42,7 +42,6 @@ import {
   ORDER_STATUS,
   isValidShippingPhone,
   isValidPublicEmail,
-  DEFAULT_SENDER_MESSAGE,
   cartLineUnitTotal,
   effectiveScheduleDeliveryDate,
   quoteCartDeliveryDateShipping,
@@ -304,7 +303,7 @@ function CheckoutPageInner() {
             ...sa,
             phone: sa.phone ?? "",
             senderName: sa.senderName ?? "",
-            senderMessage: sa.senderMessage?.trim() || DEFAULT_SENDER_MESSAGE,
+            senderMessage: sa.senderMessage?.trim() ?? "",
           });
         }
         if (data.order.paymentProvider === "razorpay") setPaymentMethod("razorpay");
@@ -372,7 +371,7 @@ function CheckoutPageInner() {
           phone: source.phone ?? "",
           email: source.email || user?.email || "",
           senderName: source.senderName ?? "",
-          senderMessage: source.senderMessage?.trim() || DEFAULT_SENDER_MESSAGE,
+          senderMessage: source.senderMessage?.trim() ?? "",
         });
         setError("");
       } else {

@@ -10,6 +10,7 @@ import { CategoryContentSection } from "@/components/CategoryContentSection";
 import { CountrySeoArticle } from "@/components/CountrySeoArticle";
 import { JsonLd } from "@/components/JsonLd";
 import { getCategoryContent } from "@/lib/content/category-content";
+import { toUsaBreadcrumbLabel } from "@/lib/content/category-seo";
 import { resolveCategoryPageSeo } from "@/lib/content/category-country-seo";
 import { getCategoryRichContent } from "@/lib/content/category-rich-content";
 import { categoryHref } from "@/lib/category-urls";
@@ -114,7 +115,7 @@ async function CategoryPageContent({ params, searchParams }: Props) {
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Shop", href: shopHref },
-    { label: name },
+    { label: toUsaBreadcrumbLabel(name) },
   ];
 
   return (

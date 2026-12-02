@@ -1,11 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useApiClient } from "@/lib/auth-context";
 import { ensureStarterEmailTemplates } from "@/lib/ensure-starter-email-templates";
-import { SES_TIMEZONES, type SesCampaign, type SesTemplate } from "@blossompot/shared";
+import {
+  CHRISTMAS_CAMPAIGN_TEMPLATE_ID,
+  CHRISTMAS_CAMPAIGN_EMPTY_WARNING,
+  SES_TIMEZONES,
+  christmasCampaignCanSend,
+  type SeasonalCampaignCard,
+  type SesCampaign,
+  type SesTemplate,
+} from "@blossompot/shared";
+import { loadChristmasCampaignEmail } from "@/lib/christmas-campaign-email";
 
 const DEFAULT_HTML =
   `<h1>Hello {{name}}</h1><p>A note from BlossomPot for {{company}}.</p><p><a href="https://www.blossompot.com/products">Shop Rakhi</a></p>`;
@@ -34,6 +43,9 @@ function ComposeInner() {
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const [campaignId, setCampaignId] = useState(editId ?? "");
+  const [buildingTemplate, setBuildingTemplate] = useState(false);
+  const [seasonalProducts, setSeasonalProducts] = useState<SeasonalCampaignCard[]>([]);
+  const templateRequest = useRef(0);
 
   useEffect(() => {
     void api<{ settings: { defaultSenderName: string; defaultSenderEmail: string; defaultReplyTo: string } }>(
@@ -73,10 +85,34 @@ function ComposeInner() {
       .catch((err) => setError(err instanceof Error ? err.message : "Load failed"));
   }, [api, editId]);
 
+  const christmasSendBlocked =
+    templateId === CHRISTMAS_CAMPAIGN_TEMPLATE_ID && !christmasCampaignCanSend(htmlBody);
+
   const applyTemplate = async (id: string) => {
+    const request = ++templateRequest.current;
     setTemplateId(id);
+    setSeasonalProducts([]);
     if (!id) return;
     setError("");
+    if (id === CHRISTMAS_CAMPAIGN_TEMPLATE_ID) {
+      setBuildingTemplate(true);
+      try {
+        const built = await loadChristmasCampaignEmail(api);
+        if (request !== templateRequest.current) return;
+        setSubject(built.subject);
+        setHtmlBody(built.html);
+        setSeasonalProducts(built.products);
+        if (!name.trim()) setName(built.name);
+        if (!built.canSend) setError(built.warning);
+      } catch (err) {
+        if (request !== templateRequest.current) return;
+        setHtmlBody("");
+        setError(err instanceof Error ? err.message : "Could not load Christmas products");
+      } finally {
+        if (request === templateRequest.current) setBuildingTemplate(false);
+      }
+      return;
+    }
     try {
       const fromList = templates.find((t) => t.templateId === id);
       if (fromList?.htmlBody) {
@@ -86,10 +122,12 @@ function ComposeInner() {
         return;
       }
       const res = await api<{ template: SesTemplate }>(`/ses-email/templates/${id}`);
+      if (request !== templateRequest.current) return;
       setSubject(res.template.subject);
       setHtmlBody(res.template.htmlBody);
       if (!name.trim()) setName(res.template.name);
     } catch (err) {
+      if (request !== templateRequest.current) return;
       setError(err instanceof Error ? err.message : "Failed to load template");
     }
   };
@@ -129,6 +167,10 @@ function ComposeInner() {
   };
 
   const save = async (sendNow: boolean) => {
+    if (christmasSendBlocked) {
+      setError(CHRISTMAS_CAMPAIGN_EMPTY_WARNING);
+      return;
+    }
     setSaving(true);
     setError("");
     setMessage("");
@@ -161,6 +203,10 @@ function ComposeInner() {
     }
     if (!name.trim() || !subject.trim() || !htmlBody.trim()) {
       setError("Campaign name, subject, and HTML body are required before sending a test.");
+      return;
+    }
+    if (christmasSendBlocked) {
+      setError(CHRISTMAS_CAMPAIGN_EMPTY_WARNING);
       return;
     }
     setTesting(true);
@@ -229,9 +275,17 @@ function ComposeInner() {
             ))}
           </select>
           <span className="mt-1 block text-xs text-slate-500">
-            Selecting a template fills subject and HTML. Send Test / Send Campaign use this content.
+            Selecting a template fills subject and HTML. Christmas Special fills the email with current Christmas products. Send Test / Send Campaign use this content.
           </span>
         </label>
+        {buildingTemplate && (
+          <p className="text-sm text-slate-500">Loading Christmas products for the email preview…</p>
+        )}
+        {christmasSendBlocked && !buildingTemplate && (
+          <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">
+            {CHRISTMAS_CAMPAIGN_EMPTY_WARNING}
+          </p>
+        )}
 
         <label className="block text-sm">
           HTML body
@@ -297,7 +351,7 @@ function ComposeInner() {
         <div className="flex flex-wrap gap-2 pt-2">
           <button
             type="button"
-            disabled={saving || testing || !name || !subject}
+            disabled={saving || testing || buildingTemplate || christmasSendBlocked || !name || !subject}
             onClick={() => void save(false)}
             className="rounded-lg border px-4 py-2 text-sm font-medium hover:bg-slate-50 disabled:opacity-50"
           >
@@ -305,7 +359,7 @@ function ComposeInner() {
           </button>
           <button
             type="button"
-            disabled={saving || testing || !name || !subject}
+            disabled={saving || testing || buildingTemplate || christmasSendBlocked || !name || !subject}
             onClick={() => void save(mode === "now")}
             className="rounded-lg bg-nav text-white px-4 py-2 text-sm font-medium disabled:opacity-50"
           >
@@ -326,13 +380,38 @@ function ComposeInner() {
           </label>
           <button
             type="button"
-            disabled={testing || saving}
+            disabled={testing || saving || buildingTemplate || christmasSendBlocked}
             onClick={() => void sendTest()}
             className="rounded-lg border border-nav text-nav px-4 py-2 text-sm font-medium disabled:opacity-50"
           >
             {testing ? "Sending…" : "Send test"}
           </button>
         </div>
+
+        {seasonalProducts.length > 0 && (
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+            <p className="font-medium text-slate-800">Christmas products in this email</p>
+            <ul className="mt-1 space-y-1 text-slate-600">
+              {seasonalProducts.map((product) => (
+                <li key={product.slug}>
+                  {product.name} · {product.priceLabel}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {htmlBody.includes("<table") && (
+          <div>
+            <p className="text-sm font-medium text-slate-800">Email preview</p>
+            <p className="mb-2 text-xs text-slate-500">This is the message recipients will receive.</p>
+            <iframe
+              title="Email preview"
+              sandbox=""
+              srcDoc={htmlBody}
+              className="h-[640px] w-full rounded-lg border bg-white"
+            />
+          </div>
+        )}
 
         {message && <p className="text-green-600 text-sm">{message}</p>}
         {error && (
