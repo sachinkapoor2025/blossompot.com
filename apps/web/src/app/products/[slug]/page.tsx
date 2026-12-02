@@ -9,7 +9,6 @@ import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata } from 
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { resolveImageUrl } from "@/lib/images";
 import { loadProductForCountry, loadProducts, getStaticProductSlugs } from "@/lib/product-loader";
-import { api } from "@/lib/api";
 import { categoryHref } from "@/lib/category-urls";
 import { categoryBreadcrumbLabel } from "@/lib/content/category-seo";
 import {
@@ -24,7 +23,6 @@ import {
   isProductStorefrontVisible,
   productVisibleForDeliveryCountry,
   resolveDeliveryCountry,
-  type Product,
 } from "@blossompot/shared";
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
@@ -40,18 +38,12 @@ interface Props {
  */
 export const revalidate = 60;
 
-/** Keep for discoverability; with force-dynamic these are not baked as static HTML. */
-export async function generateStaticParams() {
-  const slugs = getStaticProductSlugs();
-  if (slugs.length > 0) {
-    return slugs.map((slug) => ({ slug }));
-  }
-  try {
-    const data = await api<{ products: Product[] }>("/products", { revalidate: 300 });
-    return data.products.map((p) => ({ slug: p.slug }));
-  } catch {
-    return [];
-  }
+/**
+ * Product pages stay on-demand. Prerendering the live catalog during the Amplify
+ * build renders every product, stalls on the API, and the 8–16 GB builder is killed.
+ */
+export function generateStaticParams() {
+  return getStaticProductSlugs().map((slug) => ({ slug }));
 }
 
 async function loadProductForHint(slug: string) {
