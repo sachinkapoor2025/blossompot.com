@@ -5,8 +5,21 @@ import { giftsCatalogCountryRewrites } from "./src/lib/location-seo-urls";
 import { legacyRedirectRules } from "./src/lib/legacy-urls";
 import { STOREFRONT_CSP, STOREFRONT_SECURITY_HEADERS } from "./src/lib/security-headers";
 
+/** Amplify's standard builder has 8 GB. Limit static workers only when the build sets these. */
+function positiveInt(value: string | undefined): number | undefined {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+const staticCpus = positiveInt(process.env.NEXT_STATIC_CPUS);
+const staticConcurrency = positiveInt(process.env.NEXT_STATIC_CONCURRENCY);
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@blossompot/shared"],
+  experimental: {
+    ...(staticCpus ? { cpus: staticCpus } : {}),
+    ...(staticConcurrency ? { staticGenerationMaxConcurrency: staticConcurrency } : {}),
+  },
   expireTime: 300,
   async redirects() {
     return [

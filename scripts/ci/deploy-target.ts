@@ -751,6 +751,15 @@ export function assertWorkflowIsolation(workflow: string): void {
   if (!devWeb.includes("--region us-east-1") || !devWeb.includes("--stack-name blossompot-dev")) {
     throw new Error("deploy-web-dev must read blossompot-dev in us-east-1.");
   }
+  if (!devWeb.includes("aws amplify get-job --region us-east-1 --app-id \"$APP_ID\" --branch-name \"$BRANCH\" --job-id \"$JOB_ID\"")) {
+    throw new Error("deploy-web-dev must poll the dev Amplify job before reporting success.");
+  }
+  if (!devWeb.includes("BRANCH=\"dev\"") || !devWeb.includes("APP_ID=\"dsjdlmcsa1pdc\"")) {
+    throw new Error("deploy-web-dev must poll only the BlossomPot dev Amplify branch.");
+  }
+  if (!devWeb.includes("SUCCEED") || !devWeb.includes("FAILED|CANCELLED")) {
+    throw new Error("deploy-web-dev must succeed only after Amplify reports SUCCEED and fail on FAILED or CANCELLED.");
+  }
   if (devWeb.includes("2>/dev/null")) {
     throw new Error("deploy-web-dev must not hide AWS errors.");
   }
@@ -896,6 +905,7 @@ function main(): void {
       };
     });
     console.error(`Started Amplify dev release ${jobId} on ${BLOSSOMPOT_AMPLIFY_APP_ID} branch dev.`);
+    process.stdout.write(`${jobId}\n`);
     return;
   }
   if (command === "dev-amplify-env") {

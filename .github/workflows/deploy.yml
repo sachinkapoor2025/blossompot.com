@@ -384,12 +384,22 @@ jobs:
           echo "DEV_CDN=${CDN}" >> "$GITHUB_ENV"
 
       - name: Publish dev configuration to Amplify app dsjdlmcsa1pdc branch dev
+        id: amplify-dev
         env:
           AMPLIFY_APP_ID: ${{ secrets.AMPLIFY_APP_ID }}
           STRIPE_PK_TEST: ${{ secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY_TEST }}
           RAZOR_KEY_ID_TEST: ${{ secrets.RAZORPAY_KEY_ID_TEST }}
           GBO_DEV_API_TOKEN: ${{ secrets.GBO_DEV_API_TOKEN }}
-        run: npx tsx scripts/ci/deploy-target.ts publish-dev-amplify
+        run: |
+          set -euo pipefail
+          JOB_ID="$(npx tsx scripts/ci/deploy-target.ts publish-dev-amplify)"
+          case "$JOB_ID" in
+            ''|*[!0-9]*)
+              echo "::error::Dev Amplify publish did not return a numeric job id."
+              exit 1
+              ;;
+          esac
+          echo "job_id=${JOB_ID}" >> "$GITHUB_OUTPUT"
 
       - run: npm run build -w @blossompot/shared
       - run: npm run build -w @blossompot/web
@@ -397,3 +407,37 @@ jobs:
           NEXT_PUBLIC_APP_ENV: dev
           NEXT_PUBLIC_COGNITO_REGION: ${{ env.AWS_REGION }}
           NEXT_PUBLIC_USD_INR_RATE: ${{ secrets.NEXT_PUBLIC_USD_INR_RATE }}
+
+      - name: Wait for Amplify dev deployment
+        run: |
+          set -euo pipefail
+          APP_ID="dsjdlmcsa1pdc"
+          BRANCH="dev"
+          JOB_ID="${{ steps.amplify-dev.outputs.job_id }}"
+          case "$JOB_ID" in
+            ''|*[!0-9]*)
+              echo "::error::Refusing to poll Amplify without the dev job id."
+              exit 1
+              ;;
+          esac
+          DEADLINE=$((SECONDS + 2700))
+          while true; do
+            if (( SECONDS >= DEADLINE )); then
+              echo "::error::Timed out after 45 minutes waiting for Amplify dev job ${JOB_ID}."
+              exit 1
+            fi
+            STATUS="$(aws amplify get-job --region us-east-1 --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID" --query "job.summary.status" --output text)"
+            echo "Amplify dev job ${JOB_ID}: ${STATUS}"
+            case "$STATUS" in
+              SUCCEED)
+                echo "Amplify dev job ${JOB_ID} succeeded."
+                exit 0
+                ;;
+              FAILED|CANCELLED)
+                echo "::error::Amplify dev job ${JOB_ID} ended ${STATUS}."
+                aws amplify get-job --region us-east-1 --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID" --query "job.steps[].{name:stepName,status:status,log:logUrl}" --output json
+                exit 1
+                ;;
+            esac
+            sleep 30
+          done

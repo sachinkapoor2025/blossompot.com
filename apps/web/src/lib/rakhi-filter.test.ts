@@ -79,6 +79,16 @@ describe("storefront rakhi filter", () => {
       }),
       false
     );
+    assert.equal(
+      isRakhiRelatedProduct({
+        name: "Christmas Cottage Charm",
+        slug: "christmas-cottage-charm",
+        categorySlug: "plants",
+        additionalCategorySlugs: ["christmas"],
+        vendorSlug: "blossompot",
+      }),
+      false
+    );
   });
 
   it("keeps Orange County hampers on the shop page when home sections omit rakhi-hampers", () => {
