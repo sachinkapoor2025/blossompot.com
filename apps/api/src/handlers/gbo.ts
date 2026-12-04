@@ -22,6 +22,7 @@ import {
   gboListGifts,
 } from "../lib/gbo-client";
 import { json, ok, badRequest, notFound, unauthorized } from "../lib/response";
+import { singleFlight } from "../lib/single-flight";
 
 function requestPath(event: APIGatewayProxyEventV2): string {
   return event.rawPath || event.requestContext?.http?.path || "";
@@ -123,7 +124,23 @@ export async function gboCategoriesHandler(
   }
 }
 
-export async function gboGiftsHandler(
+const giftListFlights = new Map<string, Promise<APIGatewayProxyResultV2>>();
+
+/** Same country, price band, category, and sandbox share one partner list while it is in flight. */
+export function gboGiftsHandler(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
+  const q = query(event);
+  const key = [
+    requestPath(event),
+    (q.country || q.country_iso_alpha2 || "").trim().toUpperCase(),
+    q.price_min || q.priceMin || "",
+    q.price_max || q.priceMax || "",
+    q.category || "",
+    q.sandbox || "",
+  ].join("\u001f");
+  return singleFlight(giftListFlights, key, () => gboGiftsHandlerBody(event));
+}
+
+async function gboGiftsHandlerBody(
   event: APIGatewayProxyEventV2
 ): Promise<APIGatewayProxyResultV2> {
   const q = query(event);
@@ -154,7 +171,9 @@ export async function gboGiftsHandler(
       gifts: visible,
     };
     if (parsed.data.sandbox || sandboxFlag(event)) return ok(body);
-    // Vendor enablement can change inside the old 45s window, so do not CDN-cache the public list.
+    // The list includes partner prices. Vendor on/off is decided before this
+    // fetch, and a shared HTTP cache would keep an OFF vendor or an old price
+    // visible after that decision changed. no-store is the public response.
     return ok(body);
   } catch (err) {
     return gboFail(err);

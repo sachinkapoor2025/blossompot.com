@@ -3,7 +3,7 @@
  * Enable with USE_MEMORY_DB=true.
  *
  * Table-aware: items are namespaced by TableName so the multi-table design
- * behaves correctly. Supports Put/Get/Delete/Query/Scan/Update with the
+ * behaves correctly. Supports Put/Get/Delete/Query/Scan/Update/BatchGet with the
  * expression patterns this codebase generates (PK/SK + GSI1..3, begins_with,
  * ScanIndexForward, Limit, and SET/ADD update expressions).
  */
@@ -32,6 +32,17 @@ function tableFor(name: string | undefined): Map<string, Item> {
 
 function itemKey(pk: unknown, sk: unknown): string {
   return `${pk}::${sk}`;
+}
+
+function projectMemoryItem(item: Item, expression?: string): Item {
+  if (!expression) return { ...item };
+  const projected: Item = {};
+  for (const name of expression.split(",")) {
+    const attribute = name.trim();
+    if (!attribute || !(attribute in item)) continue;
+    projected[attribute] = item[attribute];
+  }
+  return projected;
 }
 
 function indexAttrs(indexName?: string): { pk: string; sk: string } {
@@ -264,6 +275,25 @@ export const memoryStore = {
       if (!Key) return { Item: undefined };
       const item = store.get(itemKey(Key.PK, Key.SK));
       return { Item: item ? { ...item } : undefined };
+    }
+
+    if (name === "BatchGetCommand") {
+      const requestItems = (input.RequestItems ?? {}) as Record<
+        string,
+        { Keys?: Array<{ PK?: unknown; SK?: unknown }>; ProjectionExpression?: string }
+      >;
+      const responses: Record<string, Item[]> = {};
+      for (const [table, request] of Object.entries(requestItems)) {
+        const tableStore = tableFor(table);
+        const items: Item[] = [];
+        for (const key of request.Keys ?? []) {
+          const item = tableStore.get(itemKey(key.PK, key.SK));
+          if (!item) continue;
+          items.push(projectMemoryItem(item, request.ProjectionExpression));
+        }
+        responses[table] = items;
+      }
+      return { Responses: responses, UnprocessedKeys: {} };
     }
 
     if (name === "DeleteCommand") {

@@ -304,13 +304,14 @@ describe("catalog request status", () => {
   });
 
   it("asks the products list for the card view and does not send that header to other paths", async () => {
-    const seen: Array<{ url: string; view: string | null; home: string | null; related: string | null; exclude: string | null }> = [];
+    const seen: Array<{ url: string; view: string | null; home: string | null; limit: string | null; related: string | null; exclude: string | null }> = [];
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const headers = new Headers(init?.headers);
       seen.push({
         url: String(input),
         view: headers.get("x-blossompot-listing-view"),
         home: headers.get("x-blossompot-home-row"),
+        limit: headers.get("x-blossompot-home-limit"),
         related: headers.get("x-blossompot-related-limit"),
         exclude: headers.get("x-blossompot-related-exclude"),
       });
@@ -345,6 +346,7 @@ describe("catalog request status", () => {
     assert.equal(homeCalls.length > 0, true);
     assert.equal(homeCalls.every((call) => call.view === "card"), true);
     assert.equal(homeCalls.every((call) => call.home === "1"), true);
+    assert.equal(homeCalls.every((call) => call.limit === "8"), true);
 
     seen.length = 0;
     await loadRelatedProducts("flowers", "current-product", "US");
@@ -353,6 +355,7 @@ describe("catalog request status", () => {
     assert.equal(relatedCalls.every((call) => call.view === "card"), true);
     assert.equal(relatedCalls.every((call) => call.home === "1"), true);
     assert.equal(relatedCalls.every((call) => call.related === "5"), true);
+    assert.equal(relatedCalls.every((call) => call.limit == null), true);
     assert.equal(relatedCalls.every((call) => call.exclude === "current-product"), true);
     assert.equal(relatedCalls.some((call) => call.url.includes("category=flowers")), true);
   });

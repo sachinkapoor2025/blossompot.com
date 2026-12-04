@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HUB_HERO } from "@/lib/content/flower-guide/images";
 import { applyInlineLinks } from "@/lib/inline-links";
@@ -8,15 +9,14 @@ export function HomeFlowerGuideCta() {
       <div className="relative overflow-hidden rounded-3xl border border-[#eadfd8] bg-white shadow-sm">
         <div className="grid md:grid-cols-2">
           <div className="relative min-h-[220px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={HUB_HERO.src}
               alt={HUB_HERO.alt}
-              width={HUB_HERO.width}
-              height={HUB_HERO.height}
-              className="absolute inset-0 h-full w-full object-cover"
+              fill
+              quality={75}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
               loading="lazy"
-              decoding="async"
             />
           </div>
           <div className="p-8 sm:p-10">

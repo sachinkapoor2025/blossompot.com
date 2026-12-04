@@ -278,7 +278,7 @@ export function Header() {
             <BurgerIcon />
           </button>
 
-          <SiteLogoLink size="headerMobile" className="min-w-0" priority onClick={closeMenu} />
+          <SiteLogoLink size="headerMobile" className="min-w-0" loading="eager" onClick={closeMenu} />
 
           <div className="ml-auto flex shrink-0 items-center gap-0.5">
             <AccountLink />
@@ -336,6 +336,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={navHref(item)}
+                  prefetch
                   className={`btn-nav ${isActive(item.href, "category" in item ? item.category : undefined) ? "btn-nav-active" : ""}`}
                 >
                   {item.label}

@@ -4,6 +4,7 @@ import { specialDayRewriteRules } from "./src/lib/special-day-slugs";
 import { giftsCatalogCountryRewrites } from "./src/lib/location-seo-urls";
 import { legacyRedirectRules } from "./src/lib/legacy-urls";
 import { STOREFRONT_CSP, STOREFRONT_SECURITY_HEADERS } from "./src/lib/security-headers";
+import { imageRemotePatterns } from "./src/lib/storefront-image";
 
 /** Amplify's standard builder has 8 GB. Limit static workers only when the build sets these. */
 function positiveInt(value: string | undefined): number | undefined {
@@ -83,7 +84,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24,
+    remotePatterns: imageRemotePatterns(),
   },
   async headers() {
     return [

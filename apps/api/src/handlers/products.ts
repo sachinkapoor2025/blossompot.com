@@ -1,5 +1,5 @@
 import { PutCommand, GetCommand, QueryCommand, DeleteCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
-import type { APIGatewayProxyEventV2 } from "aws-lambda";
+import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from "aws-lambda";
 import {
   createProductSchema,
   updateProductSchema,
@@ -41,6 +41,8 @@ import { decideNewShopping, loadCatalogVendorRegistry } from "../lib/catalog-ven
 import { docClient, PRODUCTS_TABLE, CONFIG_TABLE, now, slugify } from "../lib/db";
 import { deleteCatalogProduct, insertCatalogProduct, isTransactionConflict, replaceCatalogProduct, SKU_TAKEN_MESSAGE } from "../lib/catalog-sku-write";
 import { ok, created, badRequest, notFound, forbidden, json } from "../lib/response";
+import { batchGetItems } from "../lib/batch-get";
+import { singleFlight } from "../lib/single-flight";
 import { evaluateProductsForLocation, parseLocationQuery, resolveShoppingLocation } from "./serviceability";
 import { getAuth, requireAdmin } from "../lib/auth";
 import { withResolvedProductImages, resolveProductImageUrl } from "../lib/images";
@@ -117,25 +119,15 @@ function parseComponentSlugLookup(raw: string | undefined): string[] | null {
   return slugs;
 }
 
-/** Point reads for combo components. Same PK/SK as product detail, without a table scan or catalog writes. */
+/** Point reads for combo components and cross-listed products. Same PK/SK as product detail. */
 async function getProductsBySlugs(slugs: readonly string[]): Promise<Product[]> {
+  if (slugs.length === 0) return [];
+  const rows = await batchGetItems(slugs.map((slug) => ({ PK: productKeys.pk(slug), SK: productKeys.sk() })));
+  const byPk = new Map(rows.map((row) => [String(row.PK), row as Product]));
   const items: Product[] = [];
-  for (let index = 0; index < slugs.length; index += 25) {
-    const chunk = slugs.slice(index, index + 25);
-    const found = await Promise.all(
-      chunk.map(async (slug) => {
-        const result = await docClient.send(
-          new GetCommand({
-            TableName: PRODUCTS_TABLE,
-            Key: { PK: productKeys.pk(slug), SK: productKeys.sk() },
-          })
-        );
-        return result.Item as Product | undefined;
-      })
-    );
-    for (const item of found) {
-      if (item) items.push(item);
-    }
+  for (const slug of slugs) {
+    const item = byPk.get(productKeys.pk(slug));
+    if (item) items.push(item);
   }
   return overlayRequestedBundledProducts(items, slugs);
 }
@@ -372,10 +364,19 @@ function isKidsComboProduct(product: Product): boolean {
  */
 const PRODUCT_LIST_CACHE_TTL_MS = 60_000; // 1 minute
 const PRODUCT_GET_CACHE_TTL_MS = 60_000; // 1 minute
+/** A partition read in this request already has live price and stock. */
+const LISTING_BODY_FRESH_MS = 2_000;
+/** Cross-list membership checks stay bounded so a large category set cannot stampede. */
+const MEMBERSHIP_QUERY_CONCURRENCY = 8;
 let productListCache: { at: number; items: Product[] } | null = null;
 const categoryProductCache = new Map<string, { at: number; items: Product[] }>();
 const categoryMembershipCache = new Map<string, { at: number; rows: CategoryMembership[] }>();
 const productGetCache = new Map<string, { at: number; product: Product }>();
+const categoryProductFlights = new Map<
+  string,
+  Promise<{ items: Product[]; fromMemoryCache: boolean; cacheHit: boolean }>
+>();
+const categoryMembershipFlights = new Map<string, Promise<CategoryMembership[]>>();
 
 type CategoryMembership = {
   slug: string;
@@ -418,6 +419,7 @@ async function queryStoredCategorySlugs(): Promise<string[]> {
         IndexName: "GSI1",
         KeyConditionExpression: "GSI1PK = :pk",
         ExpressionAttributeValues: { ":pk": categoryKeys.gsi1pk() },
+        ProjectionExpression: "slug",
         ExclusiveStartKey,
       })
     );
@@ -440,15 +442,22 @@ async function categoryPartitions(): Promise<string[]> {
   return [...new Set<string>([...CATEGORY_PARTITIONS, ...stored])];
 }
 
-async function queryProductsByCategory(
-  categorySlug: string
-): Promise<{ items: Product[]; fromMemoryCache: boolean }> {
-  const nowMs = Date.now();
+function readCachedCategory(
+  categorySlug: string,
+  nowMs: number
+): { items: Product[]; fromMemoryCache: boolean; cacheHit: boolean } | null {
   const hit = categoryProductCache.get(categorySlug);
-  if (hit && nowMs - hit.at < PRODUCT_LIST_CACHE_TTL_MS) {
-    return { items: hit.items, fromMemoryCache: true };
-  }
+  if (!hit || nowMs - hit.at >= PRODUCT_LIST_CACHE_TTL_MS) return null;
+  // Homepage rows skip a second commerce read for a couple of seconds.
+  // Category pages still refresh, so an unpublish is not shown from that body.
+  const freshlyRead = nowMs - hit.at < LISTING_BODY_FRESH_MS;
+  return { items: hit.items, fromMemoryCache: !freshlyRead, cacheHit: true };
+}
 
+async function loadCategoryPartition(
+  categorySlug: string,
+  nowMs: number
+): Promise<{ items: Product[]; fromMemoryCache: boolean; cacheHit: boolean }> {
   const items: Product[] = [];
   let ExclusiveStartKey: Record<string, unknown> | undefined;
   do {
@@ -457,6 +466,8 @@ async function queryProductsByCategory(
         TableName: PRODUCTS_TABLE,
         IndexName: "GSI1",
         KeyConditionExpression: "GSI1PK = :pk",
+        // No ProjectionExpression. Menu fill reads the description, and a limit
+        // before publication, vendor, and country filters would change later pages.
         ExpressionAttributeValues: { ":pk": productKeys.gsi1pk(categorySlug) },
         ExclusiveStartKey,
       })
@@ -466,7 +477,16 @@ async function queryProductsByCategory(
   } while (ExclusiveStartKey);
 
   categoryProductCache.set(categorySlug, { at: nowMs, items });
-  return { items, fromMemoryCache: false };
+  return { items, fromMemoryCache: false, cacheHit: false };
+}
+
+async function queryProductsByCategory(
+  categorySlug: string
+): Promise<{ items: Product[]; fromMemoryCache: boolean; cacheHit: boolean }> {
+  const nowMs = Date.now();
+  const cached = readCachedCategory(categorySlug, nowMs);
+  if (cached) return cached;
+  return singleFlight(categoryProductFlights, categorySlug, () => loadCategoryPartition(categorySlug, nowMs));
 }
 
 function membershipFromItem(item: {
@@ -484,22 +504,20 @@ function membershipFromItem(item: {
   };
 }
 
+function membershipFromFullCache(categorySlug: string, nowMs: number): CategoryMembership[] | null {
+  const full = categoryProductCache.get(categorySlug);
+  if (!full || nowMs - full.at >= PRODUCT_LIST_CACHE_TTL_MS) return null;
+  return full.items.flatMap((product) => {
+    const row = membershipFromItem(product);
+    return row ? [row] : [];
+  });
+}
+
 /**
  * Other category partitions are read for cross-listed slugs only.
- * The primary partition stays a full product query. Matches are loaded with GetItem.
+ * The primary partition stays a full product query. Matches are loaded with BatchGetItem.
  */
-async function queryCategoryMembership(categorySlug: string): Promise<CategoryMembership[]> {
-  const nowMs = Date.now();
-  const full = categoryProductCache.get(categorySlug);
-  if (full && nowMs - full.at < PRODUCT_LIST_CACHE_TTL_MS) {
-    return full.items.flatMap((product) => {
-      const row = membershipFromItem(product);
-      return row ? [row] : [];
-    });
-  }
-  const hit = categoryMembershipCache.get(categorySlug);
-  if (hit && nowMs - hit.at < PRODUCT_LIST_CACHE_TTL_MS) return hit.rows;
-
+async function loadCategoryMembership(categorySlug: string, nowMs: number): Promise<CategoryMembership[]> {
   const rows: CategoryMembership[] = [];
   let ExclusiveStartKey: Record<string, unknown> | undefined;
   do {
@@ -524,6 +542,21 @@ async function queryCategoryMembership(categorySlug: string): Promise<CategoryMe
   return rows;
 }
 
+async function queryCategoryMembership(categorySlug: string): Promise<CategoryMembership[]> {
+  const nowMs = Date.now();
+  const fromFull = membershipFromFullCache(categorySlug, nowMs);
+  if (fromFull) return fromFull;
+  const pendingProducts = categoryProductFlights.get(categorySlug);
+  if (pendingProducts) {
+    await pendingProducts;
+    const filled = membershipFromFullCache(categorySlug, Date.now());
+    if (filled) return filled;
+  }
+  const hit = categoryMembershipCache.get(categorySlug);
+  if (hit && nowMs - hit.at < PRODUCT_LIST_CACHE_TTL_MS) return hit.rows;
+  return singleFlight(categoryMembershipFlights, categorySlug, () => loadCategoryMembership(categorySlug, nowMs));
+}
+
 const STOCKED_MENU_SOURCES = ["flowers", "flower-bouquets", "cakes"] as const;
 
 /**
@@ -533,25 +566,60 @@ const STOCKED_MENU_SOURCES = ["flowers", "flower-bouquets", "cakes"] as const;
 async function withRelevantMenuProducts(
   category: string,
   items: Product[]
-): Promise<{ items: Product[]; fromMemoryCache: boolean }> {
-  if (!isMenuCategoryFillSlug(category)) return { items, fromMemoryCache: false };
+): Promise<{ items: Product[]; fromMemoryCache: boolean; cacheHit: boolean }> {
+  if (!isMenuCategoryFillSlug(category)) return { items, fromMemoryCache: false, cacheHit: false };
   const bySlug = new Map(items.map((product) => [product.slug, product]));
   const sources = await Promise.all(STOCKED_MENU_SOURCES.map((slug) => queryProductsByCategory(slug)));
   let fromMemoryCache = false;
+  let cacheHit = false;
   for (const source of sources) {
     if (source.fromMemoryCache) fromMemoryCache = true;
+    if (source.cacheHit) cacheHit = true;
     for (const product of source.items) {
       if (!product.slug || bySlug.has(product.slug)) continue;
       if (!productFitsMenuCategory(product, category)) continue;
       bySlug.set(product.slug, product);
     }
   }
-  return { items: [...bySlug.values()], fromMemoryCache };
+  return { items: [...bySlug.values()], fromMemoryCache, cacheHit };
+}
+
+async function mapPool<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      results[index] = await fn(items[index]!);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function cachedCategoryProduct(
+  slug: string,
+  nowMs: number
+): { product: Product; fromMemoryCache: boolean } | undefined {
+  for (const entry of categoryProductCache.values()) {
+    if (nowMs - entry.at >= PRODUCT_LIST_CACHE_TTL_MS) continue;
+    const product = entry.items.find((item) => item.slug === slug);
+    if (!product) continue;
+    return { product, fromMemoryCache: nowMs - entry.at >= LISTING_BODY_FRESH_MS };
+  }
+  return undefined;
 }
 
 async function crossListedProducts(category: string, known: Set<string>): Promise<Product[]> {
   const partitions = (await categoryPartitions()).filter((slug) => slug !== category);
-  const memberships = await Promise.all(partitions.map((slug) => queryCategoryMembership(slug)));
+  const memberships = await mapPool(partitions, MEMBERSHIP_QUERY_CONCURRENCY, (slug) =>
+    queryCategoryMembership(slug)
+  );
   const wanted: string[] = [];
   const seen = new Set<string>();
   for (const row of memberships.flat()) {
@@ -561,7 +629,31 @@ async function crossListedProducts(category: string, known: Set<string>): Promis
     wanted.push(row.slug);
   }
   if (wanted.length === 0) return [];
-  return getProductsBySlugs(wanted);
+
+  const nowMs = Date.now();
+  const resolved = new Map<string, Product>();
+  const stale: Product[] = [];
+  const missing: string[] = [];
+  for (const slug of wanted) {
+    const hit = cachedCategoryProduct(slug, nowMs);
+    if (!hit) {
+      missing.push(slug);
+      continue;
+    }
+    const copy = { ...hit.product };
+    if (hit.fromMemoryCache) stale.push(copy);
+    else resolved.set(slug, copy);
+  }
+  const [refreshed, loaded] = await Promise.all([
+    stale.length > 0 ? withFreshListingCommerce(stale, { fromMemoryCache: true }) : Promise.resolve([]),
+    missing.length > 0 ? getProductsBySlugs(missing) : Promise.resolve([]),
+  ]);
+  for (const product of refreshed) resolved.set(product.slug, product);
+  for (const product of loaded) resolved.set(product.slug, product);
+  return wanted.flatMap((slug) => {
+    const product = resolved.get(slug);
+    return product ? [product] : [];
+  });
 }
 
 /**
@@ -680,6 +772,27 @@ function readRelatedExclude(event: APIGatewayProxyEventV2): string {
   return /^[a-z0-9-]{1,160}$/.test(raw) ? raw : "";
 }
 
+/** Homepage rows only. The same filters run first; this stops once that many cards remain. */
+function readHomeLimit(event: APIGatewayProxyEventV2): number | null {
+  const raw = headerValue(event, "x-blossompot-home-limit");
+  if (!raw || !/^[0-9]+$/.test(raw)) return null;
+  const limit = Number(raw);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 12) return null;
+  return limit;
+}
+
+/**
+ * Same cards `productsForHomeSection` keeps. Name-guessed menu matches stay in the
+ * candidate pool until this filter, so a limit cannot drop a real card for a guessed one.
+ */
+function passesHomepageSection(product: Product, category: string): boolean {
+  if (product.categorySlug === "rakhi-hampers" || isRakhiRelatedProduct(product)) return false;
+  if (product.categorySlug === category) return true;
+  return (
+    isMenuCategoryFillSlug(category) && (product.additionalCategorySlugs ?? []).includes(category)
+  );
+}
+
 function wantsListingGroups(event: APIGatewayProxyEventV2): boolean {
   return (
     event.headers?.["x-blossompot-listing-groups"] === "1" ||
@@ -710,7 +823,8 @@ function storefrontListingVendors<T extends Parameters<typeof catalogVendorShopp
 async function respondRelatedProducts(
   items: Product[],
   event: APIGatewayProxyEventV2,
-  limit: number
+  limit: number,
+  fromMemoryCache: boolean
 ) {
   const exclude = readRelatedExclude(event);
   const cardView = wantsListingCardView(event);
@@ -732,7 +846,7 @@ async function respondRelatedProducts(
   const selected: Product[] = [];
   for (let index = 0; index < ordered.length && selected.length < limit; index += RELATED_READ_WINDOW) {
     const fresh = await withFreshListingCommerce(ordered.slice(index, index + RELATED_READ_WINDOW), {
-      fromMemoryCache: true,
+      fromMemoryCache,
     });
     const eligible = fresh.filter(
       (product) =>
@@ -761,7 +875,37 @@ async function respondRelatedProducts(
   return ok({ products: responseProducts, location, filtered: true, ...listing });
 }
 
-export async function listProducts(event: APIGatewayProxyEventV2) {
+const catalogFlights = new Map<string, Promise<APIGatewayProxyResultV2>>();
+
+/**
+ * Country, postal code, and listing headers change which products and prices
+ * are returned. Session and Authorization are not part of the key: this handler
+ * does not read them. The shared promise ends when the response is built.
+ */
+function catalogFlightKey(event: APIGatewayProxyEventV2, scope: string): string {
+  const query = event.queryStringParameters ?? {};
+  return [
+    scope,
+    event.pathParameters?.slug ?? "",
+    query.category ?? "",
+    (query.search ?? "").toLowerCase(),
+    (query.country ?? "").trim().toUpperCase(),
+    query.postalCode ?? "",
+    query.slugs ?? "",
+    headerValue(event, "x-blossompot-home-row") ?? "",
+    headerValue(event, "x-blossompot-home-limit") ?? "",
+    headerValue(event, "x-blossompot-listing-view") ?? "",
+    headerValue(event, "x-blossompot-listing-groups") ?? "",
+    headerValue(event, "x-blossompot-related-limit") ?? "",
+    headerValue(event, "x-blossompot-related-exclude") ?? "",
+  ].join("\u001f");
+}
+
+export function listProducts(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
+  return singleFlight(catalogFlights, catalogFlightKey(event, "products"), () => listProductsBody(event));
+}
+
+async function listProductsBody(event: APIGatewayProxyEventV2) {
   const category = event.queryStringParameters?.category;
   const search = event.queryStringParameters?.search?.toLowerCase();
   const componentSlugs = parseComponentSlugLookup(event.queryStringParameters?.slugs);
@@ -769,6 +913,7 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
   let items: Product[] = [];
   let homepageCategoryRow = false;
   let fromMemoryCache = false;
+  let cacheHit = false;
 
   if (componentSlugs) {
     if (componentSlugs.length > COMPONENT_SLUG_LOOKUP_LIMIT) {
@@ -779,6 +924,7 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
     if (isRakhiSetSizeCategory(category)) {
       const all = await loadAllProducts();
       fromMemoryCache = all.fromMemoryCache;
+      cacheHit = all.fromMemoryCache;
       items = all.items.filter((product) => productMatchesRakhiSetCategory(product, category));
     } else if (category === "rakhi-combo") {
       const [combo, kids, hampers] = await Promise.all([
@@ -787,6 +933,7 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
         queryProductsByCategory("rakhi-hampers"),
       ]);
       fromMemoryCache = combo.fromMemoryCache || kids.fromMemoryCache || hampers.fromMemoryCache;
+      cacheHit = combo.cacheHit || kids.cacheHit || hampers.cacheHit;
       const bySlug = new Map(combo.items.map((p) => [p.slug, p]));
       for (const product of kids.items.filter(isKidsComboProduct)) bySlug.set(product.slug, product);
       for (const product of hampers.items) {
@@ -796,14 +943,18 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
     } else if (category === "rakhi-hampers") {
       const loaded = await queryProductsByCategory(category);
       fromMemoryCache = loaded.fromMemoryCache;
+      cacheHit = loaded.cacheHit;
       items = loaded.items;
     } else if (wantsHomepageCategoryRow(event) && !search) {
       homepageCategoryRow = true;
       const loaded = await queryProductsByCategory(category);
       const filled = await withRelevantMenuProducts(category, loaded.items);
       fromMemoryCache = loaded.fromMemoryCache || filled.fromMemoryCache;
+      cacheHit = loaded.cacheHit || filled.cacheHit;
       items = filled.items;
     } else {
+      // The browser pages this filtered list 24 at a time. Do not Limit the query:
+      // publication, vendor, country, and menu-fit filters run after the read.
       const primary = await queryProductsByCategory(category);
       const bySlug = new Map(primary.items.map((product) => [product.slug, product]));
       const crossListed = await crossListedProducts(category, new Set(bySlug.keys()));
@@ -812,23 +963,28 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
       }
       const filled = await withRelevantMenuProducts(category, [...bySlug.values()]);
       fromMemoryCache = primary.fromMemoryCache || filled.fromMemoryCache;
+      cacheHit = primary.cacheHit || filled.cacheHit;
       items = filled.items;
     }
   } else {
     const loaded = await loadAllProducts();
     fromMemoryCache = loaded.fromMemoryCache;
+    cacheHit = loaded.fromMemoryCache;
     items = loaded.items;
   }
 
   if (homepageCategoryRow && category && !search && !componentSlugs) {
     const relatedLimit = readRelatedLimit(event);
-    if (relatedLimit) return respondRelatedProducts(items, event, relatedLimit);
+    if (relatedLimit) return respondRelatedProducts(items, event, relatedLimit, fromMemoryCache);
   }
 
   if (!componentSlugs) {
-    // Live GSI/Get bodies already carry commerce fields. Only re-GetItem when
-    // serving a warm in-memory body that may be up to PRODUCT_LIST_CACHE_TTL_MS old.
-    items = await withFreshListingCommerce(items, { fromMemoryCache });
+    // A query executed for this response already has commerce fields.
+    // A cached category body is refreshed even inside the short homepage window,
+    // so an unpublish cannot stay on the next category page.
+    items = await withFreshListingCommerce(items, {
+      fromMemoryCache: homepageCategoryRow ? fromMemoryCache : cacheHit || fromMemoryCache,
+    });
     if (!homepageCategoryRow) {
       items = await persistAndMergeBundledCatalog(items, category);
     }
@@ -878,11 +1034,29 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
   );
   const vendorRecords = sortVendorsForDisplay([...vendorRegistry.values()]);
   items = orderProductsByVendor(items, vendorRecords);
-  const evals = await evaluateProductsForLocation(items, location);
-  const deliverable = new Set(evals.filter((e) => e.deliverable).map((e) => e.slug));
-  items = items.filter((p) => deliverable.has(p.slug));
-  const products = items.map(forStorefront);
+  const homeLimit = homepageCategoryRow && category ? readHomeLimit(event) : null;
   const cardView = wantsListingCardView(event);
+  if (homeLimit && category) {
+    const selected: Product[] = [];
+    for (let index = 0; index < items.length && selected.length < homeLimit; index += RELATED_READ_WINDOW) {
+      const window = items.slice(index, index + RELATED_READ_WINDOW);
+      const evals = await evaluateProductsForLocation(window, location);
+      const deliverable = new Set(evals.filter((row) => row.deliverable).map((row) => row.slug));
+      for (const product of window) {
+        if (!deliverable.has(product.slug)) continue;
+        if (!passesHomepageSection(product, category)) continue;
+        if (cardView && isRakhiRelatedProduct(forStorefront(product))) continue;
+        selected.push(product);
+        if (selected.length >= homeLimit) break;
+      }
+    }
+    items = selected;
+  } else {
+    const evals = await evaluateProductsForLocation(items, location);
+    const deliverable = new Set(evals.filter((e) => e.deliverable).map((e) => e.slug));
+    items = items.filter((p) => deliverable.has(p.slug));
+  }
+  const products = items.map(forStorefront);
   const visible = cardView ? products.filter((product) => !isRakhiRelatedProduct(product)) : products;
   const responseProducts = cardView ? visible.map(toListingCardProduct) : products;
   const listing =
@@ -896,7 +1070,57 @@ export async function listProducts(event: APIGatewayProxyEventV2) {
   return ok({ products: responseProducts, location, filtered: true, ...listing });
 }
 
-export async function getProduct(event: APIGatewayProxyEventV2) {
+const HOMEPAGE_ROW_SLUGS = ["flowers", "flower-bouquets", "cakes", "gift-hampers"] as const;
+
+/**
+ * One storefront request for the four homepage rows.
+ * Each section uses `listProducts` with the homepage row rules, so selection matches
+ * a separate category call. Partitions are read once and reused, including the
+ * flower, bouquet, and cake rows that gift hampers also consults.
+ */
+export function listHomepageRows(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
+  return singleFlight(catalogFlights, catalogFlightKey(event, "homepage-rows"), () =>
+    listHomepageRowsBody(event)
+  );
+}
+
+async function listHomepageRowsBody(event: APIGatewayProxyEventV2) {
+  await Promise.all(HOMEPAGE_ROW_SLUGS.map((slug) => queryProductsByCategory(slug)));
+  const sections: Record<string, unknown> = {};
+  await Promise.all(
+    HOMEPAGE_ROW_SLUGS.map(async (slug) => {
+      try {
+        const result = await listProducts({
+          ...event,
+          queryStringParameters: { ...(event.queryStringParameters ?? {}), category: slug },
+          headers: {
+            ...(event.headers ?? {}),
+            "x-blossompot-home-row": "1",
+            "x-blossompot-home-limit": "8",
+            "x-blossompot-listing-view": "card",
+            "x-blossompot-listing-groups": "1",
+          },
+        });
+        if (typeof result === "string" || !result.body) {
+          sections[slug] = { ok: false, products: [] };
+          return;
+        }
+        const status = result.statusCode ?? 200;
+        const body = JSON.parse(result.body) as unknown;
+        sections[slug] = status >= 400 ? { ok: false, products: [] } : body;
+      } catch {
+        sections[slug] = { ok: false, products: [] };
+      }
+    })
+  );
+  return ok({ sections });
+}
+
+export function getProduct(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
+  return singleFlight(catalogFlights, catalogFlightKey(event, "product"), () => getProductBody(event));
+}
+
+async function getProductBody(event: APIGatewayProxyEventV2) {
   const slug = decodeProductPathSlug(event.pathParameters?.slug ?? "");
   if (!slug) return badRequest("Slug required");
   if (isGboHiddenFromStorefront({ slug })) return notFound("Product not found");

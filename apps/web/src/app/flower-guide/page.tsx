@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -45,13 +46,14 @@ export default function FlowerGuideHubPage() {
       />
 
       <section className="relative min-h-[420px] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={HUB_HERO.src}
           alt={HUB_HERO.alt}
-          width={HUB_HERO.width}
-          height={HUB_HERO.height}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          priority
+          quality={75}
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/70 via-slate-900/45 to-slate-900/20" />
         <div className="relative site-container py-16 sm:py-24 text-white">

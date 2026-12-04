@@ -5,6 +5,8 @@ type ApiOptions = RequestInit & {
   token?: string;
   /** Server ISR seconds. Use `false` for no-store. Default: no-store when authed, else 300s. */
   revalidate?: number | false;
+  /** Idempotent GET attempts. Default 3. Catalog partner lists use 1 so a slow vendor is not retried. */
+  attempts?: number;
 };
 
 function isIdempotentMethod(method?: string): boolean {
@@ -58,7 +60,7 @@ function errorMessageFromBody(body: unknown, status: number): string {
 }
 
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
-  const { sessionId, token, revalidate, ...fetchOptions } = options;
+  const { sessionId, token, revalidate, attempts, ...fetchOptions } = options;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(fetchOptions.headers as Record<string, string>),
@@ -77,11 +79,15 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
       ? { next: { revalidate: typeof revalidate === "number" ? revalidate : 300 } }
       : { cache: "default" };
 
-  const res = await fetchWithRetry(url, {
-    ...fetchOptions,
-    headers,
-    ...cacheOptions,
-  });
+  const res = await fetchWithRetry(
+    url,
+    {
+      ...fetchOptions,
+      headers,
+      ...cacheOptions,
+    },
+    attempts
+  );
 
   if (!res.ok) {
     const errBody = await res.json().catch(() => null);

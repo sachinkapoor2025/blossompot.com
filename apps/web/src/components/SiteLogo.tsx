@@ -11,16 +11,19 @@ const LOGO = {
     width: 280,
     height: 200,
     className: "h-[6.25rem] w-auto max-w-[280px] object-contain object-left",
+    sizes: "280px",
   },
   mobile: {
     width: 210,
     height: 150,
     className: "h-[4.75rem] w-auto max-w-[210px] object-contain object-left",
+    sizes: "210px",
   },
   headerMobile: {
     width: 140,
     height: 100,
     className: "h-9 w-auto max-w-[min(28vw,104px)] object-contain object-left",
+    sizes: "104px",
   },
 } as const;
 
@@ -34,7 +37,7 @@ type SiteLogoProps = {
 
 /** Same logo rendering in header and footer — no blend modes. */
 export function SiteLogo({ size = "desktop", priority = false, loading, className = "" }: SiteLogoProps) {
-  const { width, height, className: sizeClass } = LOGO[size];
+  const { width, height, className: sizeClass, sizes } = LOGO[size];
   return (
     <Image
       src={site.logoSrc}
@@ -43,8 +46,9 @@ export function SiteLogo({ size = "desktop", priority = false, loading, classNam
       height={height}
       className={`${sizeClass} ${className}`.trim()}
       priority={priority}
+      quality={75}
+      sizes={sizes}
       {...(!priority && loading ? { loading } : {})}
-      sizes="(max-width: 768px) 210px, 280px"
     />
   );
 }

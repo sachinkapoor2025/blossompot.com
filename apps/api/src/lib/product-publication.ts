@@ -1,5 +1,6 @@
 import { GetCommand } from "@aws-sdk/lib-dynamodb";
 import { productKeys } from "@blossompot/shared";
+import { batchGetItems } from "./batch-get";
 import { docClient, PRODUCTS_TABLE } from "./db";
 
 /**
@@ -36,6 +37,7 @@ async function readStoredPublication(slug: string): Promise<StoredPublication> {
 }
 
 const PUBLICATION_READ_CHUNK = 25;
+const LISTING_COMMERCE_PROJECTION = "published, slug, price, inventory";
 
 /**
  * Consistent catalog fields used to correct a warm product-body cache.
@@ -57,27 +59,17 @@ function storedInventory(value: unknown): number | undefined {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : undefined;
 }
 
-async function readStoredCommerce(slug: string): Promise<StoredListingCommerce | null> {
-  const result = await docClient.send(
-    new GetCommand({
-      TableName: PRODUCTS_TABLE,
-      Key: { PK: productKeys.pk(slug), SK: productKeys.sk() },
-      ProjectionExpression: "published, slug, price, inventory",
-      // Eventual reads are enough for catalog overlays and cost half of consistent GetItem.
-      ConsistentRead: false,
-    })
-  );
-  const item = result.Item as {
-    published?: boolean;
-    slug?: string;
-    price?: unknown;
-    inventory?: unknown;
-  } | undefined;
-  if (!item) return null;
+function commerceFromItem(item: {
+  published?: boolean;
+  slug?: string;
+  price?: unknown;
+  inventory?: unknown;
+}): StoredListingCommerce | null {
+  if (typeof item.slug !== "string" || !item.slug) return null;
   const price = finitePrice(item.price);
   const inventory = storedInventory(item.inventory);
   return {
-    slug: typeof item.slug === "string" && item.slug ? item.slug : slug,
+    slug: item.slug,
     ...(typeof item.published === "boolean" ? { published: item.published } : {}),
     ...(price !== undefined ? { price } : {}),
     ...(inventory !== undefined ? { inventory } : {}),
@@ -87,13 +79,15 @@ async function readStoredCommerce(slug: string): Promise<StoredListingCommerce |
 async function readCommerceBySlug(slugs: readonly string[]): Promise<Map<string, StoredListingCommerce>> {
   const unique = [...new Set(slugs.map((slug) => slug.trim()).filter(Boolean))];
   const rows = new Map<string, StoredListingCommerce>();
-  for (let index = 0; index < unique.length; index += PUBLICATION_READ_CHUNK) {
-    const slice = unique.slice(index, index + PUBLICATION_READ_CHUNK);
-    const found = await Promise.all(slice.map((slug) => readStoredCommerce(slug)));
-    for (const row of found) {
-      if (!row) continue;
-      rows.set(row.slug, row);
-    }
+  if (unique.length === 0) return rows;
+  // Eventual reads are enough for catalog overlays and cost half of consistent GetItem.
+  const items = await batchGetItems(
+    unique.map((slug) => ({ PK: productKeys.pk(slug), SK: productKeys.sk() })),
+    { projection: LISTING_COMMERCE_PROJECTION }
+  );
+  for (const item of items) {
+    const row = commerceFromItem(item);
+    if (row) rows.set(row.slug, row);
   }
   return rows;
 }

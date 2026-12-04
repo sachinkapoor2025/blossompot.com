@@ -47,7 +47,7 @@ function read(result: APIGatewayProxyResultV2): { status: number; body: Record<s
   };
 }
 
-describe("flower guide card cache handler", () => {
+describe("flower guide card cache handler", { concurrency: false }, () => {
   it("stores one country and does not replace it while it is fresh", async () => {
     const { getFlowerGuideCardsCache, putFlowerGuideCardsCache } = await import("./flower-guide-cards");
 
@@ -104,6 +104,50 @@ describe("flower guide card cache handler", () => {
     assert.equal(fresh.status, 200);
     assert.equal(fresh.body.country, "CA");
     assert.equal(Array.isArray(fresh.body.products) ? (fresh.body.products as unknown[]).length : 0, 8);
+  });
+
+  it("replaces a cached card price and stock with the stored product", async () => {
+    const { PutCommand } = await import("@aws-sdk/lib-dynamodb");
+    const { productKeys } = await import("@blossompot/shared");
+    const { PRODUCTS_TABLE, docClient } = await import("../lib/db");
+    const { getFlowerGuideCardsCache } = await import("./flower-guide-cards");
+    await docClient.send(
+      new PutCommand({
+        TableName: PRODUCTS_TABLE,
+        Item: {
+          PK: productKeys.pk("uk-0"),
+          SK: productKeys.sk(),
+          slug: "uk-0",
+          published: true,
+          price: 77,
+          inventory: 2,
+        },
+      })
+    );
+    const hit = read(await getFlowerGuideCardsCache(event("GET", "GB")));
+    const card = (hit.body.products as { slug: string; price: number; inventory: number }[]).find(
+      (product) => product.slug === "uk-0"
+    );
+    assert.equal(card?.price, 77);
+    assert.equal(card?.inventory, 2);
+
+    await docClient.send(
+      new PutCommand({
+        TableName: PRODUCTS_TABLE,
+        Item: {
+          PK: productKeys.pk("uk-0"),
+          SK: productKeys.sk(),
+          slug: "uk-0",
+          published: false,
+          price: 77,
+          inventory: 2,
+        },
+      })
+    );
+    const hidden = read(await getFlowerGuideCardsCache(event("GET", "GB")));
+    const slugs = (hidden.body.products as { slug: string }[]).map((product) => product.slug);
+    assert.equal(slugs.includes("uk-0"), false);
+    assert.equal(slugs.length, 9);
   });
 
   it("rejects a guide that does not match the country", async () => {

@@ -6,6 +6,28 @@ import {
 } from "@/lib/country-codes";
 
 const COUNTRIES = orderedCountryDialCodes();
+const SHARED_DIALS = new Set(
+  COUNTRIES.filter((country) =>
+    COUNTRIES.some((other) => other.iso !== country.iso && other.dial === country.dial)
+  ).map((country) => country.dial)
+);
+
+function optionLabel(country: (typeof COUNTRIES)[number], compact: boolean): string {
+  if (compact) return SHARED_DIALS.has(country.dial) ? `${country.dial} ${country.iso}` : country.dial;
+  return `${country.dial} ${country.name}`;
+}
+
+const COMPACT_OPTIONS = COUNTRIES.map((country) => (
+  <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
+    {optionLabel(country, true)}
+  </option>
+));
+
+const FULL_OPTIONS = COUNTRIES.map((country) => (
+  <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
+    {optionLabel(country, false)}
+  </option>
+));
 
 interface PhoneInputProps {
   label?: string;
@@ -23,15 +45,6 @@ interface PhoneInputProps {
   inputClassName?: string;
   invalid?: boolean;
   errorId?: string;
-}
-
-function optionLabel(c: (typeof COUNTRIES)[number], compact: boolean): string {
-  // Compact = dial codes only (no country names). Disambiguate shared dials with ISO.
-  if (compact) {
-    const shared = COUNTRIES.some((other) => other.iso !== c.iso && other.dial === c.dial);
-    return shared ? `${c.dial} ${c.iso}` : c.dial;
-  }
-  return `${c.dial} ${c.name}`;
 }
 
 export function PhoneInput({
@@ -69,11 +82,7 @@ export function PhoneInput({
           } ${selectClassName}`}
         >
           <option value="">{compact ? "" : "Country code"}</option>
-          {COUNTRIES.map((c) => (
-            <option key={c.iso} value={c.iso} title={`${c.dial} ${c.name}`}>
-              {optionLabel(c, compact)}
-            </option>
-          ))}
+          {compact ? COMPACT_OPTIONS : FULL_OPTIONS}
         </select>
         <input
           type="tel"

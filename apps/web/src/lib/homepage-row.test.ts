@@ -15,7 +15,7 @@ import {
   toHomepageRowCards,
 } from "./homepage-row";
 import { toListingCardProducts } from "./listing-card";
-import { loadHomeCategoryProducts } from "./product-loader";
+import { homeRowNeedsGbo, loadHomeCategoryProducts } from "./product-loader";
 
 const originalFetch = globalThis.fetch;
 
@@ -206,6 +206,33 @@ describe("homepage row selection", () => {
     assert.equal(encoded.includes("variants"), false);
     assert.equal(JSON.parse(encoded).description, "");
     assert.equal(toListingCardProducts(numbered("flowers", 12, "flower")).length, 12);
+  });
+});
+
+describe("homepage partner catalog", () => {
+  const previous = process.env.GBO_STOREFRONT_ENABLED;
+
+  afterEach(() => {
+    if (previous === undefined) delete process.env.GBO_STOREFRONT_ENABLED;
+    else process.env.GBO_STOREFRONT_ENABLED = previous;
+  });
+
+  it("skips Gift Baskets Overseas when earlier vendors already fill eight cards", () => {
+    process.env.GBO_STOREFRONT_ENABLED = "true";
+    const local = numbered("flowers", 8, "flower").map((item) => ({ ...item, vendorSlug: "blossompot" }));
+    const vendors = [
+      { vendorSlug: "blossompot", vendorName: "BlossomPot", displayOrder: 1, shoppingAvailable: true },
+      { vendorSlug: "gift-baskets-overseas", vendorName: "Gift Baskets Overseas", displayOrder: 3, shoppingAvailable: true },
+    ];
+    assert.equal(homeRowNeedsGbo(local, vendors), false);
+    assert.equal(homeRowNeedsGbo(local.slice(0, 3), vendors), true);
+    assert.equal(
+      homeRowNeedsGbo(local, vendors.map((vendor) =>
+        vendor.vendorSlug === "gift-baskets-overseas" ? { ...vendor, shoppingAvailable: false } : vendor
+      )),
+      false
+    );
+    assert.equal(homeRowNeedsGbo(local, []), false);
   });
 });
 

@@ -29,15 +29,23 @@ describe("listing gallery probes", () => {
     assert.match(related, /loadGalleryWhenVisible/);
   });
 
-  it("keeps extra gallery frames behind shopper intent and the measured-image fallback", () => {
+  it("keeps extra gallery frames behind shopper intent and skips a separate probe download", () => {
     const rotator = source("components/ProductImageRotator.tsx");
+    const gallery = source("components/ProductImageGallery.tsx");
     const card = source("components/HomeProductCard.tsx");
-    assert.match(rotator, /if \(!galleryReady \|\| resolved\.length === 0\) return/);
-    assert.match(rotator, /rootMargin: "80px", threshold: 0\.15/);
-    assert.match(rotator, /picked\.length > 0 \? picked : resolved\.slice\(0, MAX_FRAMES\)/);
     assert.match(rotator, /loadWhenVisible && !galleryReady/);
+    assert.match(rotator, /rootMargin: "80px", threshold: 0\.15/);
+    assert.match(rotator, /TINY_DELIVERED_EDGE_PX/);
+    assert.match(gallery, /TINY_DELIVERED_EDGE_PX/);
+    assert.doesNotMatch(rotator, /new Image\(\)/);
+    assert.doesNotMatch(rotator, /STOREFRONT_PROBE_WIDTH/);
+    assert.doesNotMatch(gallery, /new Image\(\)/);
+    assert.doesNotMatch(gallery, /STOREFRONT_PROBE_WIDTH/);
+    assert.match(gallery, /fetchPriority=\{selected === 0 \? "high" : "auto"\}/);
     assert.doesNotMatch(rotator, /setSeen\(true\)/);
-    assert.match(card, /onPointerDown=\{\(\) => setGalleryEngaged\(true\)\}/);
+    assert.doesNotMatch(card, /onPointerDown/);
+    assert.match(card, /onMouseEnter=\{\(\) => setGalleryEngaged\(true\)\}/);
     assert.match(card, /galleryEngaged=\{galleryEngaged\}/);
+    assert.match(card, /prefetch=\{false\}/);
   });
 });

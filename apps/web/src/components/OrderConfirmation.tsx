@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { site, whatsappChatUrl } from "@/lib/site";
 import { SiteLogoLink } from "@/components/SiteLogo";
 import { TrustBadges } from "@/components/TrustBadges";
@@ -134,12 +134,13 @@ export function OrderConfirmation({ order, paid }: OrderConfirmationProps) {
               <li key={item.productSlug} className="flex gap-4 py-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
                   {item.image ? (
-                    <Image
+                    <OptimizedPhoto
                       src={resolveImageUrl(item.image)}
                       alt={item.name}
-                      fill
-                      className="object-cover"
-                      sizes="64px"
+                      displayWidth={64}
+                      width={64}
+                      height={64}
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-2xl">🎀</div>

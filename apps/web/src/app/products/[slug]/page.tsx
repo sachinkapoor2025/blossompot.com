@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ProductPageSkeleton } from "@/components/route-skeletons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -27,6 +27,11 @@ import {
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
 import { RelatedProducts } from "@/components/RelatedProducts";
+import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
+import { flowerGuideForProduct } from "@/lib/content/flower-guide/products";
+import { looksLikeHtml } from "@/lib/html-text";
+import { sanitizeProductHtml } from "@/lib/sanitize-product-html";
+import { linkPageNamesInHtml } from "@/lib/inline-links";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,14 +50,15 @@ export function generateStaticParams() {
   return getStaticProductSlugs().map((slug) => ({ slug }));
 }
 
-async function loadProductForHint(slug: string) {
+/** One product read for metadata and the page. The result stays on this request. */
+const loadProductForHint = cache(async function loadProductForHint(slug: string) {
   const hint = await peekStorefrontCountryHint();
   const early = loadProductForCountry(slug, hint);
   const country = await getStorefrontDeliveryCountry();
   if (!country) return { country, loaded: null as Awaited<ReturnType<typeof loadProductForCountry>> };
   const loaded = country === hint ? await early : await loadProductForCountry(slug, country);
   return { country, loaded };
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -144,6 +150,15 @@ async function ProductPageContent({ params }: Props) {
 
   const faqs = productFaqsForCategory(product.categorySlug, deliveryDestinationName(countryIso));
 
+  const matchedGuide = flowerGuideForProduct(product);
+  const flowerGuide = matchedGuide
+    ? { name: matchedGuide.name, slug: matchedGuide.slug, glance: matchedGuide.glance }
+    : null;
+  const exploreLinks = exploreMoreLinksForProduct(product.slug, product.categorySlug, product.occasion);
+  const descriptionHtml = looksLikeHtml(product.description)
+    ? linkPageNamesInHtml(sanitizeProductHtml(product.description), `/products/${product.slug}`)
+    : null;
+
   const categoryLabel = categoryBreadcrumbLabel(product.categorySlug);
   const crumbs = [
     { label: "Home", href: "/" },
@@ -171,6 +186,9 @@ async function ProductPageContent({ params }: Props) {
         }
         deliveryCountryIso={countryIso}
         purchaseAllowed={loaded.deliverable}
+        flowerGuide={flowerGuide}
+        exploreLinks={exploreLinks}
+        descriptionHtml={descriptionHtml}
       />
     </>
   );

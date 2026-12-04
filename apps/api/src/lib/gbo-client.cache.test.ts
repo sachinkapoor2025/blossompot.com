@@ -70,6 +70,44 @@ test("sandbox and live gift cache keys stay distinct", async () => {
   assert.equal(urls.length, 2);
 
   clearGboGiftsCache();
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    urls.push(String(input));
+    await gate;
+    return new Response(JSON.stringify({ data: [{ id: 3, name: "Shared basket", price: 10 }] }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  }) as typeof fetch;
+  const first = gboListGifts({ country: "US" }, { token: "test-token" });
+  const second = gboListGifts({ country: "US" }, { token: "test-token" });
+  release();
+  const [sharedA, sharedB] = await Promise.all([first, second]);
+  assert.equal(sharedA[0]?.name, "Shared basket");
+  assert.equal(sharedB[0]?.name, "Shared basket");
+  assert.equal(urls.length, 3);
+
+  clearGboGiftsCache();
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    urls.push(url);
+    const sandbox = url.includes("/sandbox/");
+    return new Response(
+      JSON.stringify({
+        data: [
+          {
+            id: sandbox ? 1 : 2,
+            name: sandbox ? "Sandbox basket" : "Live basket",
+            price: 10,
+          },
+        ],
+      }),
+      { status: 200, headers: { "content-type": "application/json" } }
+    );
+  }) as typeof fetch;
   process.env.GBO_SANDBOX = "true";
   const forcedLive = await gboListGifts({ country: "US" }, { token: "test-token", sandbox: false });
   assert.equal(forcedLive[0]?.name, "Live basket");

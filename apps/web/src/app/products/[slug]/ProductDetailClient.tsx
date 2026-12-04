@@ -13,7 +13,7 @@ import { trackProductView } from "@/lib/track";
 import { useCurrency } from "@/lib/currency-context";
 import { getDiscountPercent } from "@/lib/pricing";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
-import { ExploreMoreSection } from "@/components/ExploreMoreSection";
+import { ExploreMoreSection, type ExploreMoreLink } from "@/components/ExploreMoreSection";
 import { useCart } from "@/lib/cart-context";
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
@@ -32,12 +32,11 @@ import {
 } from "@blossompot/shared";
 import { ProductCareAccordions } from "@/components/ProductCareAccordions";
 import { LearnAboutFlower } from "@/components/flower-guide/LearnAboutFlower";
-import { flowerGuideForProduct } from "@/lib/content/flower-guide/products";
 import { ScheduleDeliveryPicker } from "@/components/ScheduleDeliveryPicker";
 import type { Product } from "@blossompot/shared";
 import { FastSellingBanner } from "@/components/FastSellingBadge";
-import { looksLikeHtml, plainDescriptionBlocks, sanitizeProductHtml, shortPlainDescription } from "@/lib/html-text";
-import { applyInlineLinks, linkPageNamesInHtml } from "@/lib/inline-links";
+import { plainDescriptionBlocks, shortPlainDescription } from "@/lib/html-text";
+import { applyInlineLinks } from "@/lib/inline-links";
 import { getProductIncludes } from "@/lib/product-includes";
 import { fulfillmentVendorSlug, isGboVendor, parseGboSlug, VENDOR_GBO } from "@blossompot/shared";
 import { useDeliveryLocation } from "@/lib/delivery-location-context";
@@ -106,6 +105,9 @@ export function ProductDetailClient({
   relatedProducts = null,
   deliveryCountryIso = "US",
   purchaseAllowed = true,
+  flowerGuide = null,
+  exploreLinks,
+  descriptionHtml = null,
 }: {
   product: Product;
   /** Streamed after the main product. Empty results render nothing. */
@@ -114,8 +116,12 @@ export function ProductDetailClient({
   deliveryCountryIso?: string;
   /** False when the product API did not confirm delivery. The page still opens. */
   purchaseAllowed?: boolean;
+  /** Matched on the server so the flower-guide catalog stays out of this bundle. */
+  flowerGuide?: { name: string; slug: string; glance: string } | null;
+  exploreLinks: ExploreMoreLink[];
+  /** Sanitized description HTML, or null when the description is plain text. */
+  descriptionHtml?: string | null;
 }) {
-  const flowerGuide = flowerGuideForProduct(product);
   const delivery = useDeliveryLocation();
   const { countries } = useGboDeliveryCountries();
   const selectedIso =
@@ -194,7 +200,7 @@ export function ProductDetailClient({
       : null;
   const discount = getDiscountPercent(product.price, product.compareAtPrice);
   const summary = shortPlainDescription(product.description);
-  const descriptionIsHtml = looksLikeHtml(product.description);
+  const descriptionIsHtml = descriptionHtml != null;
   const cartQuantity =
     cart?.items.filter((i) => i.productSlug === product.slug).reduce((s, i) => s + i.quantity, 0) ?? 0;
   const inCart = cartQuantity > 0;
@@ -488,7 +494,7 @@ export function ProductDetailClient({
             {descriptionIsHtml ? (
               <article
                 className="product-html-description text-slate-700 max-w-4xl"
-                dangerouslySetInnerHTML={{ __html: linkPageNamesInHtml(sanitizeProductHtml(product.description), `/products/${product.slug}`) }}
+                dangerouslySetInnerHTML={{ __html: descriptionHtml ?? "" }}
               />
             ) : (
               <article className="product-html-description text-slate-700 max-w-4xl">
@@ -514,11 +520,7 @@ export function ProductDetailClient({
             )}
 
             {/* Explore More sits immediately after Related searches for description-tab readers. */}
-            <ExploreMoreSection
-              productSlug={product.slug}
-              categorySlug={product.categorySlug}
-              occasion={product.occasion}
-            />
+            <ExploreMoreSection links={exploreLinks} />
 
             <div className="max-w-md space-y-3">
               <LeadCaptureInput
@@ -589,11 +591,7 @@ export function ProductDetailClient({
 
         {/* Always in the document (not tab-gated) so crawlers and other tabs still get internal links. */}
         {tab !== "description" ? (
-          <ExploreMoreSection
-            productSlug={product.slug}
-            categorySlug={product.categorySlug}
-            occasion={product.occasion}
-          />
+          <ExploreMoreSection links={exploreLinks} />
         ) : null}
       </section>
 

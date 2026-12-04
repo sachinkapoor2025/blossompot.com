@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { plainDescriptionBlocks, sanitizeProductHtml } from "./html-text";
+import { plainDescriptionBlocks } from "./html-text";
+import { sanitizeProductHtml } from "./sanitize-product-html";
 
 describe("plainDescriptionBlocks", () => {
   it("keeps abbreviations in one paragraph", () => {

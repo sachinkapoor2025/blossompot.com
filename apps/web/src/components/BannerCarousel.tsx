@@ -102,8 +102,9 @@ function SlideImage({
       fill
       className={bannerImageClass(banner)}
       sizes="(max-width: 1280px) 100vw, 1280px"
+      quality={75}
       priority={priority}
-      fetchPriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : "low"}
       loading={priority ? "eager" : "lazy"}
     />
   );

@@ -80,11 +80,11 @@ export function HomeProductCard({
       </p>
       {combo && first && second ? (
         <p className="mt-1 text-xs leading-4 text-slate-600 line-clamp-2">
-          <Link href={`/products/${first.slug}`} className="hover:text-nav hover:underline">
+          <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav hover:underline">
             {first.name}
           </Link>
           <span> and </span>
-          <Link href={`/products/${second.slug}`} className="hover:text-nav hover:underline">
+          <Link href={`/products/${second.slug}`} prefetch={false} className="hover:text-nav hover:underline">
             {second.name}
           </Link>
         </p>
@@ -106,7 +106,6 @@ export function HomeProductCard({
       className="border border-slate-200 rounded-xl overflow-hidden bg-white hover:shadow-md transition-shadow relative flex h-full flex-col"
       onMouseEnter={() => setGalleryEngaged(true)}
       onFocusCapture={() => setGalleryEngaged(true)}
-      onPointerDown={() => setGalleryEngaged(true)}
     >
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-slate-50">
         {/* Badges stacked top-left; wishlist alone top-right — no overlap on mobile */}
@@ -154,7 +153,7 @@ export function HomeProductCard({
         ) : null}
       </div>
       {product ? (
-        <Link href={`/products/${product.slug}`} className="block flex-1">
+        <Link href={`/products/${product.slug}`} prefetch={false} className="block flex-1">
           {details}
         </Link>
       ) : (

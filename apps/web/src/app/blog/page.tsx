@@ -4,6 +4,7 @@ import { BlogShowMoreProducts } from "@/components/BlogShowMoreProducts";
 import { marketingPageInlineLinks } from "@/lib/content/page-inline-links";
 import { loadBlogPostsWithImages } from "@/lib/blog-images";
 import { applyInlineLinks } from "@/lib/inline-links";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { pageMetadata } from "@/lib/seo";
 
 /** Keep blog list fresh when admin updates hero images. */
@@ -29,17 +30,20 @@ export default async function BlogPage() {
         )}
       </p>
       <div className="grid gap-6 sm:grid-cols-2">
-        {posts.map((post) => (
+        {posts.map((post, index) => (
           <article
             key={post.slug}
             className="border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition bg-white flex flex-col"
           >
             <Link href={`/blog/${post.slug}`} className="block relative aspect-[16/10] bg-slate-100 overflow-hidden">
               {post.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <OptimizedPhoto
                   src={post.image}
                   alt={post.title}
+                  kind="blog-card"
+                  width={640}
+                  height={400}
+                  priority={index === 0}
                   className="h-full w-full object-cover"
                 />
               ) : (

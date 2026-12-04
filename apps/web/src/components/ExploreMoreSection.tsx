@@ -1,20 +1,12 @@
 import Link from "next/link";
-import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
+
+export type ExploreMoreLink = { label: string; href: string };
 
 /**
  * FNP-style multi-column Explore More links for product pages.
- * Location links rotate deterministically by product slug from the nationwide geo SoT.
+ * The server resolves the link list so the client does not load the geo catalog.
  */
-export function ExploreMoreSection({
-  productSlug,
-  categorySlug,
-  occasion,
-}: {
-  productSlug?: string;
-  categorySlug?: string;
-  occasion?: string;
-}) {
-  const links = exploreMoreLinksForProduct(productSlug, categorySlug, occasion);
+export function ExploreMoreSection({ links }: { links: ExploreMoreLink[] }) {
   return (
     <nav
       className="mt-10 pt-8 border-t border-slate-200"

@@ -56,6 +56,7 @@ import {
   type ShippingAddress,
 } from "@blossompot/shared";
 import { resolveImageUrl } from "@/lib/images";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { isListedShoppingCountry, useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
 
 declare global {
@@ -122,7 +123,35 @@ function CheckoutPageInner() {
   const [scheduledDeliveryDate, setScheduledDeliveryDate] = useState("");
   const addressPrefilled = useRef(false);
   const addressRef = useRef(address);
-  addressRef.current = address;
+  const addressPublishTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const addressPublishGeneration = useRef(0);
+
+  const commitAddress = useCallback((next: ShippingAddress) => {
+    addressPublishGeneration.current += 1;
+    if (addressPublishTimer.current) {
+      clearTimeout(addressPublishTimer.current);
+      addressPublishTimer.current = null;
+    }
+    addressRef.current = next;
+    setAddress(next);
+  }, []);
+
+  const publishAddress = useCallback((next: ShippingAddress) => {
+    const generation = ++addressPublishGeneration.current;
+    addressRef.current = next;
+    if (addressPublishTimer.current) clearTimeout(addressPublishTimer.current);
+    addressPublishTimer.current = setTimeout(() => {
+      if (generation !== addressPublishGeneration.current) return;
+      addressPublishTimer.current = null;
+      setAddress(next);
+    }, 160);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (addressPublishTimer.current) clearTimeout(addressPublishTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!checkoutForm) return;
@@ -168,7 +197,11 @@ function CheckoutPageInner() {
     if (retryOrder || !sessionId || cartLoading || !cart?.items.length) return;
 
     if (!isAddressReadyForRates(address)) {
-      setShippingQuote({ settingsMode: "free", customerCharge: 0 });
+      setShippingQuote((current) =>
+        current.settingsMode === "free" && current.customerCharge === 0 && !current.selected
+          ? current
+          : { settingsMode: "free", customerCharge: 0 }
+      );
       return;
     }
 
@@ -299,7 +332,7 @@ function CheckoutPageInner() {
         setRetryOrder(data.order);
         if (data.order.shippingAddress) {
           const sa = data.order.shippingAddress;
-          setAddress({
+          commitAddress({
             ...sa,
             phone: sa.phone ?? "",
             senderName: sa.senderName ?? "",
@@ -360,7 +393,7 @@ function CheckoutPageInner() {
       });
       if (choice.address && isListedShoppingCountry(choice.address.country, countries)) {
         const source = choice.address;
-        setAddress({
+        commitAddress({
           name: source.name ?? "",
           line1: source.line1 ?? "",
           line2: source.line2,
@@ -376,7 +409,7 @@ function CheckoutPageInner() {
         setError("");
       } else {
         if (choice.notice) setError(choice.notice);
-        if (user?.email) setAddress((a) => ({ ...a, email: user.email }));
+        if (user?.email) commitAddress({ ...addressRef.current, email: user.email });
       }
     };
 
@@ -388,13 +421,12 @@ function CheckoutPageInner() {
     const iso = delivery.location.countryCode.trim().toUpperCase();
     if (!isListedShoppingCountry(iso, countries)) return;
     const postal = delivery.location.postalCode.trim();
-    setAddress((current) => {
-      if (current.line1) return current;
-      return {
-        ...current,
-        country: iso,
-        postalCode: current.postalCode || (isValidPostal(iso, postal) ? postal : ""),
-      };
+    const current = addressRef.current;
+    if (current.line1) return;
+    commitAddress({
+      ...current,
+      country: iso,
+      postalCode: current.postalCode || (isValidPostal(iso, postal) ? postal : ""),
     });
   }, [delivery.location, countries, countriesLoaded]);
 
@@ -437,9 +469,9 @@ function CheckoutPageInner() {
           description: `Order ${order.orderId.slice(0, 8)}`,
           order_id: razorpayOrderId,
           prefill: {
-            name: address.name,
-            email: address.email,
-            contact: address.phone || undefined,
+            name: addressRef.current.name,
+            email: addressRef.current.email,
+            contact: addressRef.current.phone || undefined,
           },
           theme: { color: "#183a68" },
           config: {
@@ -536,6 +568,7 @@ function CheckoutPageInner() {
 
   const persistAddressIfNeeded = async () => {
     if (!saveForLater) return;
+    const address = addressRef.current;
 
     const payload = {
       ...address,
@@ -617,6 +650,7 @@ function CheckoutPageInner() {
         return;
       }
 
+      const address = addressRef.current;
       const senderName = address.senderName?.trim() ?? "";
       const senderMessage = address.senderMessage?.trim() ?? "";
       const phone = address.phone?.trim() ?? "";
@@ -824,7 +858,7 @@ function CheckoutPageInner() {
           <div className="space-y-6">
             <ShippingAddressForm
               value={address}
-              onChange={setAddress}
+              onChange={publishAddress}
               onFieldLeadCapture={captureField}
               saveForLater={saveForLater}
               onSaveForLaterChange={setSaveForLater}
@@ -849,11 +883,13 @@ function CheckoutPageInner() {
                     >
                       <div className="flex gap-3 items-start">
                         {unit.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
+                          <OptimizedPhoto
                             src={resolveImageUrl(unit.image)}
                             alt=""
-                            className="w-14 h-14 rounded-md object-cover border border-slate-100 shrink-0"
+                            displayWidth={56}
+                            width={56}
+                            height={56}
+                            className="h-14 w-14 rounded-md object-cover border border-slate-100 shrink-0"
                           />
                         ) : (
                           <div className="w-14 h-14 rounded-md bg-slate-100 shrink-0" />
@@ -884,10 +920,10 @@ function CheckoutPageInner() {
                                         ? u.address
                                         : {
                                             ...emptyShippingAddress(),
-                                            email: address.email,
-                                            phone: address.phone,
-                                            senderName: address.senderName,
-                                            senderMessage: address.senderMessage,
+                                            email: addressRef.current.email,
+                                            phone: addressRef.current.phone,
+                                            senderName: addressRef.current.senderName,
+                                            senderMessage: addressRef.current.senderMessage,
                                           },
                                     }
                                   : u

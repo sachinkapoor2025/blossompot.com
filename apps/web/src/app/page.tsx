@@ -12,7 +12,12 @@ import {
   HomeCategoryProductRow,
   HomeCategoryProductRowFallback,
 } from "@/components/HomeCategoryProductRow";
-import { getIndexableHomeCountry, getStorefrontDeliveryCountry } from "@/lib/storefront-country";
+import { loadHomepageSections } from "@/lib/product-loader";
+import {
+  getIndexableHomeCountry,
+  getStorefrontDeliveryCountry,
+  peekStorefrontCountryHint,
+} from "@/lib/storefront-country";
 import { countrySeoContent } from "@/lib/content/country-seo-registry";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -55,14 +60,23 @@ export default function HomePage({
   );
 }
 
-/** Shopper delivery country for the product rows. Does not choose the indexable SEO country. */
+/**
+ * Shopper delivery country for the product rows. Does not choose the indexable SEO country.
+ * The catalog read starts from the country hint so it overlaps the enabled-country check.
+ * The rendered rows still use the validated country.
+ */
 async function HomeProductSection({
   searchParams,
 }: {
   searchParams: Promise<{ country?: string }>;
 }) {
   const params = await searchParams;
+  const hintedCountry = await peekStorefrontCountryHint(params.country);
+  const earlySections = hintedCountry
+    ? loadHomepageSections(hintedCountry, HOME_PRODUCT_SECTIONS[0].slug)
+    : null;
   const deliveryCountry = await getStorefrontDeliveryCountry(params.country);
+  if (earlySections && deliveryCountry !== hintedCountry) void earlySections;
 
   return (
     <section className="site-container py-10">

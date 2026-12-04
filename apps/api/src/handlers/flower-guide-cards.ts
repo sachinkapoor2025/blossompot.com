@@ -8,7 +8,7 @@ import {
   type FlowerGuideCardsData,
 } from "@blossompot/shared";
 import { CONFIG_TABLE, docClient, now } from "../lib/db";
-import { slugsMarkedUnpublished } from "../lib/product-publication";
+import { storedListingCommerceBySlug } from "../lib/product-publication";
 import { badRequest, notFound, ok } from "../lib/response";
 
 const TTL_MS = FLOWER_GUIDE_CARDS_TTL_SECONDS * 1000;
@@ -65,11 +65,19 @@ export async function getFlowerGuideCardsCache(
     return notFound("Flower guide card cache miss");
   }
 
-  const hidden = await slugsMarkedUnpublished(parsed.data.products.map((product) => product.slug));
-  const products =
-    hidden.size === 0
-      ? parsed.data.products
-      : parsed.data.products.filter((product) => !hidden.has(product.slug));
+  const commerce = await storedListingCommerceBySlug(parsed.data.products.map((product) => product.slug));
+  const products = parsed.data.products.flatMap((card) => {
+    const fresh = commerce.get(card.slug);
+    if (!fresh) return [card];
+    if (fresh.published === false) return [];
+    return [
+      {
+        ...card,
+        ...(fresh.price !== undefined && fresh.price > 0 ? { price: fresh.price } : {}),
+        ...(fresh.inventory !== undefined ? { inventory: fresh.inventory } : {}),
+      },
+    ];
+  });
   if (products.length === 0) return notFound("Flower guide card cache miss");
 
   return ok({ ...parsed.data, products });

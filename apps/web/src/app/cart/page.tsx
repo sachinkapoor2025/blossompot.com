@@ -12,6 +12,7 @@ import { PaymentMethodIcons } from "@/components/PaymentMethodIcons";
 import { CheckoutLegalNotice } from "@/components/CheckoutLegalNotice";
 import { TrustBadges } from "@/components/TrustBadges";
 import { resolveImageUrl } from "@/lib/images";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { cartLineUnitTotal, type CartItem } from "@blossompot/shared";
 import type { DisplayCurrency } from "@/lib/currency-context";
 
@@ -170,8 +171,14 @@ export default function CartPage() {
                       className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-lg overflow-hidden bg-slate-50 border border-slate-100"
                     >
                       {item.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={resolveImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
+                        <OptimizedPhoto
+                          src={resolveImageUrl(item.image)}
+                          alt={item.name}
+                          displayWidth={112}
+                          width={112}
+                          height={112}
+                          className="h-full w-full object-cover"
+                        />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">No image</div>
                       )}
