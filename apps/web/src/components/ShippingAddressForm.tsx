@@ -291,43 +291,36 @@ export function ShippingAddressForm({
             <legend className="block text-sm font-medium text-slate-700 mb-2">
               Message For Your Loved Ones
             </legend>
-            <div className="space-y-2" role="radiogroup" aria-label="Message For Your Loved Ones">
-              {giftMessages.map((message, index) => {
-                const selected = messageChoice === index;
-                return (
-                  <label
-                    key={message}
-                    className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 cursor-pointer text-sm leading-snug ${
-                      selected ? "border-nav bg-violet-50/60" : "border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="gift-message"
-                      checked={selected}
-                      onChange={() => chooseGiftMessage(index)}
-                      className="mt-0.5 shrink-0 text-nav focus:ring-accent"
-                    />
-                    <span>{message}</span>
-                  </label>
-                );
-              })}
-              <label
-                className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 cursor-pointer text-sm ${
-                  messageChoice === "custom"
-                    ? "border-nav bg-violet-50/60"
-                    : "border-slate-200 hover:border-slate-300"
-                }`}
+            <div className="relative">
+              <select
+                aria-label="Message For Your Loved Ones"
+                value={messageChoice === "unset" ? "" : messageChoice === "custom" ? "custom" : String(messageChoice)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  if (next === "custom") chooseCustomGiftMessage();
+                  else if (next !== "") chooseGiftMessage(Number(next));
+                }}
+                className="w-full appearance-none border border-slate-300 rounded-lg bg-white px-3 py-2 pr-10 text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-accent"
               >
-                <input
-                  type="radio"
-                  name="gift-message"
-                  checked={messageChoice === "custom"}
-                  onChange={chooseCustomGiftMessage}
-                  className="shrink-0 text-nav focus:ring-accent"
-                />
-                <span className="font-medium text-slate-800">Write Your Own Message</span>
-              </label>
+                <option value="" disabled>
+                  Choose a message
+                </option>
+                {giftMessages.map((message, index) => (
+                  <option key={message} value={String(index)}>
+                    {message}
+                  </option>
+                ))}
+                <option value="custom">Write Your Own Message</option>
+              </select>
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500" aria-hidden>
+                <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fillRule="evenodd"
+                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </span>
             </div>
             {messageChoice !== "unset" ? (
               <div>

@@ -293,7 +293,7 @@ function FooterAccordion({
 function BrandColumn() {
   return (
     <div className="min-w-0">
-      <SiteLogoLink size="mobile" className="mb-3" />
+      <SiteLogoLink size="mobile" className="mb-3" loading="lazy" />
       <FooterCountryBlurb />
       <div className="space-y-2 text-sm text-slate-700">
         <p>

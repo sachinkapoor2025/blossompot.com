@@ -60,6 +60,7 @@ interface Route {
 const routes: Route[] = [
   { method: "GET", pattern: /^\/health$/, handler: async () => ok({ status: "ok" }) },
   { method: "GET", pattern: /^\/products$/, handler: products.listProducts },
+  { method: "GET", pattern: /^\/products\/homepage-rows$/, handler: products.listHomepageRows },
   { method: "GET", pattern: /^\/combos$/, handler: combos.listCombos },
   { method: "GET", pattern: /^\/products\/([^/]+)$/, handler: products.getProduct, params: ["slug"] },
   {

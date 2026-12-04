@@ -10,6 +10,7 @@ import {
   type ProductAddonSelection,
 } from "@blossompot/shared";
 import { useCurrency } from "@/lib/currency-context";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 
 const CAKE_EXTRAS = PRODUCT_ADDONS.filter((a) => a.group === "cake-extras");
 const PERSONALIZATION = PRODUCT_ADDONS.filter((a) => a.group === "personalization");
@@ -22,14 +23,14 @@ function AddonThumb({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <OptimizedPhoto
       src={src}
       alt={alt}
+      displayWidth={56}
       width={56}
       height={56}
       className="h-14 w-14 shrink-0 rounded-md object-cover bg-white ring-1 ring-slate-200"
-      onError={() => setFailed(true)}
+      onFail={() => setFailed(true)}
     />
   );
 }

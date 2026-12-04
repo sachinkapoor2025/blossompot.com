@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { setTimeout as delay } from "node:timers/promises";
 import { before, describe, it } from "node:test";
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from "aws-lambda";
 import { PutCommand, type QueryCommandInput } from "@aws-sdk/lib-dynamodb";
@@ -101,10 +102,27 @@ describe("category list reads stay cross-listed without unrelated writes", { con
     invalidateProductListCache();
 
     const queries: QueryCommandInput[] = [];
+    const batchProductKeys: string[] = [];
+    const fullProductGets: string[] = [];
     const written: Array<{ slug?: string; categorySlug?: string; additionalCategorySlugs?: string[] }> = [];
     const original = memoryStore.send;
     memoryStore.send = async (command) => {
       if (command.constructor.name === "QueryCommand") queries.push(command.input as QueryCommandInput);
+      if (command.constructor.name === "BatchGetCommand") {
+        const requestItems = (command.input as {
+          RequestItems?: Record<string, { Keys?: Array<{ PK?: string }>; ProjectionExpression?: string }>;
+        }).RequestItems;
+        for (const request of Object.values(requestItems ?? {})) {
+          if (request.ProjectionExpression) continue;
+          for (const key of request.Keys ?? []) {
+            if (key.PK) batchProductKeys.push(key.PK);
+          }
+        }
+      }
+      if (command.constructor.name === "GetCommand") {
+        const input = command.input as { ProjectionExpression?: string; Key?: { PK?: string } };
+        if (!input.ProjectionExpression && input.Key?.PK?.startsWith("PRODUCT#")) fullProductGets.push(input.Key.PK);
+      }
       if (command.constructor.name === "TransactWriteCommand") {
         const items =
           (command.input as { TransactItems?: Array<{ Put?: { Item?: { slug?: string; categorySlug?: string; additionalCategorySlugs?: string[] } } }> })
@@ -120,9 +138,11 @@ describe("category list reads stay cross-listed without unrelated writes", { con
       const first = resultOf(await listProducts(shopper("personalized-gifts")));
       assert.equal(first.statusCode, 200);
       const products = (first.body.products as Array<{ slug?: string; price?: number }>) ?? [];
-      const cross = products.find((product) => product.slug === "cross-listed-personalized-cake");
-      assert.ok(cross);
-      assert.equal(typeof cross.price, "number");
+      const cross = products.filter((product) => product.slug === "cross-listed-personalized-cake");
+      assert.equal(cross.length, 1);
+      assert.equal(typeof cross[0]?.price, "number");
+      assert.equal(batchProductKeys.includes(productKeys.pk("cross-listed-personalized-cake")), true);
+      assert.equal(fullProductGets.includes(productKeys.pk("cross-listed-personalized-cake")), false);
       assert.equal(products.some((product) => product.slug === "plain-personalized-flower"), false);
       assert.equal(first.body.location && (first.body.location as { countryCode?: string }).countryCode, "US");
       for (const item of written) {
@@ -177,31 +197,42 @@ describe("category list reads stay cross-listed without unrelated writes", { con
       ).body
     ).filter((slug) => slug.startsWith("birthday-rel-"));
 
-    let commerceReads = 0;
-    const original = memoryStore.send;
-    memoryStore.send = async (command) => {
+    const countCommerce = (command: { constructor: { name: string }; input: unknown }) => {
+      const input = command.input as {
+        ProjectionExpression?: string;
+        RequestItems?: Record<string, { Keys?: unknown[]; ProjectionExpression?: string }>;
+      };
       if (
         command.constructor.name === "GetCommand" &&
-        (command.input as { ProjectionExpression?: string }).ProjectionExpression === "published, slug, price, inventory"
+        input.ProjectionExpression === "published, slug, price, inventory"
       ) {
-        commerceReads += 1;
+        return 1;
       }
+      if (command.constructor.name !== "BatchGetCommand" || !input.RequestItems) return 0;
+      let keys = 0;
+      for (const request of Object.values(input.RequestItems)) {
+        if (request.ProjectionExpression === "published, slug, price, inventory") keys += request.Keys?.length ?? 0;
+      }
+      return keys;
+    };
+    const original = memoryStore.send;
+    const relatedEvent = shopper("birthday-gifts", {
+      "x-blossompot-home-row": "1",
+      "x-blossompot-listing-view": "card",
+      "x-blossompot-related-limit": "5",
+      "x-blossompot-related-exclude": "birthday-rel-03",
+    });
+    const loadRelated = async () =>
+      slugsOf(resultOf(await listProducts(relatedEvent)).body).filter((slug) => slug.startsWith("birthday-rel-"));
+
+    let liveReads = 0;
+    memoryStore.send = async (command) => {
+      liveReads += countCommerce(command);
       return original(command);
     };
     let related: string[] = [];
     try {
-      related = slugsOf(
-        resultOf(
-          await listProducts(
-            shopper("birthday-gifts", {
-              "x-blossompot-home-row": "1",
-              "x-blossompot-listing-view": "card",
-              "x-blossompot-related-limit": "5",
-              "x-blossompot-related-exclude": "birthday-rel-03",
-            })
-          )
-        ).body
-      ).filter((slug) => slug.startsWith("birthday-rel-"));
+      related = await loadRelated();
     } finally {
       memoryStore.send = original;
     }
@@ -213,7 +244,105 @@ describe("category list reads stay cross-listed without unrelated writes", { con
     assert.equal(related.includes("birthday-rel-02"), false);
     assert.equal(related.includes("birthday-rel-03"), false);
     assert.equal(related.length, 5);
-    assert.equal(commerceReads < 14, true);
-    assert.equal(commerceReads <= 8, true);
+    assert.equal(liveReads, 0);
+
+    await delay(2_100);
+    let warmReads = 0;
+    memoryStore.send = async (command) => {
+      warmReads += countCommerce(command);
+      return original(command);
+    };
+    try {
+      related = await loadRelated();
+    } finally {
+      memoryStore.send = original;
+    }
+    assert.deepEqual(related, expected);
+    assert.equal(warmReads > 0, true);
+    assert.equal(warmReads <= 8, true);
+    assert.equal(warmReads < 14, true);
+  });
+
+  it("returns the same first eight homepage cards and reads each homepage partition once", async () => {
+    invalidateProductListCache();
+    const full = slugsOf(
+      resultOf(
+        await listProducts(
+          shopper("birthday-gifts", {
+            "x-blossompot-home-row": "1",
+            "x-blossompot-listing-view": "card",
+          })
+        )
+      ).body
+    ).filter((slug) => slug.startsWith("birthday-rel-"));
+    const limited = slugsOf(
+      resultOf(
+        await listProducts(
+          shopper("birthday-gifts", {
+            "x-blossompot-home-row": "1",
+            "x-blossompot-home-limit": "8",
+            "x-blossompot-listing-view": "card",
+          })
+        )
+      ).body
+    ).filter((slug) => slug.startsWith("birthday-rel-"));
+    assert.deepEqual(limited, full.slice(0, 8));
+    assert.equal(limited.length, 8);
+
+    const products = await import("./products");
+    invalidateProductListCache();
+    const queries: QueryCommandInput[] = [];
+    const original = memoryStore.send;
+    memoryStore.send = async (command) => {
+      if (command.constructor.name === "QueryCommand") queries.push(command.input as QueryCommandInput);
+      return original(command);
+    };
+    try {
+      const result = await products.listHomepageRows(shopper("flowers"));
+      const body = resultOf(result).body;
+      const sections = body.sections as Record<string, { products?: Array<{ slug?: string }> }>;
+      assert.equal(Array.isArray(sections.flowers?.products), true);
+      assert.equal(Array.isArray(sections["gift-hampers"]?.products), true);
+      const partitions = queries
+        .map((query) => String(query.ExpressionAttributeValues?.[":pk"] ?? ""))
+        .filter((pk) => pk.startsWith("CATEGORY#"));
+      assert.deepEqual([...partitions].sort(), [
+        "CATEGORY#cakes",
+        "CATEGORY#flower-bouquets",
+        "CATEGORY#flowers",
+        "CATEGORY#gift-hampers",
+      ]);
+    } finally {
+      memoryStore.send = original;
+    }
+  });
+
+  it("shares one category read across concurrent shoppers and does not publicly cache prices", async () => {
+    invalidateProductListCache();
+    const queries: QueryCommandInput[] = [];
+    const original = memoryStore.send;
+    memoryStore.send = async (command) => {
+      if (command.constructor.name === "QueryCommand") queries.push(command.input as QueryCommandInput);
+      return original(command);
+    };
+    const event = shopper("birthday-gifts", {
+      "x-blossompot-home-row": "1",
+      "x-blossompot-home-limit": "8",
+      "x-blossompot-listing-view": "card",
+    });
+    try {
+      const [first, second] = await Promise.all([listProducts(event), listProducts(event)]);
+      const a = resultOf(first);
+      const b = resultOf(second);
+      assert.equal(a.statusCode, 200);
+      assert.deepEqual(slugsOf(a.body), slugsOf(b.body));
+      assert.match(String((first as { headers?: Record<string, string> }).headers?.["Cache-Control"] ?? ""), /no-store/);
+      const partitions = queries
+        .map((query) => String(query.ExpressionAttributeValues?.[":pk"] ?? ""))
+        .filter((pk) => pk === "CATEGORY#birthday-gifts");
+      assert.equal(partitions.length, 1);
+    } finally {
+      memoryStore.send = original;
+    }
   });
 });

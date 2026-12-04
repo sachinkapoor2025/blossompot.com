@@ -142,11 +142,11 @@ export function ExitIntentPopup() {
 
   const close = () => setOpen(false);
 
-  const spin = (e: React.FormEvent) => {
+  const spin = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedEmail = email.trim();
     if (phase !== "idle") return;
-    const phoneCheck = validatePhoneForCountry(countryIso, localNumber);
+    const phoneCheck = await validatePhoneForCountry(countryIso, localNumber);
     if (!phoneCheck.ok) {
       setError("");
       setPhoneError(phoneCountryErrorMessage(countryIso));
@@ -286,8 +286,9 @@ export function ExitIntentPopup() {
                 alt={site.name}
                 width={40}
                 height={40}
+                quality={75}
+                sizes="40px"
                 className="h-auto w-full object-contain"
-                priority
               />
             </div>
             <div>
@@ -418,6 +419,8 @@ export function ExitIntentPopup() {
                       alt={site.name}
                       width={64}
                       height={64}
+                      quality={75}
+                      sizes="64px"
                       className="h-auto w-full max-w-[53px] object-contain"
                     />
                     <span className="mt-0.5 text-[7px] sm:text-[8px] font-bold uppercase tracking-wide text-primary leading-none">

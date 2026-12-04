@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryHref } from "@/lib/category-urls";
-import { loadHomeCategoryProducts } from "@/lib/product-loader";
+import { loadHomeCategoryProducts, loadHomepageSections } from "@/lib/product-loader";
 import { CatalogLoadError } from "@/components/CatalogLoadError";
 import { HomeCategoryProductScroller } from "@/components/HomeCategoryProductScroller";
 import {
@@ -49,7 +49,9 @@ export async function HomeCategoryProductRow({
 }) {
   const headingId = `home-category-${slug}`;
   const showMoreHref = categoryHref(slug);
-  const loaded = await loadHomeCategoryProducts(slug, country);
+  const fromBatch = await loadHomepageSections(country, slug);
+  const loaded =
+    fromBatch && fromBatch.state !== "error" ? fromBatch : await loadHomeCategoryProducts(slug, country);
   const cards = toHomepageRowCards(productsForHomepageRow(slug, loaded));
 
   return (

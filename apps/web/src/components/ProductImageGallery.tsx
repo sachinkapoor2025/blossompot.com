@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resolveImageUrls } from "@/lib/images";
 import { site } from "@/lib/site";
@@ -8,22 +9,23 @@ import {
   galleryMainImage,
   galleryThumbImage,
   galleryZoomImage,
-  optimizedImageUrl,
-  STOREFRONT_PROBE_WIDTH,
 } from "@/lib/storefront-image";
-import {
-  selectDisplayableProductImages,
-  type SizedProductImage,
-} from "@blossompot/shared";
 
 interface ProductImageGalleryProps {
   images: string[];
   alt: string;
 }
 
+/** Vendor thumbs stay near 100px. The optimizer does not upscale, so a ~240px catalog photo must stay. */
+const TINY_DELIVERED_EDGE_PX = 160;
 const ZOOM_LEVEL = 2.5;
 const LENS_RATIO = 0.38;
 const ZOOM_PANEL_SIZE = 160;
+
+const ProductImageLightbox = dynamic(
+  () => import("./ProductImageLightbox").then((mod) => mod.ProductImageLightbox),
+  { ssr: false }
+);
 
 type ImageBounds = {
   offsetX: number;
@@ -64,9 +66,12 @@ function ThumbImage({ src }: { src: string }) {
       sizes={sized.sizes}
       data-original={src}
       alt=""
-      className="w-full h-full object-cover"
+      width={72}
+      height={72}
+      className="h-full w-full object-cover bg-slate-50"
       loading="lazy"
       decoding="async"
+      fetchPriority="auto"
       onError={(event) => {
         fallbackImageElement(event.currentTarget);
       }}
@@ -94,52 +99,29 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
   const [isHovering, setIsHovering] = useState(false);
   const [lens, setLens] = useState<LensState | null>(null);
   const [imageBounds, setImageBounds] = useState<ImageBounds | null>(null);
-  const [displayImgs, setDisplayImgs] = useState<string[]>([]);
+  const [skipped, setSkipped] = useState<string[]>([]);
+  const [paintedSrc, setPaintedSrc] = useState("");
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const isDesktop = useDesktopHoverZoom();
 
   const resolved = useMemo(() => resolveImageUrls(images).slice(0, 4), [images]);
-  // Show the full list immediately so multi-image PDPs never look like a single photo
-  // while size filtering runs (or if remote probes fail).
-  const imgs = displayImgs.length > 0 ? displayImgs : resolved;
-  const current = imgs[selected] ?? "";
+  const imgs = useMemo(() => {
+    const kept = resolved.filter((url) => !skipped.includes(url));
+    return kept.length > 0 ? kept : resolved;
+  }, [resolved, skipped]);
+  const current = imgs[selected] ?? imgs[0] ?? "";
 
   useEffect(() => {
-    setDisplayImgs([]);
+    setSkipped([]);
     setSelected(0);
-    if (resolved.length === 0) return;
-
-    let cancelled = false;
-    const measured: SizedProductImage[] = [];
-    let remaining = resolved.length;
-
-    const finish = () => {
-      if (cancelled) return;
-      const picked = selectDisplayableProductImages(measured).slice(0, 4);
-      // Keep all resolved frames if probes fail — blank main image is worse than a retry.
-      setDisplayImgs(picked.length > 0 ? picked : resolved);
-    };
-
-    resolved.forEach((url) => {
-      const img = new Image();
-      img.onload = () => {
-        measured.push({ url, width: img.naturalWidth, height: img.naturalHeight });
-        remaining -= 1;
-        if (remaining === 0) finish();
-      };
-      img.onerror = () => {
-        remaining -= 1;
-        if (remaining === 0) finish();
-      };
-      img.src = optimizedImageUrl(url, STOREFRONT_PROBE_WIDTH);
-    });
-
-    return () => {
-      cancelled = true;
-    };
+    setPaintedSrc("");
   }, [resolved]);
+
+  useEffect(() => {
+    if (selected > 0 && selected >= imgs.length) setSelected(0);
+  }, [imgs.length, selected]);
 
   const updateBounds = useCallback(() => {
     const container = containerRef.current;
@@ -223,6 +205,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
   useEffect(() => {
     clearZoom();
     setImageBounds(null);
+    setPaintedSrc("");
   }, [current, clearZoom]);
 
   useEffect(() => {
@@ -276,7 +259,20 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
             sizes={main.sizes}
             data-original={current}
             alt={`${alt} — image ${selected + 1} of ${imgs.length}`}
-            onLoad={() => setImageBounds(updateBounds())}
+            width={1080}
+            height={1080}
+            loading="eager"
+            fetchPriority={selected === 0 ? "high" : "auto"}
+            decoding="async"
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              setPaintedSrc(img.currentSrc || img.src);
+              setImageBounds(updateBounds());
+              const edge = Math.min(img.naturalWidth, img.naturalHeight);
+              if (edge > 0 && edge < TINY_DELIVERED_EDGE_PX && resolved.length - skipped.length > 1) {
+                setSkipped((prev) => (prev.includes(current) ? prev : [...prev, current]));
+              }
+            }}
             onError={(event) => {
               const img = event.currentTarget;
               if (fallbackImageElement(img)) return;
@@ -303,7 +299,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
                 style={{
                   width: ZOOM_PANEL_SIZE,
                   height: ZOOM_PANEL_SIZE,
-                  backgroundImage: `url(${JSON.stringify(main.src)})`,
+                  backgroundImage: paintedSrc ? `url(${JSON.stringify(paintedSrc)})` : undefined,
                   backgroundRepeat: "no-repeat",
                   backgroundSize: `${imageBounds.width * ZOOM_LEVEL}px ${imageBounds.height * ZOOM_LEVEL}px`,
                   backgroundPosition: `${lens.bgX}px ${lens.bgY}px`,
@@ -363,78 +359,19 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
         )}
       </div>
 
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/92 flex flex-col items-center justify-center p-4"
-          onClick={() => setLightbox(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Product image zoom"
-        >
-          <button
-            type="button"
-            aria-label="Close zoom"
-            onClick={() => setLightbox(false)}
-            className="absolute top-4 right-4 text-white/80 hover:text-white text-3xl leading-none z-10"
-          >
-            ×
-          </button>
-
-          {imgs.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="Previous image"
-                onClick={goPrev}
-                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 text-white text-2xl hover:bg-white/25"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                aria-label="Next image"
-                onClick={goNext}
-                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 text-white text-2xl hover:bg-white/25"
-              >
-                ›
-              </button>
-            </>
-          )}
-
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={zoomSrc}
-            data-original={current}
-            alt={alt}
-            className="max-w-full max-h-[85vh] object-contain"
-            onClick={(e) => e.stopPropagation()}
-            onError={(event) => {
-              fallbackImageElement(event.currentTarget);
-            }}
-          />
-
-          {imgs.length > 1 && (
-            <div className="mt-4 flex gap-2 overflow-x-auto max-w-full px-2">
-              {imgs.map((src, i) => (
-                <button
-                  key={`lb-${src}-${i}`}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelected(i);
-                  }}
-                  className={`shrink-0 w-14 h-14 rounded overflow-hidden border-2 ${
-                    i === selected ? "border-white" : "border-white/30 opacity-70"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <ThumbImage src={src} />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {lightbox ? (
+        <ProductImageLightbox
+          images={imgs}
+          selected={selected}
+          alt={alt}
+          zoomSrc={zoomSrc}
+          current={current}
+          onClose={() => setLightbox(false)}
+          onSelect={setSelected}
+          onPrev={goPrev}
+          onNext={goNext}
+        />
+      ) : null}
     </>
   );
 }

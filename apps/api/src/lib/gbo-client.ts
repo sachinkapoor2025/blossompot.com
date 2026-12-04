@@ -191,9 +191,11 @@ export async function gboListCategories(
 
 const GIFTS_CACHE_MS = 120_000;
 const giftsCache = new Map<string, { at: number; gifts: GboGift[] }>();
+const giftsInFlight = new Map<string, Promise<GboGift[]>>();
 
 export function clearGboGiftsCache(): void {
   giftsCache.clear();
+  giftsInFlight.clear();
 }
 
 export async function gboListGifts(
@@ -209,14 +211,24 @@ export async function gboListGifts(
   const cacheKey = gboGiftsCacheKey(`${iso}|${q.toString()}`, sandbox);
   const hit = giftsCache.get(cacheKey);
   if (hit && Date.now() - hit.at < GIFTS_CACHE_MS) return hit.gifts;
+  const pending = giftsInFlight.get(cacheKey);
+  if (pending) return pending;
 
-  const data = await gboFetch(`/gifts/get?${q.toString()}`, { sandbox, config });
-  const gifts = asArray(data)
-    .map((row) => gboGiftSchema.safeParse(row))
-    .filter((r) => r.success)
-    .map((r) => r.data);
-  giftsCache.set(cacheKey, { at: Date.now(), gifts });
-  return gifts;
+  const job = (async () => {
+    const data = await gboFetch(`/gifts/get?${q.toString()}`, { sandbox, config });
+    const gifts = asArray(data)
+      .map((row) => gboGiftSchema.safeParse(row))
+      .filter((r) => r.success)
+      .map((r) => r.data);
+    giftsCache.set(cacheKey, { at: Date.now(), gifts });
+    return gifts;
+  })();
+  giftsInFlight.set(cacheKey, job);
+  try {
+    return await job;
+  } finally {
+    if (giftsInFlight.get(cacheKey) === job) giftsInFlight.delete(cacheKey);
+  }
 }
 
 function coerceGiftPayload(data: unknown): unknown {

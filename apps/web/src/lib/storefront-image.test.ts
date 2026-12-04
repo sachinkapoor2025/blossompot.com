@@ -33,6 +33,12 @@ describe("storefront image optimizer urls", () => {
     assert.equal(optimizedImageUrl("data:image/gif;base64,aaaa", 640), "data:image/gif;base64,aaaa");
   });
 
+  it("leaves unknown remote hosts on the original url", () => {
+    const foreign = "https://cdn.example.com/rose.jpg";
+    assert.equal(optimizedImageUrl(foreign, 640), foreign);
+    assert.equal(listingCardImage(foreign).srcSet, undefined);
+  });
+
   it("offers a smaller candidate for mobile cards and a larger one for the gallery", () => {
     const card = listingCardImage(cdn);
     assert.match(card.srcSet ?? "", / 384w/);

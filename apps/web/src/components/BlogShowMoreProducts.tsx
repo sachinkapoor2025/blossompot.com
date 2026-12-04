@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { applyInlineLinks } from "@/lib/inline-links";
 import {
   loadBlogShowMoreProducts,
@@ -31,16 +31,17 @@ function ShowMoreGrid({ products }: { products: BlogShowMoreProduct[] }) {
           <li key={`${product.categorySlug}-${product.slug}`} className="min-w-0">
             <Link
               href={`/products/${product.slug}`}
+              prefetch={false}
               className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-sm"
             >
               <div className="relative aspect-square w-full overflow-hidden bg-slate-50">
-                <Image
+                <OptimizedPhoto
                   src={product.image}
                   alt={product.name}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition duration-300 group-hover:scale-[1.03]"
-                  loading="lazy"
+                  displayWidth={240}
+                  width={240}
+                  height={240}
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-1 flex-col gap-1 p-3">

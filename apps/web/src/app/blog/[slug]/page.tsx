@@ -7,6 +7,7 @@ import { loadBlogPostWithImage } from "@/lib/blog-images";
 import { listAllBlogPosts } from "@/lib/content/blog-posts";
 import { blogPageInlineLinks } from "@/lib/content/page-inline-links";
 import { applyInlineLinks } from "@/lib/inline-links";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 interface Props {
@@ -70,10 +71,13 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div className="relative w-full aspect-[16/10] max-h-[420px] rounded-xl overflow-hidden mb-8 bg-slate-100">
           {post.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <OptimizedPhoto
               src={post.image}
               alt={post.title}
+              kind="blog-hero"
+              width={960}
+              height={600}
+              priority
               className="h-full w-full object-cover"
             />
           ) : (

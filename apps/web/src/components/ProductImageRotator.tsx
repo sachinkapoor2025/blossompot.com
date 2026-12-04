@@ -3,24 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { resolveImageUrl } from "@/lib/images";
 import { site } from "@/lib/site";
-import {
-  fallbackImageElement,
-  listingCardImage,
-  optimizedImageUrl,
-  STOREFRONT_PROBE_WIDTH,
-} from "@/lib/storefront-image";
-import {
-  selectDisplayableProductImages,
-  type SizedProductImage,
-} from "@blossompot/shared";
+import { fallbackImageElement, listingCardImage } from "@/lib/storefront-image";
 
 const ROTATE_MS = 3000;
 const MAX_FRAMES = 4;
+/** Vendor thumbs stay near 100px. Real catalog photos in this shop are often ~240px. */
+const TINY_DELIVERED_EDGE_PX = 160;
 
 /**
- * Auto-rotates through a product's gallery images on listing cards.
- * Pauses while hovered; only advances when the card is on-screen.
- * Skips tiny vendor thumbnails (e.g. 100×100) once real dimensions are known.
+ * Shows one product photo on a card, then rotates.
+ * The first frame is the only request until the card is on screen and, when
+ * `loadWhenVisible` is set, until the shopper shows intent. The following frame
+ * is requested then — the rest of the gallery stays unloaded.
+ * A delivered bitmap under 160px is a vendor thumbnail (often 100px) and is
+ * skipped. Catalog photos around 240px stay — the optimizer does not upscale,
+ * so their natural size is the source size, not a sharp-photo cutoff of 250px.
  */
 export function ProductImageRotator({
   images,
@@ -50,51 +47,38 @@ export function ProductImageRotator({
     () => [...new Set(images.map(resolveImageUrl).filter(Boolean))].slice(0, MAX_FRAMES),
     [images]
   );
-  const [urls, setUrls] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(!loadWhenVisible);
+  const [visible, setVisible] = useState(false);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const [skipped, setSkipped] = useState<string[]>([]);
   const galleryReady = !loadWhenVisible || galleryEngaged;
+  const holdExtras = loadWhenVisible && !galleryReady;
+
+  const candidates = useMemo(() => {
+    const kept = resolved.filter((url) => !skipped.includes(url));
+    return kept.length > 0 ? kept : resolved;
+  }, [resolved, skipped]);
+
+  const safeIndex = candidates.length === 0 ? 0 : index % candidates.length;
+  const current = candidates[safeIndex] ?? "";
+  const upcoming =
+    !holdExtras && visible && candidates.length > 1
+      ? candidates[(safeIndex + 1) % candidates.length]
+      : "";
+  const frames = current ? (upcoming && upcoming !== current ? [current, upcoming] : [current]) : [];
 
   useEffect(() => {
-    setUrls([]);
     setIndex(0);
-    if (!galleryReady || resolved.length === 0) return;
-
-    let cancelled = false;
-    const measured: SizedProductImage[] = [];
-    let remaining = resolved.length;
-
-    const finish = () => {
-      if (cancelled) return;
-      const picked = selectDisplayableProductImages(measured).slice(0, MAX_FRAMES);
-      // Prefer measured frames; if every probe failed, still show resolved URLs
-      // so cards are not blank while Unsplash/CDN recovers.
-      setUrls(picked.length > 0 ? picked : resolved.slice(0, MAX_FRAMES));
-    };
-
-    resolved.forEach((url) => {
-      const img = new Image();
-      img.onload = () => {
-        measured.push({ url, width: img.naturalWidth, height: img.naturalHeight });
-        remaining -= 1;
-        if (remaining === 0) finish();
-      };
-      img.onerror = () => {
-        remaining -= 1;
-        if (remaining === 0) finish();
-      };
-      img.src = optimizedImageUrl(url, STOREFRONT_PROBE_WIDTH);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [resolved, galleryReady]);
+    setSkipped([]);
+  }, [resolved]);
 
   useEffect(() => {
-    if (!root || typeof IntersectionObserver === "undefined") return;
+    if (!root) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         setVisible(Boolean(entry?.isIntersecting));
@@ -106,24 +90,27 @@ export function ProductImageRotator({
   }, [root]);
 
   useEffect(() => {
-    setIndex(0);
-  }, [urls]);
-
-  useEffect(() => {
-    if (urls.length <= 1 || paused || !visible) return;
+    if (holdExtras || !visible || paused || candidates.length <= 1) return;
 
     let hash = 0;
     for (let i = 0; i < staggerKey.length; i++) hash = (hash + staggerKey.charCodeAt(i) * (i + 1)) % 900;
     const delay = ROTATE_MS + hash;
 
     const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % urls.length);
+      setIndex((i) => (i + 1) % candidates.length);
     }, delay);
     return () => window.clearInterval(id);
-  }, [urls, paused, visible, staggerKey]);
+  }, [holdExtras, visible, paused, candidates.length, staggerKey]);
 
-  const gallery = urls.length > 0 ? urls : resolved;
-  const frames = loadWhenVisible && !galleryReady ? gallery.slice(0, 1) : gallery;
+  function noteDisplayedSize(url: string, width: number, height: number) {
+    const edge = width > 0 && height > 0 ? Math.min(width, height) : 0;
+    if (edge <= 0 || edge >= TINY_DELIVERED_EDGE_PX) return;
+    setSkipped((prev) => {
+      if (prev.includes(url)) return prev;
+      if (prev.length + 1 >= resolved.length) return prev;
+      return [...prev, url];
+    });
+  }
 
   if (resolved.length === 0) {
     return (
@@ -141,30 +128,37 @@ export function ProductImageRotator({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {frames.map((src, i) => {
+      {frames.map((src) => {
         const sized = listingCardImage(src);
+        const lead = priority && src === resolved[0];
+        const active = src === current;
         return (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            key={`${src}-${i}`}
+            key={src}
             src={sized.src}
             srcSet={sized.srcSet}
             sizes={sized.sizes}
             data-original={src}
-            alt={i === 0 ? alt : ""}
-            aria-hidden={i !== index}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out ${
-              i === index ? "opacity-100" : "opacity-0"
+            alt={active ? alt : ""}
+            aria-hidden={!active}
+            className={`absolute inset-0 h-full w-full object-cover object-center bg-slate-50 transition-opacity duration-500 ease-out ${
+              active ? "opacity-100" : "opacity-0"
             }`}
-            loading={priority && i === 0 ? "eager" : "lazy"}
+            loading={lead ? "eager" : "lazy"}
+            fetchPriority={lead ? "high" : active ? "auto" : "low"}
             decoding="async"
             width={640}
             height={640}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              noteDisplayedSize(src, img.naturalWidth, img.naturalHeight);
+            }}
             onError={(event) => {
               const img = event.currentTarget;
               if (fallbackImageElement(img)) return;
-              const next = frames[i + 1];
-              if (next && img.dataset.original !== next) {
+              const next = candidates.find((url) => url !== src);
+              if (next) {
                 const replacement = listingCardImage(next);
                 img.dataset.original = next;
                 img.dataset.fellBack = "";
@@ -177,13 +171,13 @@ export function ProductImageRotator({
           />
         );
       })}
-      {frames.length > 1 && (
+      {!holdExtras && candidates.length > 1 && (
         <div className="absolute bottom-2 left-1/2 z-[1] flex -translate-x-1/2 gap-1" aria-hidden>
-          {urls.map((_, i) => (
+          {candidates.map((url, i) => (
             <span
-              key={i}
+              key={url}
               className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                i === index ? "bg-white" : "bg-white/50"
+                i === safeIndex ? "bg-white" : "bg-white/50"
               }`}
             />
           ))}

@@ -81,6 +81,7 @@ export function MobileNavDrawer({
             <Link
               key={item.href}
               href={navHref(item)}
+              prefetch
               onClick={onClose}
               className={`block rounded-lg px-4 py-3 text-sm font-semibold ${
                 isActive(item.href, "category" in item ? item.category : undefined)

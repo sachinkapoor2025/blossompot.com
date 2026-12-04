@@ -35,7 +35,7 @@ export async function GET() {
   let products: FeedProduct[] = [];
 
   try {
-    const res = await fetch(`${getApiUrl()}/products`, { next: { revalidate: 3600 } });
+    const res = await fetch(`${getApiUrl()}/products`, { cache: "no-store" });
     if (res.ok) {
       const data = (await res.json()) as { products: FeedProduct[] };
       products = data.products ?? [];
@@ -85,7 +85,7 @@ ${items}
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=30",
     },
   });
 }

@@ -98,6 +98,7 @@ export function CitiesMenuPanel({
         </div>
         <Link
           href={menu.allHref}
+          prefetch
           className="block px-4 py-2.5 text-sm font-semibold text-nav hover:bg-blue-50 whitespace-nowrap"
           onClick={() => {
             onClose();
@@ -113,6 +114,7 @@ export function CitiesMenuPanel({
             <Link
               key={c.slug}
               href={cityNavHref(c)}
+              prefetch={false}
               className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-nav whitespace-nowrap"
               onClick={() => {
                 onClose();
@@ -190,6 +192,7 @@ export function MobileCitiesPanel({
       />
       <Link
         href={menu.allHref}
+        prefetch
         onClick={onCloseMenu}
         className="block rounded-lg px-4 py-2.5 text-sm font-semibold text-nav hover:bg-blue-50"
       >
@@ -202,6 +205,7 @@ export function MobileCitiesPanel({
           <Link
             key={c.slug}
             href={cityNavHref(c)}
+            prefetch={false}
             onClick={onCloseMenu}
             className="block rounded-lg px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-nav"
           >

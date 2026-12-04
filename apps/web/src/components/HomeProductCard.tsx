@@ -80,11 +80,11 @@ export function HomeProductCard({
       </p>
       {combo && first && second ? (
         <p className="mt-1 text-xs leading-4 text-slate-600 line-clamp-2">
-          <Link href={`/products/${first.slug}`} className="hover:text-nav hover:underline">
+          <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav hover:underline">
             {first.name}
           </Link>
           <span> and </span>
-          <Link href={`/products/${second.slug}`} className="hover:text-nav hover:underline">
+          <Link href={`/products/${second.slug}`} prefetch={false} className="hover:text-nav hover:underline">
             {second.name}
           </Link>
         </p>
@@ -154,7 +154,7 @@ export function HomeProductCard({
         ) : null}
       </div>
       {product ? (
-        <Link href={`/products/${product.slug}`} className="block flex-1">
+        <Link href={`/products/${product.slug}`} prefetch={false} className="block flex-1">
           {details}
         </Link>
       ) : (

@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
       )}
       <div className="relative aspect-square bg-gradient-to-b from-petal to-white flex items-center justify-center text-slate-400">
         <WishlistButton product={product} />
-        <Link href={`/products/${product.slug}`} className="absolute inset-0 block">
+        <Link href={`/products/${product.slug}`} prefetch={false} className="absolute inset-0 block">
           <ProductImageRotator
             images={product.images ?? []}
             alt={product.name}
@@ -29,7 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
           />
         </Link>
       </div>
-      <Link href={`/products/${product.slug}`} className="block p-4">
+      <Link href={`/products/${product.slug}`} prefetch={false} className="block p-4">
         <p className="font-sans font-semibold leading-5 text-slate-900 group-hover:text-primary line-clamp-2 min-h-[2.5rem] transition-colors">
           {product.name}
         </p>

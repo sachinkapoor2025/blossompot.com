@@ -56,6 +56,7 @@ import {
   type ShippingAddress,
 } from "@blossompot/shared";
 import { resolveImageUrl } from "@/lib/images";
+import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { isListedShoppingCountry, useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
 
 declare global {
@@ -849,11 +850,13 @@ function CheckoutPageInner() {
                     >
                       <div className="flex gap-3 items-start">
                         {unit.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
+                          <OptimizedPhoto
                             src={resolveImageUrl(unit.image)}
                             alt=""
-                            className="w-14 h-14 rounded-md object-cover border border-slate-100 shrink-0"
+                            displayWidth={56}
+                            width={56}
+                            height={56}
+                            className="h-14 w-14 rounded-md object-cover border border-slate-100 shrink-0"
                           />
                         ) : (
                           <div className="w-14 h-14 rounded-md bg-slate-100 shrink-0" />

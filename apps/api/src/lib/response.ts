@@ -44,7 +44,11 @@ export function ok(body: unknown, extraHeaders?: Record<string, string>) {
   return json(200, body, extraHeaders);
 }
 
-/** Cacheable catalog responses (browser / CDN). Keep short so admin edits show up soon. */
+/**
+ * Public cache for responses that do not contain price, stock, shopper location,
+ * or vendor on/off. Product lists and Gift Baskets Overseas gifts stay on `ok`,
+ * whose Cache-Control is no-store.
+ */
 export function okCached(body: unknown, maxAgeSeconds = 30) {
   return ok(body, {
     // Avoid long stale-while-revalidate — it kept listing prices at old values while PDPs were fresh.

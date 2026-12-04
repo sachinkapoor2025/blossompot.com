@@ -11,17 +11,21 @@ import {
   productVisibleForDeliveryCountry,
   annotateStorefrontListing,
   arrangeStorefrontProducts,
+  compareVendorDisplay,
+  defaultCatalogVendor,
   filterAlignedListingGroups,
   dedupeStorefrontProducts,
   isProductStorefrontVisible,
-  defaultCatalogVendor,
   isCatalogVendorSlug,
+  productVendorDisplay,
+  VENDOR_GBO,
   type GboGift,
   type ListingVendorGroup,
   type Product,
   type ShoppingVendorRecord,
   type VendorDisplaySource,
 } from "@blossompot/shared";
+import { cache } from "react";
 import { api } from "./api";
 import {
   bundledHiddenForDisabledVendor,
@@ -49,8 +53,9 @@ function isStorefrontVisible(product: Product): boolean {
 const productMemoryCache = new Map<string, { product: Product; at: number }>();
 
 /**
- * Public catalog only. Cart, checkout, and account calls do not use this.
- * Short enough that a price edit is visible within a minute.
+ * Category names and homepage tile images. Product price, stock, and Gift
+ * Baskets Overseas lists use `revalidate: false` so this server does not keep
+ * a second copy after the API has refreshed them.
  */
 export const CATALOG_REVALIDATE_SECONDS = 45;
 
@@ -70,7 +75,8 @@ function catalogCountry(country?: string | null): string {
 
 async function fetchGboStorefrontProducts(iso: string): Promise<Product[]> {
   const data = await api<{ gifts: GboGift[] }>(`/gbo/gifts?country=${iso}`, {
-    revalidate: CATALOG_REVALIDATE_SECONDS,
+    revalidate: false,
+    attempts: 1,
   });
   return (data.gifts ?? [])
     .filter((gift) => gboGiftNumericId(gift) != null)
@@ -140,7 +146,7 @@ export async function loadProductForCountry(
     try {
       const data = await api<{ gift: GboGift }>(
         `/gbo/gifts/${gboRef.productId}?country=${gboRef.country}`,
-        { revalidate: CATALOG_REVALIDATE_SECONDS }
+        { revalidate: false }
       );
       if (!data.gift) return null;
       const mapped = gboGiftToProduct(gboRef.country, data.gift);
@@ -161,7 +167,7 @@ export async function loadProductForCountry(
       product: Product;
       availability?: { deliverable?: boolean; reason?: string };
     }>(`/products/${encodeURIComponent(decoded)}?${locationQuery.toString()}`, {
-      revalidate: CATALOG_REVALIDATE_SECONDS,
+      revalidate: false,
     });
     if (!isStorefrontVisible(data.product)) return null;
     if (vendorHiddenFromStorefront(data.availability?.reason)) return null;
@@ -214,7 +220,7 @@ export async function loadProduct(slug: string): Promise<Product | null> {
   if (isGboHiddenFromStorefront({ slug: decoded })) return null;
   try {
     const data = await api<{ product: Product }>(`/products/${encodeURIComponent(decoded)}`, {
-      revalidate: CATALOG_REVALIDATE_SECONDS,
+      revalidate: false,
     });
     if (!isStorefrontVisible(data.product)) return null;
     return rememberProduct(data.product);
@@ -225,7 +231,7 @@ export async function loadProduct(slug: string): Promise<Product | null> {
       try {
         const data = await api<{ gift: GboGift }>(
           `/gbo/gifts/${gboRef.productId}?country=${gboRef.country}`,
-          { revalidate: CATALOG_REVALIDATE_SECONDS }
+          { revalidate: false }
         );
         if (data.gift) {
           const mapped = gboGiftToProduct(gboRef.country, data.gift);
@@ -286,6 +292,41 @@ export async function loadProducts(params?: {
  * Callers that still want the previous array should use `loadProducts`.
  */
 const COMPONENT_SLUG_CHUNK = 100;
+const HOME_ROW_LIMIT = 8;
+
+/**
+ * True when a Gift Baskets Overseas catalog download can change the first homepage cards.
+ * Eight products from earlier vendors already fill the row, so the partner list is not read.
+ * A missing vendor registry matches the existing rule that drops partner extras.
+ */
+export function homeRowNeedsGbo(
+  products: readonly Product[],
+  vendors: readonly VendorDisplaySource[],
+  limit = HOME_ROW_LIMIT
+): boolean {
+  if (!isGboStorefrontEnabled()) return false;
+  if (vendors.length === 0) return false;
+  const listed = vendors.find((vendor) => vendor.vendorSlug === VENDOR_GBO);
+  if (listed?.shoppingAvailable === false) return false;
+  const fallback = defaultCatalogVendor(VENDOR_GBO);
+  const gbo: VendorDisplaySource = listed ?? {
+    vendorSlug: VENDOR_GBO,
+    vendorName: fallback.vendorName,
+    displayOrder: fallback.displayOrder,
+    shoppingAvailable: true,
+  };
+  const registry = new Map(vendors.map((vendor) => [vendor.vendorSlug, vendor]));
+  if (!registry.has(VENDOR_GBO)) registry.set(VENDOR_GBO, gbo);
+  let ahead = 0;
+  for (const product of products) {
+    const vendor = productVendorDisplay(product, registry);
+    if (compareVendorDisplay(vendor, gbo) < 0) {
+      ahead += 1;
+      if (ahead >= limit) return false;
+    }
+  }
+  return true;
+}
 
 export async function loadStorefrontCatalog(params?: {
   category?: string;
@@ -327,6 +368,109 @@ export async function loadHomeCategoryProducts(
   country?: string
 ): Promise<CatalogView> {
   return loadMenuCategory(categorySlug, country, presentHomeCategoryRow, { homepageRow: true });
+}
+
+const HOMEPAGE_SECTION_SLUGS = ["flowers", "flower-bouquets", "cakes", "gift-hampers"] as const;
+
+type HomepageSectionBody = {
+  ok?: boolean;
+  products?: Product[];
+  listingGroups?: ListingVendorGroup[];
+  listingVendors?: VendorDisplaySource[];
+};
+
+type HomepageSectionDraft = {
+  view: CatalogView;
+  products: Product[];
+  groups?: ListingVendorGroup[];
+  vendors: VendorDisplaySource[];
+  needsPartner: boolean;
+};
+
+function presentHomepageSection(
+  products: Product[],
+  groups: ListingVendorGroup[] | undefined,
+  extras: Product[],
+  vendors: VendorDisplaySource[],
+  apiProductCount: number,
+  country: string
+): CatalogView {
+  const arranged = arrangeStorefrontProducts(products, groups, extras, vendors);
+  const visible = dedupeStorefrontProducts(
+    filterLiveForCountry(arranged, catalogCountry(country)).filter(isStorefrontVisible)
+  );
+  return presentHomeCategoryRow({ ok: true, apiProductCount, products: visible });
+}
+
+/**
+ * One products request for every homepage row. Gift hampers reuses the flower,
+ * bouquet, and cake partitions already read for their own rows.
+ * Partner catalogs are not downloaded here, so a section that does not need
+ * Gift Baskets Overseas can render while another section is still waiting.
+ */
+const loadHomepageDrafts = cache(async (
+  country: string
+): Promise<Record<string, HomepageSectionDraft> | null> => {
+  try {
+    const postalCode = await getStorefrontDeliveryPostal();
+    const query = new URLSearchParams({ country: catalogCountry(country) });
+    if (postalCode) query.set("postalCode", postalCode);
+    const data = await api<{ sections?: Record<string, HomepageSectionBody> }>(
+      `/products/homepage-rows?${query.toString()}`,
+      { revalidate: false }
+    );
+    const sections = data.sections ?? {};
+    const drafts: Record<string, HomepageSectionDraft> = {};
+    for (const slug of HOMEPAGE_SECTION_SLUGS) {
+      const body = sections[slug];
+      if (!body || body.ok === false || !Array.isArray(body.products)) {
+        drafts[slug] = { view: { state: "error", products: [] }, products: [], vendors: [], needsPartner: false };
+        continue;
+      }
+      const vendors = body.listingVendors ?? [];
+      if (vendors.length) rememberStorefrontShoppingVendors(shoppingRecords(vendors));
+      const needsPartner = homeRowNeedsGbo(body.products, vendors);
+      drafts[slug] = {
+        view: needsPartner
+          ? { state: "empty", products: [] }
+          : presentHomepageSection(body.products, body.listingGroups, [], vendors, body.products.length, country),
+        products: body.products,
+        groups: body.listingGroups,
+        vendors,
+        needsPartner,
+      };
+    }
+    return drafts;
+  } catch {
+    return null;
+  }
+});
+
+/** Homepage row from the shared request, with the partner catalog only when it can change the cards. */
+export async function loadHomepageSections(
+  country: string,
+  slug: string
+): Promise<CatalogView | null> {
+  const drafts = await loadHomepageDrafts(country);
+  const draft = drafts?.[slug];
+  if (!drafts) return null;
+  if (!draft || draft.view.state === "error") return draft?.view ?? { state: "error", products: [] };
+  if (!draft.needsPartner) return draft.view;
+  const partner = await loadGboStorefrontProducts(country).catch(() => [] as Product[]);
+  const seen = new Set(draft.products.map((product) => product.slug));
+  const extras = withoutDisabledVendors(
+    partner.filter((product) => productInStorefrontCategory(product, slug)),
+    catalogCountry(country),
+    draft.vendors
+  ).filter((product) => !seen.has(product.slug));
+  return presentHomepageSection(
+    draft.products,
+    draft.groups,
+    extras,
+    draft.vendors,
+    draft.products.length,
+    country
+  );
 }
 
 /** Category page. A successful empty API list is not filled from bundled JSON. */
@@ -426,38 +570,56 @@ async function readStorefrontCatalog(params?: {
   });
 
   const catalog = { failed: false };
-  const [dbResult, gboResult] = await Promise.all([
-    api<{ products: Product[]; listingGroups?: ListingVendorGroup[]; listingVendors?: VendorDisplaySource[] }>(
-      `/products${qs}`,
-      {
-        revalidate: CATALOG_REVALIDATE_SECONDS,
-        headers: {
-          "x-blossompot-listing-groups": "1",
-          ...(params?.listingView === "card" ? { "x-blossompot-listing-view": "card" } : {}),
-          ...(params?.homepageRow ? { "x-blossompot-home-row": "1" } : {}),
-          ...(params?.relatedLimit ? { "x-blossompot-related-limit": String(params.relatedLimit) } : {}),
-          ...(params?.relatedExclude ? { "x-blossompot-related-exclude": params.relatedExclude } : {}),
-        },
-      }
-    )
-      .then((data) => {
-        if (!data || !Array.isArray(data.products)) {
-          catalog.failed = true;
-          return null;
-        }
-        const aligned = filterAlignedListingGroups(data.products, data.listingGroups, isStorefrontVisible);
-        return {
-          products: rememberProducts(aligned.products),
-          listingGroups: aligned.groups,
-          listingVendors: data.listingVendors ?? [],
-        };
-      })
-      .catch(() => {
+  const productsRequest = api<{
+    products: Product[];
+    listingGroups?: ListingVendorGroup[];
+    listingVendors?: VendorDisplaySource[];
+  }>(`/products${qs}`, {
+    revalidate: false,
+    headers: {
+      "x-blossompot-listing-groups": "1",
+      ...(params?.listingView === "card" ? { "x-blossompot-listing-view": "card" } : {}),
+      ...(params?.homepageRow ? { "x-blossompot-home-row": "1" } : {}),
+      ...(params?.homepageRow && !params?.relatedLimit
+        ? { "x-blossompot-home-limit": String(HOME_ROW_LIMIT) }
+        : {}),
+      ...(params?.relatedLimit ? { "x-blossompot-related-limit": String(params.relatedLimit) } : {}),
+      ...(params?.relatedExclude ? { "x-blossompot-related-exclude": params.relatedExclude } : {}),
+    },
+  })
+    .then((data) => {
+      if (!data || !Array.isArray(data.products)) {
         catalog.failed = true;
         return null;
-      }),
-    loadGboStorefrontProducts(country).catch(() => [] as Product[]),
-  ]);
+      }
+      const aligned = filterAlignedListingGroups(data.products, data.listingGroups, isStorefrontVisible);
+      return {
+        products: rememberProducts(aligned.products),
+        listingGroups: aligned.groups,
+        listingVendors: data.listingVendors ?? [],
+      };
+    })
+    .catch(() => {
+      catalog.failed = true;
+      return null;
+    });
+
+  const homepageRow = Boolean(params?.homepageRow && !params?.relatedLimit);
+  const [dbResult, gboResult] = homepageRow
+    ? await (async () => {
+        const local = await productsRequest;
+        const needsPartner =
+          local != null &&
+          homeRowNeedsGbo(local.products, local.listingVendors, HOME_ROW_LIMIT);
+        const partner = needsPartner
+          ? await loadGboStorefrontProducts(country).catch(() => [] as Product[])
+          : [];
+        return [local, partner] as const;
+      })()
+    : await Promise.all([
+        productsRequest,
+        loadGboStorefrontProducts(country).catch(() => [] as Product[]),
+      ]);
 
   let extra = gboResult;
   if (params?.slugs) {

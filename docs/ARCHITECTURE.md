@@ -102,7 +102,8 @@ When admin (or Orange County vendor tracking) changes order status (accepted, pr
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| GET | `/products` | List/search products. Optional `country` + `postalCode` filters to vendors that can fulfill that location. Omit for full catalog (SEO). Homepage rows send `x-blossompot-home-row: 1` with a category and no search: the API reads only that primary partition and does not write bundled catalog rows. Category pages omit the header and still merge every other partition. |
+| GET | `/products` | List/search products. Optional `country` + `postalCode` filters to vendors that can fulfill that location. Omit for full catalog (SEO). Homepage rows send `x-blossompot-home-row: 1` with a category and no search: the API reads only that primary partition and does not write bundled catalog rows. `x-blossompot-home-limit` stops that row after the same filters once enough cards remain. Category pages omit both headers and still merge every other partition. |
+| GET | `/products/homepage-rows` | Four homepage sections in one request (`flowers`, `flower-bouquets`, `cakes`, `gift-hampers`). Same selection rules as four homepage `/products` calls. Each partition is queried once. |
 | GET | `/combos` | Published combo records (`slug`, `name`, `productSlugs`). Does not store or return a combo price. |
 | GET | `/products/{slug}` | Product detail. Optional `country` + `postalCode` adds `availability`. |
 | GET/POST | `/location/check-serviceability` | Guest: country + postal → serviceable vendors |
@@ -210,7 +211,8 @@ When admin (or Orange County vendor tracking) changes order status (accepted, pr
 ### Scale notes (catalog / concurrency)
 
 - DynamoDB stays on-demand (scales with traffic; no always-on fee).
-- Catalog: categories via GSI1 (no Scan); short in-memory + `Cache-Control` on public GETs.
+- Catalog: categories via GSI1 (no Scan). Category names use a 30-second public cache. Product lists, homepage rows, product detail, and Gift Baskets Overseas gifts stay `Cache-Control: no-store` because they carry price, stock, location, and vendor availability. Identical in-flight reads share one Lambda execution. The Lambda partition cache is 60 seconds and refreshes price and stock after 2 seconds. Category pages return the full filtered list; the storefront shows 24 products per browser page. DynamoDB `Limit` is not used on those queries because publication, vendor, country, and menu-fit filters run after the partition read. Cross-listed matches are loaded with `BatchGetItem`. A related-product request does not re-read commerce fields when that partition was just loaded.
+- Storefront HTML for `/`, category pages, and product pages stays dynamic (`force-dynamic`, `revalidate = 0`, `Cache-Control: no-store`). The document includes the shopper's delivery country, prices, and stock, so it is not a shared CDN document. Amplify serves that HTML. The CloudFront distribution in this stack fronts the upload bucket only. The homepage starts its catalog read from the country hint while the enabled-country check finishes. Product metadata and the product page share one product read per request.
 - Events: `page_view` rollups sampled to protect hot partitions.
 - Cart: parallel Gets + single Put.
 - Optional later: Lambda provisioned concurrency if cold-start p95 must drop (adds fixed monthly cost).

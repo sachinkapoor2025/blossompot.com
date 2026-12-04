@@ -5,23 +5,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import {
-  type AuthUser,
-  type RegisterResult,
-  type ForgotPasswordDelivery,
-  loadStoredAuth,
-  restoreSession,
-  login as cognitoLogin,
-  logout as cognitoLogout,
-  register as cognitoRegister,
-  confirmSignUp as cognitoConfirmSignUp,
-  resendConfirmationCode as cognitoResendCode,
-  forgotPassword as cognitoForgotPassword,
-  confirmForgotPassword as cognitoConfirmForgotPassword,
-} from "./cognito";
+import type { AuthUser, ForgotPasswordDelivery, RegisterResult } from "./cognito";
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -41,29 +29,42 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/** Cognito stays out of the first-load bundle. Session restore starts after mount. */
+function loadCognito() {
+  return import("./cognito");
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const sessionEpoch = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
-    void restoreSession()
-      .then((next) => {
-        if (!cancelled) setUser(next ?? loadStoredAuth());
-      })
-      .catch(() => {
-        if (!cancelled) {
-          cognitoLogout();
-          setUser(null);
+    const epoch = sessionEpoch.current;
+    void loadCognito()
+      .then(async (cognito) => {
+        try {
+          const next = await cognito.restoreSession();
+          if (!cancelled && sessionEpoch.current === epoch) setUser(next ?? cognito.loadStoredAuth());
+        } catch {
+          if (!cancelled && sessionEpoch.current === epoch) {
+            cognito.logout();
+            setUser(null);
+          }
+        } finally {
+          if (!cancelled) setLoading(false);
         }
       })
-      .finally(() => {
+      .catch(() => {
         if (!cancelled) setLoading(false);
       });
 
     const onFocus = () => {
-      void restoreSession().then((next) => {
-        if (!cancelled) setUser(next);
+      const focusEpoch = sessionEpoch.current;
+      void loadCognito().then(async (cognito) => {
+        const next = await cognito.restoreSession();
+        if (!cancelled && sessionEpoch.current === focusEpoch) setUser(next);
       });
     };
     window.addEventListener("focus", onFocus);
@@ -76,37 +77,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    const authUser = await cognitoLogin(email, password);
+    const cognito = await loadCognito();
+    const authUser = await cognito.login(email, password);
+    sessionEpoch.current += 1;
     setUser(authUser);
     return authUser;
   }, []);
 
   const register = useCallback(async (email: string, password: string, name?: string) => {
-    return cognitoRegister(email, password, name);
+    const cognito = await loadCognito();
+    return cognito.register(email, password, name);
   }, []);
 
   const confirmSignUp = useCallback(async (email: string, code: string) => {
-    await cognitoConfirmSignUp(email, code);
+    const cognito = await loadCognito();
+    await cognito.confirmSignUp(email, code);
   }, []);
 
   const resendConfirmationCode = useCallback(async (email: string) => {
-    await cognitoResendCode(email);
+    const cognito = await loadCognito();
+    await cognito.resendConfirmationCode(email);
   }, []);
 
   const forgotPassword = useCallback(async (email: string) => {
-    return cognitoForgotPassword(email);
+    const cognito = await loadCognito();
+    return cognito.forgotPassword(email);
   }, []);
 
-  const confirmForgotPassword = useCallback(
-    async (email: string, code: string, newPassword: string) => {
-      await cognitoConfirmForgotPassword(email, code, newPassword);
-    },
-    []
-  );
+  const confirmForgotPassword = useCallback(async (email: string, code: string, newPassword: string) => {
+    const cognito = await loadCognito();
+    await cognito.confirmForgotPassword(email, code, newPassword);
+  }, []);
 
   const logout = useCallback(() => {
-    cognitoLogout();
+    const epoch = ++sessionEpoch.current;
     setUser(null);
+    void loadCognito().then((cognito) => {
+      cognito.logout();
+      if (sessionEpoch.current === epoch) setUser(null);
+    });
   }, []);
 
   return (

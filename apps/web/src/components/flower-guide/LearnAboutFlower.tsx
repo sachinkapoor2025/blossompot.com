@@ -1,7 +1,10 @@
 import Link from "next/link";
-import type { FlowerGuide } from "@/lib/content/flower-guide";
 
-export function LearnAboutFlower({ guide }: { guide: FlowerGuide }) {
+export function LearnAboutFlower({
+  guide,
+}: {
+  guide: { name: string; slug: string; glance: string };
+}) {
   return (
     <aside className="mb-5 rounded-2xl border border-primary/15 bg-petal p-4">
       <p className="text-xs uppercase tracking-wide text-nav font-semibold">Learn about this flower</p>
