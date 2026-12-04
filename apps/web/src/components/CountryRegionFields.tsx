@@ -1,14 +1,42 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { ShippingAddress } from "@blossompot/shared";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
 import {
+  AE_EMIRATES,
+  AU_STATES,
+  CA_PROVINCES,
+  US_STATES,
   postalFieldLabel,
   postalInputMode,
   postalPlaceholder,
   regionFieldLabel,
   regionOptionsForCountry,
 } from "@/lib/checkout-regions";
+
+const REGION_OPTION_ELEMENTS: Record<string, ReactNode> = {
+  US: US_STATES.map((region) => (
+    <option key={region.code} value={region.code}>
+      {region.name}
+    </option>
+  )),
+  CA: CA_PROVINCES.map((region) => (
+    <option key={region.code} value={region.code}>
+      {region.name}
+    </option>
+  )),
+  AU: AU_STATES.map((region) => (
+    <option key={region.code} value={region.code}>
+      {region.name}
+    </option>
+  )),
+  AE: AE_EMIRATES.map((region) => (
+    <option key={region.code} value={region.code}>
+      {region.name}
+    </option>
+  )),
+};
 
 export function CountryRegionFields({
   countryIso,
@@ -36,11 +64,12 @@ export function CountryRegionFields({
             className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent bg-white"
           >
             <option value="">Select {regionLabel.toLowerCase()}</option>
-            {regions.map((s) => (
-              <option key={s.code} value={s.code}>
-                {s.name}
-              </option>
-            ))}
+            {REGION_OPTION_ELEMENTS[countryIso.trim().toUpperCase()] ??
+              regions.map((s) => (
+                <option key={s.code} value={s.code}>
+                  {s.name}
+                </option>
+              ))}
           </select>
         ) : (
           <input

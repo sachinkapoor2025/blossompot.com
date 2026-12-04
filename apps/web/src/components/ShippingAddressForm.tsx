@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { currencyForCountryCode, SHOPPING_COUNTRY_ISO, SHOPPING_COUNTRY_UNAVAILABLE_MESSAGE, type ShippingAddress } from "@blossompot/shared";
 import { isListedShoppingCountry } from "@/lib/gbo-delivery-countries";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
@@ -56,16 +56,33 @@ export function ShippingAddressForm({
   saveForLater,
   onSaveForLaterChange,
 }: Props) {
+  const [draft, setDraft] = useState(value);
+  const lastSent = useRef(value);
   const [saved, setSaved] = useState<SavedShippingAddress[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [phoneCountry, setPhoneCountry] = useState("");
   const [phoneLocal, setPhoneLocal] = useState("");
   const { countries } = useGboDeliveryCountries();
+  const countryOptions = useMemo(
+    () =>
+      countries.map((country) => (
+        <option key={country.countryCode} value={country.countryCode}>
+          {country.countryName}
+        </option>
+      )),
+    [countries]
+  );
   const [addressNotice, setAddressNotice] = useState("");
   const [giftMessages, setGiftMessages] = useState<string[]>([]);
   const [messageChoice, setMessageChoice] = useState<GiftMessageChoice>("unset");
   const messageChoiceLocked = useRef(false);
   const { setDisplayCurrency } = useCurrency();
+
+  useEffect(() => {
+    if (value === lastSent.current) return;
+    lastSent.current = value;
+    setDraft(value);
+  }, [value]);
 
   useEffect(() => {
     const messages = loadCheckoutGiftMessages();
@@ -74,8 +91,8 @@ export function ShippingAddressForm({
 
   useEffect(() => {
     if (messageChoiceLocked.current || giftMessages.length === 0) return;
-    setMessageChoice(giftMessageChoice(value.senderMessage ?? "", giftMessages));
-  }, [giftMessages, value.senderMessage]);
+    setMessageChoice(giftMessageChoice(draft.senderMessage ?? "", giftMessages));
+  }, [giftMessages, draft.senderMessage]);
 
   useEffect(() => {
     const addresses = loadSavedAddresses();
@@ -84,7 +101,7 @@ export function ShippingAddressForm({
 
   // Resync country/local boxes when phone is set from a saved address / prefills.
   useEffect(() => {
-    const incoming = value.phone ?? "";
+    const incoming = draft.phone ?? "";
     const current = buildPhoneValue(phoneCountry, phoneLocal);
     if (!incoming && !phoneLocal) {
       if (phoneCountry) setPhoneCountry("");
@@ -95,19 +112,19 @@ export function ShippingAddressForm({
     setPhoneCountry(parts.iso);
     setPhoneLocal(parts.local);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to external phone changes
-  }, [value.phone]);
+  }, [draft.phone]);
 
   useEffect(() => {
-    if (!saved.length || !value.line1) return;
+    if (!saved.length || !draft.line1) return;
     const match = saved.find(
       (a) =>
-        a.line1 === value.line1 &&
-        a.city === value.city &&
-        a.postalCode === value.postalCode &&
-        a.name === value.name
+        a.line1 === draft.line1 &&
+        a.city === draft.city &&
+        a.postalCode === draft.postalCode &&
+        a.name === draft.name
     );
     if (match) setSelectedId(match.id);
-  }, [saved, value.line1, value.city, value.postalCode, value.name]);
+  }, [saved, draft.line1, draft.city, draft.postalCode, draft.name]);
 
   const chooseGiftMessage = (index: number) => {
     messageChoiceLocked.current = true;
@@ -117,7 +134,7 @@ export function ShippingAddressForm({
 
   const chooseCustomGiftMessage = () => {
     messageChoiceLocked.current = true;
-    const current = value.senderMessage ?? "";
+    const current = draft.senderMessage ?? "";
     const matchesSuggestion =
       typeof messageChoice === "number"
         ? current === giftMessages[messageChoice]
@@ -126,8 +143,14 @@ export function ShippingAddressForm({
     if (matchesSuggestion) update("senderMessage", "");
   };
 
+  const emit = (next: ShippingAddress) => {
+    lastSent.current = next;
+    setDraft(next);
+    onChange(next);
+  };
+
   const update = (field: keyof ShippingAddress, fieldValue: string) => {
-    onChange({ ...value, [field]: fieldValue });
+    emit({ ...draft, [field]: fieldValue });
     if (onFieldLeadCapture && (field === "name" || field === "email" || field === "phone")) {
       onFieldLeadCapture(field, fieldValue);
     }
@@ -137,15 +160,15 @@ export function ShippingAddressForm({
     const next = iso.trim().toUpperCase();
     if (!isListedShoppingCountry(next, countries)) return;
     const regions = regionOptionsForCountry(next);
-    const nextState = regions?.some((r) => r.code === value.state) ? value.state : "";
+    const nextState = regions?.some((r) => r.code === draft.state) ? draft.state : "";
     const nextPhone = buildPhoneValue(next, phoneLocal);
     setPhoneCountry(next);
     setAddressNotice("");
-    onChange({
-      ...value,
+    emit({
+      ...draft,
       country: next,
       state: nextState,
-      postalCode: isListedShoppingCountry(value.country, countries) ? value.postalCode : "",
+      postalCode: isListedShoppingCountry(draft.country, countries) ? draft.postalCode : "",
       phone: nextPhone,
     });
     if (next === SHOPPING_COUNTRY_ISO) setDisplayCurrency(currencyForCountryCode(next));
@@ -159,7 +182,7 @@ export function ShippingAddressForm({
     }
     setAddressNotice("");
     setSelectedId(address.id);
-    onChange({
+    emit({
       name: address.name,
       line1: address.line1,
       line2: address.line2,
@@ -170,20 +193,20 @@ export function ShippingAddressForm({
       phone: address.phone,
       email: address.email,
       // Keep sister/sender details across address picks
-      senderName: value.senderName || address.senderName,
-      senderMessage: value.senderMessage || address.senderMessage,
+      senderName: draft.senderName || address.senderName,
+      senderMessage: draft.senderMessage || address.senderMessage,
     });
   };
 
   const startNewAddress = () => {
     setSelectedId(null);
     setAddressNotice("");
-    onChange({
+    emit({
       ...emptyShippingAddress(),
-      email: value.email,
-      phone: value.phone,
-      senderName: value.senderName,
-      senderMessage: value.senderMessage,
+      email: draft.email,
+      phone: draft.phone,
+      senderName: draft.senderName,
+      senderMessage: draft.senderMessage,
     });
   };
 
@@ -193,12 +216,12 @@ export function ShippingAddressForm({
     setSaved(next);
     if (selectedId === id) {
       setSelectedId(null);
-      onChange(emptyShippingAddress());
+      emit(emptyShippingAddress());
     }
   };
 
   const handleSaveCurrent = () => {
-    const entry = saveShippingAddress(value);
+    const entry = saveShippingAddress(draft);
     setSaved(loadSavedAddresses());
     setSelectedId(entry.id);
   };
@@ -272,16 +295,16 @@ export function ShippingAddressForm({
       )}
 
       <div className="space-y-4 pt-1">
-        {saved.length > 0 && selectedId === null && value.line1 && (
+        {saved.length > 0 && selectedId === null && draft.line1 && (
           <p className="text-sm font-medium text-slate-700">Delivery address</p>
         )}
-        {saved.length > 0 && selectedId === null && !value.line1 && (
+        {saved.length > 0 && selectedId === null && !draft.line1 && (
           <p className="text-sm text-slate-500">Select a saved address or enter a new one below.</p>
         )}
 
         <LeadCaptureInput
             label="Sender name (your name)"
-            value={value.senderName ?? ""}
+            value={draft.senderName ?? ""}
             onChange={(e) => update("senderName", e.target.value)}
             placeholder="So the recipient knows who sent this gift"
             required
@@ -325,7 +348,7 @@ export function ShippingAddressForm({
             {messageChoice !== "unset" ? (
               <div>
                 <textarea
-                  value={value.senderMessage ?? ""}
+                  value={draft.senderMessage ?? ""}
                   onChange={(e) => update("senderMessage", e.target.value)}
                   required
                   rows={4}
@@ -335,7 +358,7 @@ export function ShippingAddressForm({
                   className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent text-sm leading-relaxed"
                 />
                 <p className="text-xs text-slate-500 mt-1">
-                  Printed on the shipping label · {(value.senderMessage ?? "").length}/500
+                  Printed on the shipping label · {(draft.senderMessage ?? "").length}/500
                 </p>
               </div>
             ) : (
@@ -344,7 +367,7 @@ export function ShippingAddressForm({
           </fieldset>
           <LeadCaptureInput
             label="Recipient name"
-            value={value.name}
+            value={draft.name}
             onChange={(e) => update("name", e.target.value)}
             placeholder="Recipient's Name"
             required
@@ -353,7 +376,7 @@ export function ShippingAddressForm({
           <LeadCaptureInput
             label="Email"
             type="email"
-            value={value.email}
+            value={draft.email}
             onChange={(e) => update("email", e.target.value)}
             required
             autoComplete="email"
@@ -384,7 +407,7 @@ export function ShippingAddressForm({
           </div>
           <LeadCaptureInput
             label="Street address"
-            value={value.line1}
+            value={draft.line1}
             onChange={(e) => update("line1", e.target.value)}
             placeholder="House number and street"
             required
@@ -392,14 +415,14 @@ export function ShippingAddressForm({
           />
           <LeadCaptureInput
             label="Apartment, suite, etc. (optional)"
-            value={value.line2 ?? ""}
+            value={draft.line2 ?? ""}
             onChange={(e) => update("line2", e.target.value)}
             autoComplete="address-line2"
           />
           <div className="grid sm:grid-cols-2 gap-4">
             <LeadCaptureInput
               label="City"
-              value={value.city}
+              value={draft.city}
               onChange={(e) => update("city", e.target.value)}
               required
               autoComplete="address-level2"
@@ -407,23 +430,19 @@ export function ShippingAddressForm({
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Country</label>
               <select
-                value={isListedShoppingCountry(value.country, countries) ? value.country : ""}
+                value={isListedShoppingCountry(draft.country, countries) ? draft.country : ""}
                 onChange={(e) => changeCountry(e.target.value)}
                 required
                 autoComplete="country"
                 aria-label="Country"
                 className="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-accent"
               >
-                {!isListedShoppingCountry(value.country, countries) ? (
+                {!isListedShoppingCountry(draft.country, countries) ? (
                   <option value="">Select a delivery country</option>
                 ) : null}
-                {countries.map((c) => (
-                  <option key={c.countryCode} value={c.countryCode}>
-                    {c.countryName}
-                  </option>
-                ))}
+                {countryOptions}
               </select>
-              {addressNotice || !isListedShoppingCountry(value.country, countries) ? (
+              {addressNotice || !isListedShoppingCountry(draft.country, countries) ? (
                 <p className="mt-1 text-sm text-red-600">
                   {addressNotice || SHOPPING_COUNTRY_UNAVAILABLE_MESSAGE}
                 </p>
@@ -431,9 +450,9 @@ export function ShippingAddressForm({
             </div>
           </div>
           <CountryRegionFields
-            countryIso={value.country}
-            value={value}
-            onChange={({ state, postalCode }) => onChange({ ...value, state, postalCode })}
+            countryIso={draft.country}
+            value={draft}
+            onChange={({ state, postalCode }) => emit({ ...draft, state, postalCode })}
           />
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
