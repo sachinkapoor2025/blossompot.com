@@ -106,7 +106,6 @@ export function HomeProductCard({
       className="border border-slate-200 rounded-xl overflow-hidden bg-white hover:shadow-md transition-shadow relative flex h-full flex-col"
       onMouseEnter={() => setGalleryEngaged(true)}
       onFocusCapture={() => setGalleryEngaged(true)}
-      onPointerDown={() => setGalleryEngaged(true)}
     >
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-slate-50">
         {/* Badges stacked top-left; wishlist alone top-right — no overlap on mobile */}

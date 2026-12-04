@@ -43,7 +43,8 @@ describe("listing gallery probes", () => {
     assert.doesNotMatch(gallery, /STOREFRONT_PROBE_WIDTH/);
     assert.match(gallery, /fetchPriority=\{selected === 0 \? "high" : "auto"\}/);
     assert.doesNotMatch(rotator, /setSeen\(true\)/);
-    assert.match(card, /onPointerDown=\{\(\) => setGalleryEngaged\(true\)\}/);
+    assert.doesNotMatch(card, /onPointerDown/);
+    assert.match(card, /onMouseEnter=\{\(\) => setGalleryEngaged\(true\)\}/);
     assert.match(card, /galleryEngaged=\{galleryEngaged\}/);
     assert.match(card, /prefetch=\{false\}/);
   });
