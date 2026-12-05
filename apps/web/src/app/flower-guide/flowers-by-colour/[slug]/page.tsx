@@ -36,7 +36,6 @@ export default async function ColourPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Flower Colours", path: "/flower-guide/flowers-by-colour" },
           { name: page.name, path: `/flower-guide/flowers-by-colour/${page.slug}` },
         ])}
@@ -45,7 +44,6 @@ export default async function ColourPage({ params }: Props) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flower Colours", href: "/flower-guide/flowers-by-colour" },
             { label: page.name },
           ]}

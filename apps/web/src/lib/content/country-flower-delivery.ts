@@ -388,7 +388,6 @@ const PAGES: Record<CountryFlowerDeliverySlug, CountryFlowerDeliveryContent> = {
     relatedHubs: [
       { label: "Australia hub", href: "/locations/australia" },
       { label: "Shop flowers", href: categoryHref("flowers") },
-      { label: "Flower guide", href: "/flower-guide" },
       { label: "Shipping", href: "/shipping" },
     ],
     locale: "en-AU",
@@ -468,7 +467,6 @@ const PAGES: Record<CountryFlowerDeliverySlug, CountryFlowerDeliveryContent> = {
     ],
     relatedHubs: [
       { label: "Shop flowers", href: categoryHref("flowers") },
-      { label: "Flower guide", href: "/flower-guide" },
       { label: "Shipping", href: "/shipping" },
       { label: "Contact us", href: "/contact" },
     ],

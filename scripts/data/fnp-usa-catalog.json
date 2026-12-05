@@ -1350,28 +1350,7 @@
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
-    {
-      "slug": "sparkling-rose-luxury-gift-box",
-      "name": "Sparkling Rose Luxury Gift Box",
-      "description": "Send Sparkling Rose Luxury Gift Box across the USA with BlossomPot.",
-      "price": 73.49,
-      "currency": "USD",
-      "categorySlug": "flower-bouquets",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260928162707/sparkling-rose-luxury-gift-box.jpg"
-      ],
-      "sku": "sparkling-rose-luxury-gift-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/sparkling-rose-luxury-gift-box",
-      "seoTitle": "Sparkling Rose Luxury Gift Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Sparkling Rose Luxury Gift Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
+    
     {
       "slug": "ferrero-rocher-and-chocolate-cake",
       "name": "Ferrero Rocher And Chocolate Cake",
@@ -1592,28 +1571,7 @@
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
-    {
-      "slug": "mathura-peda-n-milk-cake-box",
-      "name": "Mathura Peda N Milk Cake Box",
-      "description": "Send Mathura Peda N Milk Cake Box across the USA with BlossomPot.",
-      "price": 63.99,
-      "currency": "USD",
-      "categorySlug": "cakes",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170900/mathura-peda-n-milk-cake-box.jpg"
-      ],
-      "sku": "mathura-peda-n-milk-cake-box",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/mathura-peda-n-milk-cake-box",
-      "seoTitle": "Mathura Peda N Milk Cake Box | USA Delivery | BlossomPot",
-      "seoDescription": "Order Mathura Peda N Milk Cake Box for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
+    
     {
       "slug": "kaju-sweets-duo",
       "name": "Kaju Sweets Duo",
@@ -11399,28 +11357,7 @@
       "createdAt": "2026-10-06T00:00:00.000Z",
       "updatedAt": "2026-10-06T00:00:00.000Z"
     },
-    {
-      "slug": "floral-diyas-with-greeting-card-and-almonds",
-      "name": "Floral Diyas With Greeting Card And Almonds",
-      "description": "Send Floral Diyas With Greeting Card And Almonds across the USA with BlossomPot.",
-      "price": 41.99,
-      "currency": "USD",
-      "categorySlug": "flowers",
-      "images": [
-        "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170927/floral-diyas-with-greeting-card-and-almonds.jpg"
-      ],
-      "sku": "floral-diyas-with-greeting-card-and-almonds",
-      "inventory": 50,
-      "tags": [
-        "fnp-usa-import"
-      ],
-      "published": true,
-      "sourceUrl": "https://www.fnp.com/usa/gift/floral-diyas-with-greeting-card-and-almonds",
-      "seoTitle": "Floral Diyas With Greeting Card And Almonds | USA Delivery | BlossomPot",
-      "seoDescription": "Order Floral Diyas With Greeting Card And Almonds for USA delivery. Price and product details match the FNP USA product list.",
-      "createdAt": "2026-10-06T00:00:00.000Z",
-      "updatedAt": "2026-10-06T00:00:00.000Z"
-    },
+    
     {
       "slug": "anniversary-delectable-carrot-cake",
       "name": "Anniversary Delectable Carrot Cake",

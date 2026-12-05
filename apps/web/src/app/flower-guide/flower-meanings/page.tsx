@@ -21,7 +21,6 @@ export default function MeaningsPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Flower Meanings", path: "/flower-guide/flower-meanings" },
         ])}
       />
@@ -29,7 +28,6 @@ export default function MeaningsPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flower Meanings" },
           ]}
         />

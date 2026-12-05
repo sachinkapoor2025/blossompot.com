@@ -91,7 +91,6 @@ export default async function FlowerGuidePage({ params }: Props) {
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Flower Guide", path: "/flower-guide" },
             { name: "Flowers A–Z", path: "/flower-guide/flowers-a-z" },
             { name: guide.name, path },
           ]),
@@ -141,7 +140,6 @@ export default async function FlowerGuidePage({ params }: Props) {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: "Flower Guide", href: "/flower-guide" },
               { label: "Flowers A–Z", href: "/flower-guide/flowers-a-z" },
               { label: guide.name },
             ]}

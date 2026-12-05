@@ -111,8 +111,7 @@ export const STARTER_EMAIL_TEMPLATES: StarterEmailTemplateMeta[] = [
     templateId: CHRISTMAS_TEMPLATE_ID,
     name: CHRISTMAS_CAMPAIGN.name,
     subject: CHRISTMAS_CAMPAIGN.subject,
-    // Installed HTML is the shell. Compose replaces it with live Christmas products.
-    buildHtml: () => buildChristmasCampaignEmailHtml([]),
+    buildHtml: () => buildChristmasCampaignEmailHtml(),
   },
   {
     templateId: BIRTHDAY_TEMPLATE_ID,

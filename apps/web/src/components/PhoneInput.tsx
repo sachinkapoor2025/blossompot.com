@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useEffect, useRef, useState } from "react";
 import {
   formatE164,
   orderedCountryDialCodes,
@@ -29,6 +30,41 @@ const FULL_OPTIONS = COUNTRIES.map((country) => (
   </option>
 ));
 
+const DialCodeSelect = memo(function DialCodeSelect({
+  countryIso,
+  onCountryChange,
+  compact,
+  disabled,
+  invalid,
+  selectClassName,
+}: {
+  countryIso: string;
+  onCountryChange: (iso: string) => void;
+  compact: boolean;
+  disabled: boolean;
+  invalid: boolean;
+  selectClassName: string;
+}) {
+  const selected = COUNTRIES.find((c) => c.iso === countryIso);
+  return (
+    <select
+      value={selected?.iso ?? ""}
+      onChange={(e) => onCountryChange(e.target.value)}
+      aria-label="Country code"
+      disabled={disabled}
+      title={selected ? `${selected.dial} ${selected.name}` : "Country code"}
+      className={`${
+        compact ? "w-[4.75rem]" : "w-[min(100%,11rem)]"
+      } shrink-0 border border-slate-300 rounded-lg px-1.5 py-2 text-sm bg-white disabled:opacity-60 ${
+        invalid ? "!border-red-500" : ""
+      } ${selectClassName}`}
+    >
+      <option value="">{compact ? "" : "Country code"}</option>
+      {compact ? COMPACT_OPTIONS : FULL_OPTIONS}
+    </select>
+  );
+});
+
 interface PhoneInputProps {
   label?: string;
   countryIso: string;
@@ -47,7 +83,7 @@ interface PhoneInputProps {
   errorId?: string;
 }
 
-export function PhoneInput({
+export const PhoneInput = memo(function PhoneInput({
   label = "Phone",
   countryIso,
   localNumber,
@@ -63,33 +99,41 @@ export function PhoneInput({
   invalid = false,
   errorId,
 }: PhoneInputProps) {
-  const selected = COUNTRIES.find((c) => c.iso === countryIso);
+  const [text, setText] = useState(localNumber);
+  const focused = useRef(false);
+
+  useEffect(() => {
+    if (focused.current) return;
+    setText(localNumber);
+  }, [localNumber]);
 
   return (
     <div className={className}>
       {label ? <label className="block text-sm font-medium mb-1">{label}</label> : null}
       <div className="flex gap-2">
-        <select
-          value={selected?.iso ?? ""}
-          onChange={(e) => onCountryChange(e.target.value)}
-          aria-label="Country code"
+        <DialCodeSelect
+          countryIso={countryIso}
+          onCountryChange={onCountryChange}
+          compact={compact}
           disabled={disabled}
-          title={selected ? `${selected.dial} ${selected.name}` : "Country code"}
-          className={`${
-            compact ? "w-[4.75rem]" : "w-[min(100%,11rem)]"
-          } shrink-0 border border-slate-300 rounded-lg px-1.5 py-2 text-sm bg-white disabled:opacity-60 ${
-            invalid ? "!border-red-500" : ""
-          } ${selectClassName}`}
-        >
-          <option value="">{compact ? "" : "Country code"}</option>
-          {compact ? COMPACT_OPTIONS : FULL_OPTIONS}
-        </select>
+          invalid={invalid}
+          selectClassName={selectClassName}
+        />
         <input
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
-          value={localNumber}
-          onChange={(e) => onLocalNumberChange(e.target.value)}
+          value={text}
+          onFocus={() => {
+            focused.current = true;
+          }}
+          onBlur={() => {
+            focused.current = false;
+          }}
+          onChange={(e) => {
+            setText(e.target.value);
+            onLocalNumberChange(e.target.value);
+          }}
           placeholder={placeholder}
           required={required}
           disabled={disabled}
@@ -102,7 +146,7 @@ export function PhoneInput({
       </div>
     </div>
   );
-}
+});
 
 export function buildPhoneValue(countryIso: string, localNumber: string): string {
   const country = COUNTRIES.find((c) => c.iso === countryIso);

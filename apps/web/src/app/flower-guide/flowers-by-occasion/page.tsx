@@ -20,7 +20,6 @@ export default function OccasionsIndexPage() {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Flower Guide", path: "/flower-guide" },
             { name: "Flowers by Occasion", path: "/flower-guide/flowers-by-occasion" },
           ]),
           itemListJsonLd(
@@ -33,7 +32,6 @@ export default function OccasionsIndexPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flowers by Occasion" },
           ]}
         />

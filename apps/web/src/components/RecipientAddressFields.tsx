@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { type ShippingAddress } from "@blossompot/shared";
 import { isListedShoppingCountry } from "@/lib/gbo-delivery-countries";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
 import { PhoneInput, buildPhoneValue } from "@/components/PhoneInput";
 import { CountryRegionFields } from "@/components/CountryRegionFields";
+import { DeliveryCountrySelect } from "@/components/DeliveryCountrySelect";
 import { orderedCountryDialCodes } from "@/lib/country-codes";
 import { regionOptionsForCountry } from "@/lib/checkout-regions";
 import { useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
@@ -41,36 +42,109 @@ export function RecipientAddressFields({
   const [phoneCountry, setPhoneCountry] = useState("");
   const [phoneLocal, setPhoneLocal] = useState("");
   const { countries } = useGboDeliveryCountries();
+  const latestRef = useRef(value);
+  const pendingEcho = useRef(false);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const phoneCountryRef = useRef(phoneCountry);
+  const phoneLocalRef = useRef(phoneLocal);
+  const countriesRef = useRef(countries);
+  countriesRef.current = countries;
 
   useEffect(() => {
-    const incoming = value.phone ?? "";
-    const current = buildPhoneValue(phoneCountry, phoneLocal);
-    if (!incoming && !phoneLocal) return;
+    if (value === latestRef.current) {
+      pendingEcho.current = false;
+      return;
+    }
+    if (pendingEcho.current) return;
+    latestRef.current = value;
+  }, [value]);
+
+  useEffect(() => {
+    const incoming = latestRef.current.phone ?? "";
+    const current = buildPhoneValue(phoneCountryRef.current, phoneLocalRef.current);
+    if (!incoming && !phoneLocalRef.current) return;
     if (incoming === current) return;
     const parts = splitPhone(incoming);
+    phoneCountryRef.current = parts.iso;
+    phoneLocalRef.current = parts.local;
     setPhoneCountry(parts.iso);
     setPhoneLocal(parts.local);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value.phone]);
 
-  const update = (field: keyof ShippingAddress, fieldValue: string) => {
-    onChange({ ...value, [field]: fieldValue });
-  };
+  const emit = useCallback((next: ShippingAddress) => {
+    latestRef.current = next;
+    pendingEcho.current = true;
+    onChangeRef.current(next);
+  }, []);
 
-  const changeCountry = (iso: string) => {
-    const next = iso.trim().toUpperCase();
-    if (!isListedShoppingCountry(next, countries)) return;
-    const regions = regionOptionsForCountry(next);
-    const nextState = regions?.some((r) => r.code === value.state) ? value.state : "";
-    setPhoneCountry(next);
-    onChange({
-      ...value,
-      country: next,
-      state: nextState,
-      postalCode: isListedShoppingCountry(value.country, countries) ? value.postalCode : "",
-      phone: buildPhoneValue(next, phoneLocal),
-    });
-  };
+  const update = useCallback((field: keyof ShippingAddress, fieldValue: string) => {
+    emit({ ...latestRef.current, [field]: fieldValue });
+  }, [emit]);
+
+  const onName = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => update("name", event.target.value),
+    [update]
+  );
+  const onEmail = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => update("email", event.target.value),
+    [update]
+  );
+  const onLine1 = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => update("line1", event.target.value),
+    [update]
+  );
+  const onLine2 = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => update("line2", event.target.value),
+    [update]
+  );
+  const onCity = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => update("city", event.target.value),
+    [update]
+  );
+  const onRegion = useCallback(
+    (next: { state: string; postalCode: string }) => {
+      emit({ ...latestRef.current, state: next.state, postalCode: next.postalCode });
+    },
+    [emit]
+  );
+  const onPhoneCountry = useCallback(
+    (iso: string) => {
+      phoneCountryRef.current = iso;
+      setPhoneCountry(iso);
+      update("phone", buildPhoneValue(iso, phoneLocalRef.current));
+    },
+    [update]
+  );
+  const onPhoneLocal = useCallback(
+    (local: string) => {
+      phoneLocalRef.current = local;
+      startTransition(() => setPhoneLocal(local));
+      update("phone", buildPhoneValue(phoneCountryRef.current, local));
+    },
+    [update]
+  );
+
+  const changeCountry = useCallback(
+    (iso: string) => {
+      const next = iso.trim().toUpperCase();
+      const list = countriesRef.current;
+      if (!isListedShoppingCountry(next, list)) return;
+      const current = latestRef.current;
+      const regions = regionOptionsForCountry(next);
+      const nextState = regions?.some((region) => region.code === current.state) ? current.state : "";
+      phoneCountryRef.current = next;
+      setPhoneCountry(next);
+      emit({
+        ...current,
+        country: next,
+        state: nextState,
+        postalCode: isListedShoppingCountry(current.country, list) ? current.postalCode : "",
+        phone: buildPhoneValue(next, phoneLocalRef.current),
+      });
+    },
+    [emit]
+  );
 
   return (
     <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/40 p-4 space-y-3">
@@ -78,7 +152,7 @@ export function RecipientAddressFields({
       <LeadCaptureInput
         label="Recipient name"
         value={value.name}
-        onChange={(e) => update("name", e.target.value)}
+        onChange={onName}
         placeholder="Brother's full name"
         required
         autoComplete="name"
@@ -87,7 +161,7 @@ export function RecipientAddressFields({
         label="Email"
         type="email"
         value={value.email}
-        onChange={(e) => update("email", e.target.value)}
+        onChange={onEmail}
         required
         autoComplete="email"
       />
@@ -96,14 +170,8 @@ export function RecipientAddressFields({
           label="Phone"
           countryIso={phoneCountry}
           localNumber={phoneLocal}
-          onCountryChange={(iso) => {
-            setPhoneCountry(iso);
-            update("phone", buildPhoneValue(iso, phoneLocal));
-          }}
-          onLocalNumberChange={(local) => {
-            setPhoneLocal(local);
-            update("phone", buildPhoneValue(phoneCountry, local));
-          }}
+          onCountryChange={onPhoneCountry}
+          onLocalNumberChange={onPhoneLocal}
           required
           compact
           placeholder="Mobile number"
@@ -115,48 +183,34 @@ export function RecipientAddressFields({
       <LeadCaptureInput
         label="Street address"
         value={value.line1}
-        onChange={(e) => update("line1", e.target.value)}
+        onChange={onLine1}
         required
         autoComplete="address-line1"
       />
       <LeadCaptureInput
         label="Apt / suite (optional)"
         value={value.line2 ?? ""}
-        onChange={(e) => update("line2", e.target.value)}
+        onChange={onLine2}
         autoComplete="address-line2"
       />
       <div className="grid grid-cols-2 gap-3">
         <LeadCaptureInput
           label="City"
           value={value.city}
-          onChange={(e) => update("city", e.target.value)}
+          onChange={onCity}
           required
           autoComplete="address-level2"
         />
-        <label className="block text-sm">
-          <span className="font-medium text-slate-700">Country</span>
-          <select
-            value={isListedShoppingCountry(value.country, countries) ? value.country : ""}
-            onChange={(e) => changeCountry(e.target.value)}
-            required
-            className="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent bg-white"
-          >
-            {!isListedShoppingCountry(value.country, countries) ? (
-              <option value="">Select a delivery country</option>
-            ) : null}
-            {countries.map((c) => (
-              <option key={c.countryCode} value={c.countryCode}>
-                {c.countryName}
-              </option>
-            ))}
-          </select>
-        </label>
+        <DeliveryCountrySelect
+          country={value.country}
+          countries={countries}
+          onCountry={changeCountry}
+          showNotice={false}
+          labelClassName="block text-sm font-medium text-slate-700"
+          selectClassName="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+        />
       </div>
-      <CountryRegionFields
-        countryIso={value.country}
-        value={value}
-        onChange={({ state, postalCode }) => onChange({ ...value, state, postalCode })}
-      />
+      <CountryRegionFields countryIso={value.country} value={value} onChange={onRegion} />
     </div>
   );
 }

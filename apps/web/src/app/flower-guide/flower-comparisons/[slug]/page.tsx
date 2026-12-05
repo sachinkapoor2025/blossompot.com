@@ -37,7 +37,6 @@ export default async function ComparisonPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Comparisons", path: "/flower-guide/flower-comparisons" },
           { name: page.title, path: `/flower-guide/flower-comparisons/${page.slug}` },
         ])}
@@ -46,7 +45,6 @@ export default async function ComparisonPage({ params }: Props) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Comparisons", href: "/flower-guide/flower-comparisons" },
             { label: page.title },
           ]}

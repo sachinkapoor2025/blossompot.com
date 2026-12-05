@@ -4,6 +4,7 @@ export * from "./schemas/category";
 export * from "./schemas/combo";
 export * from "./lib/combo-record";
 export * from "./lib/combo-generator";
+export * from "./lib/flower-cake-combos";
 export * from "./schemas/homepage-catalog";
 export * from "./schemas/cart";
 export * from "./schemas/order";

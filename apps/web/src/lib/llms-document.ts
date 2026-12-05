@@ -147,7 +147,6 @@ ${liveFlowerDeliveryLinks(enabledCountryCodes)
 - **Shipping & delivery:** ${siteUrl}/shipping
 - **FAQ:** ${siteUrl}/faq
 - **Blog:** ${siteUrl}/blog
-- **Flower Knowledge Centre:** ${siteUrl}/flower-guide
 - **Flower A–Z:** ${siteUrl}/flower-guide/flowers-a-z
 - **Contact:** ${siteUrl}/contact
 
@@ -332,7 +331,6 @@ export function llmsReadable(enabledCountryCodes: readonly string[] | null = ["U
               { label: "Shipping & delivery", href: "/shipping" },
               { label: "FAQ", href: "/faq" },
               { label: "Blog", href: "/blog" },
-              { label: "Flower Knowledge Centre", href: "/flower-guide" },
               { label: "Flower A–Z", href: "/flower-guide/flowers-a-z" },
               { label: "Contact", href: "/contact" },
             ],

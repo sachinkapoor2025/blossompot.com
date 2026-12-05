@@ -135,29 +135,33 @@ describe("Christmas campaign email", () => {
     "christmas"
   );
 
-  it("renders the festive email from the selected product", () => {
+  it("renders the festive email without product names or prices", () => {
     const html = buildChristmasCampaignEmailHtml(cards);
     assert.match(html, /Make This Christmas Extra Special!/);
     assert.match(html, /Spread happiness and festive cheer/);
     assert.match(html, /Shop Christmas Collection/);
-    assert.match(html, /Deluxe Christmas Chocolates/);
-    assert.match(html, /\$64\.00/);
-    assert.match(html, /https:\/\/cdn\.example\.com\/chocolates\.jpg/);
-    assert.match(html, /href="https:\/\/www\.blossompot\.com\/products\/deluxe-christmas-chocolates"/);
-    assert.match(html, /View Product/);
     assert.match(html, /www\.blossompot\.com/);
     assert.match(html, /\{\{unsubscribe\}\}/);
     assert.match(html, /max-width: 620px/);
+    assert.match(html, /seasonal-campaign:christmas/);
     assert.equal(christmasCampaignCanSend(html), true);
+    assert.doesNotMatch(html, /Deluxe Christmas Chocolates/);
+    assert.doesNotMatch(html, /\$64\.00/);
+    assert.doesNotMatch(html, /chocolates\.jpg/);
+    assert.doesNotMatch(html, /View Product/);
     assert.doesNotMatch(html, /Birthday Blooms/);
   });
 
-  it("blocks an email with no Christmas products", () => {
+  it("keeps the festive email sendable when no products are passed", () => {
     const html = buildChristmasCampaignEmailHtml([]);
-    assert.match(html, new RegExp(CHRISTMAS_CAMPAIGN_EMPTY_MARKER));
+    assert.doesNotMatch(html, new RegExp(CHRISTMAS_CAMPAIGN_EMPTY_MARKER));
     assert.match(html, /Make This Christmas Extra Special!/);
     assert.doesNotMatch(html, /View Product/);
-    assert.equal(christmasCampaignCanSend(html), false);
+    assert.equal(christmasCampaignCanSend(html), true);
+  });
+
+  it("blocks a Christmas draft marked empty", () => {
+    assert.equal(christmasCampaignCanSend(`<!-- ${CHRISTMAS_CAMPAIGN_EMPTY_MARKER} -->`), false);
   });
 
   it("leaves the birthday and anniversary template ids in place", () => {

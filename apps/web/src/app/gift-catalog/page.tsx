@@ -4,15 +4,16 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { OverseasGiftGrid } from "@/components/OverseasGiftGrid";
 import { toUsaBreadcrumbLabel } from "@/lib/content/category-seo";
 import { ListingPageSkeleton } from "@/components/route-skeletons";
-import { loadProducts, toListingCardProducts } from "@/lib/product-loader";
+import { loadProducts } from "@/lib/product-loader";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { pageMetadata } from "@/lib/seo";
-import { resolveDeliveryCountry, type Product } from "@blossompot/shared";
+import { flowerCakeCombos, resolveDeliveryCountry } from "@blossompot/shared";
+import type { StorefrontCombo } from "@/lib/combos-page";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gift Catalog — Flowers, Cakes & Gifts Worldwide | BlossomPot",
+  title: "Flower & Cake Combos — One Flower with One Cake | BlossomPot",
   description:
-    "Browse the BlossomPot gift catalog: fresh flowers, cakes, bouquets, and hampers with worldwide delivery. Shop international gifts online.",
+    "Shop flower and cake combinations. Each combo pairs one flower or bouquet with one celebration cake for delivery.",
   path: "/gift-catalog",
 });
 
@@ -35,13 +36,18 @@ async function GiftCatalogContent({
   searchParams: Promise<{ country?: string }>;
 }) {
   const params = await searchParams;
-  let products: Product[] = [];
+  let combos: StorefrontCombo[] = [];
   let catalogError = "";
   const deliveryCountry = await getStorefrontDeliveryCountry(params.country);
   const destinationName = resolveDeliveryCountry(deliveryCountry).countryName;
 
   try {
-    products = await loadProducts({ country: deliveryCountry });
+    const [flowers, bouquets, cakes] = await Promise.all([
+      loadProducts({ category: "flowers", country: deliveryCountry }),
+      loadProducts({ category: "flower-bouquets", country: deliveryCountry }),
+      loadProducts({ category: "cakes", country: deliveryCountry }),
+    ]);
+    combos = flowerCakeCombos([...flowers, ...bouquets, ...cakes]);
   } catch (err) {
     catalogError = err instanceof Error ? err.message : "Flower & Cake Combo is temporarily unavailable.";
   }
@@ -57,16 +63,16 @@ async function GiftCatalogContent({
       />
       <h1 className="text-3xl font-bold text-primary mb-2">Send Flower & Cake Combos to USA</h1>
       <p className="text-sm text-slate-600 mb-8">
-        {products.length
-          ? `${products.length} flower & cake combos for ${destinationName}. Scroll for more.`
-          : `Flower & cake combos for ${destinationName}.`}
+        {combos.length
+          ? `${combos.length} flower and cake combination${combos.length === 1 ? "" : "s"} for ${destinationName}. Each one pairs one flower with one cake.`
+          : `Flower and cake combinations for ${destinationName}. Each one pairs one flower with one cake.`}
       </p>
       {catalogError ? (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
           {catalogError}
         </p>
       ) : (
-        <OverseasGiftGrid products={toListingCardProducts(products)} />
+        <OverseasGiftGrid combos={combos} />
       )}
     </div>
   );
