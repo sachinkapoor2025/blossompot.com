@@ -1,0 +1,137 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { flowerCakeCombos, type FlowerCakeComboProduct } from "./flower-cake-combos";
+
+function item(
+  slug: string,
+  categorySlug: string,
+  overrides: Partial<FlowerCakeComboProduct> = {}
+): FlowerCakeComboProduct {
+  return {
+    slug,
+    name: overrides.name ?? slug,
+    price: overrides.price ?? 20,
+    categorySlug,
+    images: [`https://example.com/${slug}.jpg`],
+    inventory: 4,
+    currency: "USD",
+    vendorSlug: "blossompot",
+    ...overrides,
+  };
+}
+
+describe("flower and cake combos", () => {
+  it("pairs one flower with one cake from the same vendor", () => {
+    const combos = flowerCakeCombos([
+      item("red-roses", "flowers", { name: "Red Roses", price: 30, compareAtPrice: 40 }),
+      item("carrot-cake", "cakes", { name: "Carrot Cake", price: 25 }),
+      item("cookie-box", "gift-hampers", { name: "Cookie Box", price: 18 }),
+    ]);
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0]?.name, "Red Roses and Carrot Cake");
+    assert.equal(combos[0]?.price, 55);
+    assert.equal(combos[0]?.compareAtPrice, 65);
+    assert.deepEqual(
+      combos[0]?.components.map((component) => component.slug),
+      ["red-roses", "carrot-cake"]
+    );
+    assert.equal(combos[0]?.components[0]?.image, "https://example.com/red-roses.jpg");
+    assert.equal(combos[0]?.components[1]?.image, "https://example.com/carrot-cake.jpg");
+  });
+
+  it("treats bouquets as the flower half", () => {
+    const combos = flowerCakeCombos([
+      item("blush-bloom", "flower-bouquets", { name: "Blush Bloom Bouquet" }),
+      item("velvet", "cakes", { name: "Red Velvet Cake" }),
+    ]);
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0]?.components[0]?.slug, "blush-bloom");
+    assert.equal(combos[0]?.components[1]?.slug, "velvet");
+  });
+
+  it("keeps each pair inside one vendor", () => {
+    const combos = flowerCakeCombos([
+      item("bp-roses", "flowers", { vendorSlug: "blossompot", name: "BP Roses" }),
+      item("fnp-cake", "cakes", { vendorSlug: "fnp", name: "FNP Cake" }),
+      item("fnp-roses", "flowers", { vendorSlug: "fnp", name: "FNP Roses" }),
+      item("bp-cake", "cakes", { vendorSlug: "blossompot", name: "BP Cake" }),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => combo.components.map((component) => component.slug)),
+      [
+        ["bp-roses", "bp-cake"],
+        ["fnp-roses", "fnp-cake"],
+      ]
+    );
+  });
+
+  it("repeats the shorter side so every flower and every cake is used", () => {
+    const combos = flowerCakeCombos([
+      item("rose-a", "flowers"),
+      item("rose-b", "flowers"),
+      item("rose-c", "flowers"),
+      item("cake-a", "cakes"),
+      item("cake-b", "cakes"),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => combo.components.map((component) => component.slug)),
+      [
+        ["rose-a", "cake-a"],
+        ["rose-b", "cake-b"],
+        ["rose-c", "cake-a"],
+      ]
+    );
+  });
+
+  it("covers extra cakes when cakes outnumber flowers", () => {
+    const combos = flowerCakeCombos([
+      item("rose-a", "flowers"),
+      item("cake-a", "cakes"),
+      item("cake-b", "cakes"),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => combo.components.map((component) => component.slug)),
+      [
+        ["rose-a", "cake-a"],
+        ["rose-a", "cake-b"],
+      ]
+    );
+  });
+
+  it("skips products that already combine flowers and cake", () => {
+    const combos = flowerCakeCombos([
+      item("roses", "flowers", { name: "Classic Roses" }),
+      item("mixed", "cakes", { name: "Chocolate Cake And Red Roses" }),
+      item("plain", "cakes", { name: "Carrot Cake" }),
+      item("with-cake", "flowers", { name: "Roses and Cake Bundle" }),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => combo.components.map((component) => component.slug)),
+      [["roses", "plain"]]
+    );
+  });
+
+  it("does not mix currencies", () => {
+    const combos = flowerCakeCombos([
+      item("roses", "flowers", { currency: "USD", price: 10 }),
+      item("inr-cake", "cakes", { currency: "INR", price: 800 }),
+      item("usd-cake", "cakes", { currency: "USD", price: 15 }),
+    ]);
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0]?.currency, "USD");
+    assert.equal(combos[0]?.price, 25);
+    assert.equal(combos[0]?.components[1]?.slug, "usd-cake");
+  });
+
+  it("ignores unpublished products and duplicate slugs", () => {
+    const combos = flowerCakeCombos([
+      item("roses", "flowers", { name: "First" }),
+      item("roses", "flowers", { name: "Duplicate", price: 99 }),
+      item("hidden", "cakes", { published: false }),
+      item("cake", "cakes"),
+    ]);
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0]?.components[0]?.name, "First");
+    assert.equal(combos[0]?.components[1]?.slug, "cake");
+  });
+});
