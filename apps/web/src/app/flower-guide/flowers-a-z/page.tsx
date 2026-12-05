@@ -61,7 +61,6 @@ export default async function FlowersAZPage({ searchParams }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Flowers A–Z", path: "/flower-guide/flowers-a-z" },
         ])}
       />
@@ -69,7 +68,6 @@ export default async function FlowersAZPage({ searchParams }: Props) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flowers A–Z" },
           ]}
         />

@@ -19,7 +19,6 @@ export default function ColoursIndexPage() {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Flower Guide", path: "/flower-guide" },
             { name: "Flower Colours", path: "/flower-guide/flowers-by-colour" },
           ]),
           itemListJsonLd(
@@ -32,7 +31,6 @@ export default function ColoursIndexPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flower Colours" },
           ]}
         />

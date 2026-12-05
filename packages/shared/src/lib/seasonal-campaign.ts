@@ -180,7 +180,7 @@ export function selectSeasonalCampaignProducts(
 
 export function christmasCampaignCanSend(html: string): boolean {
   if (html.includes(CHRISTMAS_CAMPAIGN_EMPTY_MARKER)) return false;
-  return /href="https:\/\/www\.blossompot\.com\/products\/[a-z0-9-]+"/i.test(html);
+  return html.includes("<!-- seasonal-campaign:christmas -->");
 }
 
 function escapeHtml(value: string): string {
@@ -197,7 +197,6 @@ const BERRY = "#9b1b30";
 const GOLD = "#c4a35a";
 const IVORY = "#fffaf4";
 const PAGE = "#f4efe8";
-const INK = "#1c2430";
 
 function button(href: string, label: string, fill: string, text: string): string {
   const safeHref = escapeHtml(href);
@@ -212,60 +211,9 @@ function button(href: string, label: string, fill: string, text: string): string
     </table>`;
 }
 
-function productCard(card: SeasonalCampaignCard): string {
-  const href = escapeHtml(card.href);
-  const image = escapeHtml(card.imageUrl);
-  const name = escapeHtml(card.name);
-  const price = escapeHtml(card.priceLabel);
-  return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background-color:#ffffff;border:1px solid #eadfce;border-radius:12px;">
-      <tr>
-        <td align="center" bgcolor="${IVORY}" style="padding:0;line-height:0;font-size:0;background-color:${IVORY};">
-          <a href="${href}" target="_blank" style="text-decoration:none;">
-            <img class="card-img fluid" src="${image}" width="260" alt="${name}" style="display:block;width:100%;max-width:260px;height:auto;border:0;margin:0 auto;" />
-          </a>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" style="padding:14px 14px 16px 14px;">
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:22px;font-weight:bold;color:${INK};padding-bottom:6px;">${name}</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:${BERRY};padding-bottom:12px;">${price}</div>
-          ${button(card.href, "View Product", PINE, "#ffffff")}
-        </td>
-      </tr>
-    </table>`;
-}
-
-function productRows(cards: readonly SeasonalCampaignCard[]): string {
-  const rows: string[] = [];
-  for (let index = 0; index < cards.length; index += 2) {
-    const left = cards[index];
-    const right = cards[index + 1];
-    rows.push(`
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;">
-        <tr>
-          <td class="stack-col" width="50%" valign="top" style="width:50%;padding:0 6px 14px 0;">${left ? productCard(left) : ""}</td>
-          <td class="stack-col" width="50%" valign="top" style="width:50%;padding:0 0 14px 6px;">${right ? productCard(right) : "&nbsp;"}</td>
-        </tr>
-      </table>`);
-  }
-  return rows.join("");
-}
-
-/** Table HTML for Gmail, Outlook, and mobile clients. Pass [] for the admin empty state. */
-export function buildChristmasCampaignEmailHtml(products: readonly SeasonalCampaignCard[]): string {
-  const empty = products.length === 0;
-  const marker = empty ? `<!-- ${CHRISTMAS_CAMPAIGN_EMPTY_MARKER} -->` : "<!-- seasonal-campaign:christmas -->";
-  const productBlock = empty
-    ? ""
-    : `
-          <tr>
-            <td class="mobile-pad" style="padding:8px 20px 8px 20px;background-color:#ffffff;">
-              <div class="section-title" style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:30px;font-weight:bold;color:${PINE};text-align:center;padding-bottom:6px;">${escapeHtml(CHRISTMAS_CAMPAIGN.collectionHeading)}</div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#5c5348;text-align:center;padding-bottom:16px;">${escapeHtml(CHRISTMAS_CAMPAIGN.collectionSubheading)}</div>
-              ${productRows(products)}
-            </td>
-          </tr>`;
+/** Festive Christmas email. Product names and prices stay out of the admin campaign preview. */
+export function buildChristmasCampaignEmailHtml(_products: readonly SeasonalCampaignCard[] = []): string {
+  const marker = "<!-- seasonal-campaign:christmas -->";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -311,7 +259,6 @@ export function buildChristmasCampaignEmailHtml(products: readonly SeasonalCampa
               ${button(CHRISTMAS_CAMPAIGN.ctaHref, CHRISTMAS_CAMPAIGN.ctaText, BERRY, "#ffffff")}
             </td>
           </tr>
-          ${productBlock}
           <tr>
             <td class="mobile-pad" style="padding:8px 24px 32px 24px;background-color:#ffffff;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:${PINE};border-radius:14px;">

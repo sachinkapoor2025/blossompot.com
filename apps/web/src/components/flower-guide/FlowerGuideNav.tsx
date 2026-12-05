@@ -6,16 +6,6 @@ export function FlowerGuideNav({ current }: { current?: string }) {
     <nav aria-label="Flower Guide" className="border-b border-primary/10 bg-white/80 backdrop-blur-sm">
       <div className="site-container">
         <ul className="flex gap-1 overflow-x-auto py-3 text-sm">
-          <li>
-            <Link
-              href="/flower-guide"
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 font-medium ${
-                current === "/flower-guide" ? "bg-primary text-white" : "text-slate-600 hover:bg-petal hover:text-primary"
-              }`}
-            >
-              Overview
-            </Link>
-          </li>
           {flowerGuideNav.map((item) => (
             <li key={item.href}>
               <Link

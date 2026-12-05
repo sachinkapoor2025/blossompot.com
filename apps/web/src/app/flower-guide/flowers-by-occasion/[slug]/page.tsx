@@ -39,7 +39,6 @@ export default async function OccasionPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Flowers by Occasion", path: "/flower-guide/flowers-by-occasion" },
           { name: page.name, path: `/flower-guide/flowers-by-occasion/${page.slug}` },
         ])}
@@ -48,7 +47,6 @@ export default async function OccasionPage({ params }: Props) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flowers by Occasion", href: "/flower-guide/flowers-by-occasion" },
             { label: page.name },
           ]}

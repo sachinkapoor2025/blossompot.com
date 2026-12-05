@@ -29,7 +29,7 @@ export function HomeFlowerGuideCta() {
                 { currentPath: "/" }
               )}
             </p>
-            <Link href="/flower-guide" className="btn-nav mt-6 inline-flex">
+            <Link href="/flower-guide/flowers-a-z" className="btn-nav mt-6 inline-flex">
               Explore Flower Guide
             </Link>
           </div>

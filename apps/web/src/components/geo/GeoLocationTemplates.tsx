@@ -1,20 +1,14 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { HomeProductCard } from "@/components/HomeProductCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AnswerBlock } from "@/components/AnswerBlock";
-import { SameDayCountdown } from "@/components/geo/SameDayCountdown";
 import { locationPublicPath } from "@/lib/content/seo-data";
 import {
   type GeoLocation,
-  geoCitiesInState,
   geoPageH1,
-  getGeoLocation,
   locationLabel,
-  neighboringStates,
   stateForCity,
-  tzDisplayName,
 } from "@/lib/content/geo/locations";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, serviceAreaJsonLd } from "@/lib/seo";
 import { ApprovedDocArticle } from "@/components/ApprovedDocArticle";
@@ -36,33 +30,6 @@ function VisualHeading({
   return <Tag className={className}>{children}</Tag>;
 }
 
-function resolveNearbyLinks(geo: GeoLocation, slug: string) {
-  const fromSlugs = (geo.nearbySlugs ?? [])
-    .map((s) => getGeoLocation(s))
-    .filter((g): g is GeoLocation => g != null && g.slug !== slug)
-    .map((hit) => ({ label: locationLabel(hit), href: locationPublicPath(hit.slug) }));
-
-  if (fromSlugs.length >= 3) return fromSlugs.slice(0, 6);
-
-  const fromNames = geo.nearbyAreas
-    .map((name) => {
-      const inState = geoCitiesInState(geo.type === "city" ? geo.state : geo.name).find(
-        (g) => g.name.toLowerCase() === name.toLowerCase() && g.slug !== slug
-      );
-      const match = getGeoLocation(
-        name
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "")
-      );
-      const hit = inState ?? (match && match.slug !== slug ? match : undefined);
-      return hit ? { label: locationLabel(hit), href: locationPublicPath(hit.slug) } : null;
-    })
-    .filter((x): x is { label: string; href: string } => Boolean(x));
-
-  return fromNames.slice(0, 6);
-}
-
 export function StateGeoTemplate({
   geo,
   products,
@@ -73,18 +40,7 @@ export function StateGeoTemplate({
   path: string;
 }) {
   const place = locationLabel(geo);
-  const tzLabel = tzDisplayName(geo.timezone);
-  const childCities = (geo.cityPageSlugs ?? [])
-    .map((s) => getGeoLocation(s))
-    .filter(Boolean) as GeoLocation[];
-  const neighbors = neighboringStates(geo, 4);
   const compactSeo = geo.slug === "texas";
-  const nearbyHeading = compactSeo ? "Nearby gift delivery pages" : "Neighbouring states";
-  const nearbyLinks = compactSeo
-    ? neighbors.length > 0
-      ? neighbors
-      : childCities.slice(0, 6)
-    : neighbors;
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
   const approvedDoc = getApprovedDoc(path);
@@ -99,7 +55,6 @@ export function StateGeoTemplate({
     { label: "Delivery locations", href: "/delivery-locations" },
     { label: place },
   ];
-  const fallback = `Order by ${geo.cutoffTimeLocal} ${tzLabel} for same-day eligible ZIPs in ${place}`;
 
   return (
     <div className="site-container py-10">
@@ -134,46 +89,6 @@ export function StateGeoTemplate({
         </p>
       )}
 
-      <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
-        <SameDayCountdown
-          timezone={geo.timezone}
-          cutoffTimeLocal={geo.cutoffTimeLocal}
-          placeLabel={place}
-          fallbackText={fallback}
-        />
-        <p className="mt-1 text-slate-600">{geo.deliveryWindow}.</p>
-      </div>
-
-      <section className="mb-10">
-        <VisualHeading as={compactSeo ? "p" : "h2"} className="text-xl font-bold text-primary mb-3">
-          Cities we deliver to in {place}
-        </VisualHeading>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-sm">
-          {childCities.map((c) => (
-            <li key={c.slug}>
-              <Link href={locationPublicPath(c.slug)} className="text-nav hover:underline">
-                Send gifts to {locationLabel(c)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {nearbyLinks.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-xl font-bold text-primary mb-3">{nearbyHeading}</h2>
-          <ul className="space-y-2 text-sm">
-            {nearbyLinks.map((n) => (
-              <li key={n.slug}>
-                <Link href={locationPublicPath(n.slug)} className="text-nav hover:underline">
-                  Send gifts to {locationLabel(n)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {approvedDoc ? null : (
       <section className="mt-12">
         <VisualHeading as={compactSeo ? "p" : "h2"} className="text-xl font-bold text-primary mb-2">
@@ -206,10 +121,7 @@ export function CityGeoTemplate({
   path: string;
 }) {
   const place = locationLabel(geo);
-  const tzLabel = tzDisplayName(geo.timezone);
   const parent = stateForCity(geo);
-  const nearbyLinks = resolveNearbyLinks(geo, geo.slug);
-  const showNearby = nearbyLinks.length >= 3;
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
   const approvedDoc = getApprovedDoc(path);
@@ -226,7 +138,6 @@ export function CityGeoTemplate({
       : [{ label: "Delivery locations", href: "/delivery-locations" }]),
     { label: place },
   ];
-  const fallback = `Order by ${geo.cutoffTimeLocal} ${tzLabel} for same-day eligible ZIPs in ${place}`;
 
   return (
     <div className="site-container py-10">
@@ -261,51 +172,12 @@ export function CityGeoTemplate({
         </p>
       )}
 
-      <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
-        <SameDayCountdown
-          timezone={geo.timezone}
-          cutoffTimeLocal={geo.cutoffTimeLocal}
-          placeLabel={place}
-          fallbackText={fallback}
-        />
-        <p className="mt-1 text-slate-600">{geo.deliveryWindow}.</p>
-        {showNearby && (
-          <p className="mt-1 text-slate-600">
-            Nearby areas commonly served:{" "}
-            {nearbyLinks.map((n) => n.label).join(", ")}.
-          </p>
-        )}
-        {geo.zipPrefixes.length > 0 && (
-          <p className="mt-1 text-slate-600">
+      {geo.zipPrefixes.length > 0 && (
+        <div className="mb-8 rounded-xl border border-primary/15 bg-petal/80 px-4 py-3 text-sm text-slate-800">
+          <p className="text-slate-600">
             ZIP prefixes with documented coverage: {geo.zipPrefixes.join(", ")}.
           </p>
-        )}
-      </div>
-
-      {(parent || showNearby) && (
-        <section className="mt-12 grid md:grid-cols-2 gap-6">
-          {parent && (
-            <p className="text-sm">
-              <Link href={locationPublicPath(parent.slug)} className="text-nav hover:underline">
-                All gift delivery cities in {locationLabel(parent)}
-              </Link>
-            </p>
-          )}
-          {showNearby && (
-            <div>
-              <h2 className="text-xl font-bold text-primary mb-3">Nearby gift delivery pages</h2>
-              <ul className="space-y-2 text-sm">
-                {nearbyLinks.map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href} className="text-nav hover:underline">
-                      Send gifts to {n.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
+        </div>
       )}
 
       {approvedDoc ? null : (

@@ -272,7 +272,6 @@ export const marketingPageInlineLinks: Record<string, readonly { phrase: string;
     { phrase: "hampers", href: categoryHref("gift-hampers") },
   ],
   blog: [
-    { phrase: "Flower Knowledge Centre", href: "/flower-guide" },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
   ],

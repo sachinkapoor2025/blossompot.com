@@ -1,11 +1,7 @@
 import {
   CHRISTMAS_CAMPAIGN,
-  CHRISTMAS_CAMPAIGN_EMPTY_WARNING,
   buildChristmasCampaignEmailHtml,
-  seasonalCampaignProductPaths,
-  selectSeasonalCampaignProducts,
   type SeasonalCampaignCard,
-  type SeasonalCampaignProductInput,
 } from "@blossompot/shared";
 
 type ApiClient = <T>(path: string) => Promise<T>;
@@ -19,26 +15,14 @@ export type ChristmasCampaignEmail = {
   warning: string;
 };
 
-/**
- * Reads the live catalog through the existing product list, then builds the
- * Christmas email. Country, vendor, stock, and publication rules stay in that API.
- */
-export async function loadChristmasCampaignEmail(api: ApiClient): Promise<ChristmasCampaignEmail> {
-  const responses = await Promise.all(
-    seasonalCampaignProductPaths("christmas").map((path) =>
-      api<{ products?: SeasonalCampaignProductInput[] }>(path)
-    )
-  );
-  const products = selectSeasonalCampaignProducts(
-    responses.flatMap((response) => response.products ?? []),
-    "christmas"
-  );
+/** Christmas campaign shell. Product names and prices are not included. */
+export async function loadChristmasCampaignEmail(_api: ApiClient): Promise<ChristmasCampaignEmail> {
   return {
     name: CHRISTMAS_CAMPAIGN.name,
     subject: CHRISTMAS_CAMPAIGN.subject,
-    html: buildChristmasCampaignEmailHtml(products),
-    products,
-    canSend: products.length > 0,
-    warning: products.length > 0 ? "" : CHRISTMAS_CAMPAIGN_EMPTY_WARNING,
+    html: buildChristmasCampaignEmailHtml(),
+    products: [],
+    canSend: true,
+    warning: "",
   };
 }

@@ -10,7 +10,6 @@ import {
   CHRISTMAS_CAMPAIGN_EMPTY_WARNING,
   SES_TIMEZONES,
   christmasCampaignCanSend,
-  type SeasonalCampaignCard,
   type SesCampaign,
   type SesTemplate,
 } from "@blossompot/shared";
@@ -44,7 +43,6 @@ function ComposeInner() {
   const [testing, setTesting] = useState(false);
   const [campaignId, setCampaignId] = useState(editId ?? "");
   const [buildingTemplate, setBuildingTemplate] = useState(false);
-  const [seasonalProducts, setSeasonalProducts] = useState<SeasonalCampaignCard[]>([]);
   const templateRequest = useRef(0);
 
   useEffect(() => {
@@ -91,7 +89,6 @@ function ComposeInner() {
   const applyTemplate = async (id: string) => {
     const request = ++templateRequest.current;
     setTemplateId(id);
-    setSeasonalProducts([]);
     if (!id) return;
     setError("");
     if (id === CHRISTMAS_CAMPAIGN_TEMPLATE_ID) {
@@ -101,13 +98,12 @@ function ComposeInner() {
         if (request !== templateRequest.current) return;
         setSubject(built.subject);
         setHtmlBody(built.html);
-        setSeasonalProducts(built.products);
         if (!name.trim()) setName(built.name);
         if (!built.canSend) setError(built.warning);
       } catch (err) {
         if (request !== templateRequest.current) return;
         setHtmlBody("");
-        setError(err instanceof Error ? err.message : "Could not load Christmas products");
+        setError(err instanceof Error ? err.message : "Could not load the Christmas template");
       } finally {
         if (request === templateRequest.current) setBuildingTemplate(false);
       }
@@ -275,11 +271,11 @@ function ComposeInner() {
             ))}
           </select>
           <span className="mt-1 block text-xs text-slate-500">
-            Selecting a template fills subject and HTML. Christmas Special fills the email with current Christmas products. Send Test / Send Campaign use this content.
+            Selecting a template fills subject and HTML. Send Test / Send Campaign use this content.
           </span>
         </label>
         {buildingTemplate && (
-          <p className="text-sm text-slate-500">Loading Christmas products for the email preview…</p>
+          <p className="text-sm text-slate-500">Loading the Christmas template…</p>
         )}
         {christmasSendBlocked && !buildingTemplate && (
           <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">
@@ -388,18 +384,6 @@ function ComposeInner() {
           </button>
         </div>
 
-        {seasonalProducts.length > 0 && (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
-            <p className="font-medium text-slate-800">Christmas products in this email</p>
-            <ul className="mt-1 space-y-1 text-slate-600">
-              {seasonalProducts.map((product) => (
-                <li key={product.slug}>
-                  {product.name} · {product.priceLabel}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
         {htmlBody.includes("<table") && (
           <div>
             <p className="text-sm font-medium text-slate-800">Email preview</p>

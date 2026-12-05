@@ -19,7 +19,6 @@ export default function SeasonalFlowersPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Seasonal Flowers", path: "/flower-guide/seasonal-flowers" },
         ])}
       />
@@ -27,7 +26,6 @@ export default function SeasonalFlowersPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Seasonal Flowers" },
           ]}
         />

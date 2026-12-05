@@ -113,7 +113,6 @@ const columnRule = "xl:border-r xl:border-[#E8CCD7]";
 const helpPrimary = [
   { href: "/remember", label: "Never Forget an Occasion" },
   { href: "/forgot-occasion", label: "Forgot a Special Occasion?" },
-  { href: "/flower-guide", label: "Flower Guide" },
   { href: "/blog", label: "Blog & Guides" },
   { href: "/shipping", label: "Shipping & Delivery" },
   { href: "/faq", label: "FAQ" },

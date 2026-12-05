@@ -21,7 +21,6 @@ export default function IdentifyPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Identify", path: "/flower-guide/identify" },
         ])}
       />
@@ -29,7 +28,6 @@ export default function IdentifyPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Identify" },
           ]}
         />

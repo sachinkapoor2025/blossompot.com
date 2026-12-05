@@ -19,7 +19,6 @@ export default function ComparisonsIndexPage() {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Flower Guide", path: "/flower-guide" },
             { name: "Comparisons", path: "/flower-guide/flower-comparisons" },
           ]),
           itemListJsonLd(
@@ -32,7 +31,6 @@ export default function ComparisonsIndexPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Comparisons" },
           ]}
         />

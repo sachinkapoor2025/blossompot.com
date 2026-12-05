@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState, useCallback } from "react";
+import { Suspense, startTransition, useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
@@ -143,7 +143,7 @@ function CheckoutPageInner() {
     addressPublishTimer.current = setTimeout(() => {
       if (generation !== addressPublishGeneration.current) return;
       addressPublishTimer.current = null;
-      setAddress(next);
+      startTransition(() => setAddress(next));
     }, 160);
   }, []);
 
@@ -430,7 +430,7 @@ function CheckoutPageInner() {
     });
   }, [delivery.location, countries, countriesLoaded]);
 
-  const captureField = (field: string, value: string) => {
+  const captureField = useCallback((field: string, value: string) => {
     const a = addressRef.current;
     captureLeadDebounced({
       name: field === "name" ? value : a.name,
@@ -439,7 +439,7 @@ function CheckoutPageInner() {
       page: "/checkout",
       source: "checkout",
     });
-  };
+  }, [captureLeadDebounced]);
 
   const openRazorpayCheckout = async (order: Order, razorpayOrderId: string, razorpayKeyId?: string) => {
     const key = razorpayKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
@@ -942,11 +942,14 @@ function CheckoutPageInner() {
                       {!unit.useSameAddress && (
                         <RecipientAddressFields
                           value={unit.address}
-                          onChange={(next) =>
-                            setDeliveryUnits((prev) =>
-                              prev.map((u) => (u.key === unit.key ? { ...u, address: next } : u))
-                            )
-                          }
+                          onChange={(next) => {
+                            const key = unit.key;
+                            startTransition(() => {
+                              setDeliveryUnits((prev) =>
+                                prev.map((u) => (u.key === key ? { ...u, address: next } : u))
+                              );
+                            });
+                          }}
                           title={`Address for gift ${index + 1}`}
                         />
                       )}

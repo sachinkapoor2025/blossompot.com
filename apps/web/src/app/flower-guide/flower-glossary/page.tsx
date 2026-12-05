@@ -18,7 +18,6 @@ export default function GlossaryPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Flower Guide", path: "/flower-guide" },
           { name: "Glossary", path: "/flower-guide/flower-glossary" },
         ])}
       />
@@ -26,7 +25,6 @@ export default function GlossaryPage() {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Glossary" },
           ]}
         />

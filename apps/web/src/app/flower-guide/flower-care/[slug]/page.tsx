@@ -45,7 +45,6 @@ export default async function CareArticlePage({ params }: Props) {
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Flower Guide", path: "/flower-guide" },
             { name: "Flower Care", path: "/flower-guide/flower-care" },
             { name: page.title, path },
           ]),
@@ -55,7 +54,6 @@ export default async function CareArticlePage({ params }: Props) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Flower Guide", href: "/flower-guide" },
             { label: "Flower Care", href: "/flower-guide/flower-care" },
             { label: page.title },
           ]}

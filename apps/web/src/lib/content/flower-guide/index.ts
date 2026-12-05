@@ -68,7 +68,6 @@ export function publicDirectoryEntries(): FlowerDirectoryEntry[] {
 export function flowerSitemapPaths(): { path: string; lastModified: string }[] {
   const now = "2026-08-16";
   const paths: { path: string; lastModified: string }[] = [
-    { path: "/flower-guide", lastModified: now },
     { path: "/flower-guide/flowers-a-z", lastModified: now },
     { path: "/flower-guide/flower-meanings", lastModified: now },
     { path: "/flower-guide/flowers-by-colour", lastModified: now },
