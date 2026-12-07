@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { HomeBanner } from "@/components/BannerCarousel";
-import { BannerCarousel } from "@/components/BannerCarousel";
+import { BannerCarousel, HOME_BANNER_IMAGE_CLASS } from "@/components/BannerCarousel";
 import { ShopLocationLink } from "@/components/ShopLocationLink";
 
 /**
@@ -12,15 +12,12 @@ export function HomeHero({ banners }: { banners: readonly HomeBanner[] }) {
   const first = banners[0];
   if (!first) return null;
 
-  const imageClass =
-    first.imageFit === "contain" ? "object-contain object-center" : "object-cover object-center";
-
   const image = (
     <Image
       src={first.src}
       alt={first.alt}
       fill
-      className={imageClass}
+      className={HOME_BANNER_IMAGE_CLASS}
       sizes="(max-width: 1280px) 100vw, 1280px"
       quality={75}
       priority
