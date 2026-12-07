@@ -14,6 +14,7 @@ const listingSources = [
   "components/ListingFilterBar.tsx",
   "components/ProductGrid.tsx",
   "app/combos/page.tsx",
+  "components/ComboListing.tsx",
   "app/categories/[slug]/page.tsx",
   "app/products/page.tsx",
 ];

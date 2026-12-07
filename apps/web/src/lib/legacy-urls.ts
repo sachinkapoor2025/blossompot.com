@@ -1,3 +1,5 @@
+import { retiredStaticRedirectRules } from "./retired-not-found-urls";
+
 /**
  * Permanent redirects from retired CMS URL shapes so inbound links are not lost.
  * See also categoryRedirectRules() for category slug migrations.
@@ -57,7 +59,7 @@ export function legacyRedirectRules(): {
     });
   }
 
-  return rules;
+  return [...rules, ...retiredStaticRedirectRules()];
 }
 
 /** Old slug (name-sku) → new slug (name only). */

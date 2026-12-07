@@ -953,8 +953,8 @@ async function listProductsBody(event: APIGatewayProxyEventV2) {
       cacheHit = loaded.cacheHit || filled.cacheHit;
       items = filled.items;
     } else {
-      // The browser pages this filtered list 24 at a time. Do not Limit the query:
-      // publication, vendor, country, and menu-fit filters run after the read.
+      // The storefront reveals this filtered list 24 cards at a time. Do not Limit
+      // the query: publication, vendor, country, and menu-fit filters run after the read.
       const primary = await queryProductsByCategory(category);
       const bySlug = new Map(primary.items.map((product) => [product.slug, product]));
       const crossListed = await crossListedProducts(category, new Set(bySlug.keys()));

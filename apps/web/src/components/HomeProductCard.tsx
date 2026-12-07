@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@blossompot/shared";
 import { isFastSelling } from "@blossompot/shared";
@@ -55,7 +55,7 @@ function ComboHalfImage({ image, alt }: { image: string | null; alt: string }) {
   );
 }
 
-export function HomeProductCard({
+export const HomeProductCard = memo(function HomeProductCard({
   showFastSellingBadge = false,
   loadGalleryWhenVisible = false,
   showPurchaseControls = true,
@@ -180,4 +180,4 @@ export function HomeProductCard({
       ) : null}
     </div>
   );
-}
+});

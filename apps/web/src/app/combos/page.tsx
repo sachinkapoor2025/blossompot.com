@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { CountrySeoArticle } from "@/components/CountrySeoArticle";
-import { HomeProductCard } from "@/components/HomeProductCard";
-import { ListingFilterBar } from "@/components/ListingFilterBar";
+import { ComboListing } from "@/components/ComboListing";
 import { type ProductSort } from "@/components/ProductSortBar";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CatalogLoadError } from "@/components/CatalogLoadError";
@@ -84,16 +83,7 @@ async function CombosPageContent({ searchParams }: Props) {
       {categoryLoad.state === "error" ? (
         <CatalogLoadError />
       ) : combos.length > 0 ? (
-        <>
-          <Suspense fallback={<div className="mb-4 h-9" aria-hidden />}>
-            <ListingFilterBar count={combos.length} total={combos.length} />
-          </Suspense>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-stretch">
-            {combos.map((combo) => (
-              <HomeProductCard key={combo.slug} combo={combo} />
-            ))}
-          </div>
-        </>
+        <ComboListing combos={combos} sort={sort} />
       ) : (
         <p className="text-slate-500">
           No combos are currently available for {deliveryCountryName}.{" "}

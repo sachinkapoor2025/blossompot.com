@@ -21,6 +21,7 @@ export function ProductSortBar({ className = "" }: { className?: string }) {
 
   const onChange = (sort: ProductSort) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     if (sort === "featured") params.delete("sort");
     else params.set("sort", sort);
     const qs = params.toString();

@@ -22,6 +22,7 @@ import {
   shoppingSeoCountryStatus,
   ENABLED_SHOPPING_COUNTRIES_HEADER,
 } from "@/lib/location-seo-urls";
+import { retiredShoppingRedirect } from "@/lib/retired-not-found-urls";
 
 const ENABLED_CACHE_MS = 30_000;
 let enabledCache: { at: number; codes: string[] } | null = null;
@@ -73,6 +74,8 @@ export async function middleware(request: NextRequest) {
   let enabledForRequest: string[] | null = null;
   if (explicitCountry) {
     enabledForRequest = await loadEdgeEnabledShoppingCountries();
+    const retired = retiredShoppingRedirect(request.nextUrl.pathname, enabledForRequest);
+    if (retired) return redirectToPublicPath(request, retired);
     if (shoppingSeoCountryStatus(request.nextUrl.pathname, enabledForRequest) === "unavailable") {
       const guide = disabledFlowerDeliveryRedirect(request.nextUrl.pathname);
       if (guide) return redirectToPublicPath(request, guide);
