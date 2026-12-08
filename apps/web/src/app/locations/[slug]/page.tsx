@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import type { Product } from "@blossompot/shared";
 import { CityGeoTemplate, StateGeoTemplate } from "@/components/geo/GeoLocationTemplates";
 import { locationPublicPath } from "@/lib/content/seo-data";
@@ -56,7 +56,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function SeoLocationPage(props: Props) {
+export default async function SeoLocationPage(props: Props) {
+  const { slug } = await props.params;
+  const catalogIso = giftsCatalogCountryIso(slug);
+  if (catalogIso && !getGeoLocation(slug)) {
+    await notFoundIfShoppingCountryDisabled(giftsCatalogLocationHref(catalogIso));
+  } else {
+    const geo = getGeoLocation(slug);
+    if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) redirectInvalidUrlToHome();
+  }
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
       <SeoLocationContent {...props} />
@@ -73,7 +81,7 @@ async function SeoLocationContent({ params }: Props) {
   }
 
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) notFound();
+  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) redirectInvalidUrlToHome();
 
   let products: Product[] = [];
   try {

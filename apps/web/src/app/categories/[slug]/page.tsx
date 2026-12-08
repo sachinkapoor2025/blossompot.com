@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { api } from "@/lib/api";
 import { ProductGrid } from "@/components/ProductGrid";
 import type { ProductSort } from "@/components/ProductSortBar";
@@ -54,7 +54,7 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!isKnownCategorySlug(slug)) notFound();
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
   const path = await requestSeoPath(categoryHref(slug));
   await notFoundIfShoppingCountryDisabled(path);
   const seo = resolveCategoryPageSeo(slug, path);
@@ -66,7 +66,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function CategoryPage(props: Props) {
+export default async function CategoryPage(props: Props) {
+  const { slug } = await props.params;
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
+  const path = await requestSeoPath(categoryHref(slug));
+  await notFoundIfShoppingCountryDisabled(path);
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
       <CategoryPageContent {...props} />
@@ -79,7 +83,7 @@ async function CategoryPageContent({ params, searchParams }: Props) {
   const query = await searchParams;
   const sort = resolveSort(query.sort);
   const seoPath = await requestSeoPath(categoryHref(slug));
-  if (!isKnownCategorySlug(slug)) notFound();
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
   const hintedCountry = await peekStorefrontCountryHint(query.country);
   const earlyProducts = loadCategoryPageProducts(slug, hintedCountry);
   const [deliveryCountry, categoryData] = await Promise.all([

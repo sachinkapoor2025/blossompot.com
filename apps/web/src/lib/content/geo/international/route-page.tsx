@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { InternationalLocationPage } from "@/components/geo/InternationalLocationPage";
 import { pageMetadata } from "@/lib/seo";
 import { mergeProductsForCountry } from "@/lib/catalog-fallback";
@@ -58,7 +58,7 @@ export async function InternationalMarketPage({
   segments?: string[];
 }) {
   const loc = resolveInternationalPath(market, segments ?? []);
-  if (!loc || !isInternationalIndexable(loc)) notFound();
+  if (!loc || !isInternationalIndexable(loc)) redirectInvalidUrlToHome();
   const countryIso = loc.isoCountry?.trim().toUpperCase() ?? "";
   let products: Product[] = [];
   if (/^[A-Z]{2}$/.test(countryIso)) {

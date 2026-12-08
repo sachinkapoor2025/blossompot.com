@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { FlowerCard } from "@/components/flower-guide/FlowerCard";
@@ -21,7 +21,7 @@ export function seasonMetadata(slug: string): Metadata {
 
 export function SeasonGuidePage({ slug }: { slug: string }) {
   const page = seasonPages.find((s) => s.slug === slug);
-  if (!page) notFound();
+  if (!page) redirectInvalidUrlToHome();
   const flowers = page.flowers.map((s) => directoryBySlug(s)).filter((f): f is NonNullable<typeof f> => Boolean(f));
 
   return (

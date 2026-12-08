@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cache, Suspense } from "react";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { ProductPageSkeleton } from "@/components/route-skeletons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -88,7 +88,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function ProductPage(props: Props) {
+export default async function ProductPage(props: Props) {
+  const { slug } = await props.params;
+  const hinted = await loadProductForHint(slug);
+  // Hidden and missing products are not storefront pages. A product that loaded
+  // and is visible, including one that cannot be delivered to the current ZIP,
+  // stays on this URL.
+  if (hinted.country && (!hinted.loaded || !isProductStorefrontVisible(hinted.loaded.product))) {
+    redirectInvalidUrlToHome();
+  }
   return (
     <Suspense fallback={<ProductPageSkeleton />}>
       <ProductPageContent {...props} />
@@ -109,9 +117,9 @@ async function ProductPageContent({ params }: Props) {
     );
   }
   const loaded = hinted.loaded;
-  if (!loaded) notFound();
+  if (!loaded) redirectInvalidUrlToHome();
   const product = loaded.product;
-  if (!isProductStorefrontVisible(product)) notFound();
+  if (!isProductStorefrontVisible(product)) redirectInvalidUrlToHome();
 
   const visibleForCountry = productVisibleForDeliveryCountry(product, countryIso);
   if (

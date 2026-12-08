@@ -198,7 +198,7 @@ describe("retired not-found URLs", () => {
       const shoppingDest = RETIRED_SHOPPING_REDIRECTS[path];
       assert.equal(Boolean(staticDest) !== Boolean(shoppingDest), true, path);
       const destination = staticDest ?? shoppingDest;
-      assert.equal(destination?.startsWith("/"), true, path);
+      assert.equal(destination, "/", path);
       assert.equal(NOT_FOUND_PATHS.includes(destination!), false, path);
       if (staticDest) {
         assert.equal(sources.has(path), true, path);
@@ -213,19 +213,20 @@ describe("retired not-found URLs", () => {
   it("keeps a retired shopping URL when that country is enabled", () => {
     assert.equal(retiredShoppingRedirect("/flowers-to-uae", ["US", "AE"]), null);
     assert.equal(retiredShoppingRedirect("/hampers-to-australia/", ["AU"]), null);
-    assert.equal(retiredShoppingRedirect("/flowers-to-uae", ["US"]), "/flowers");
-    assert.equal(retiredShoppingRedirect("/gifts-to-be", ["US"]), "/products");
+    assert.equal(retiredShoppingRedirect("/flowers-to-uae", ["US"]), "/");
+    assert.equal(retiredShoppingRedirect("/gifts-to-be", ["US"]), "/");
     assert.equal(retiredShoppingRedirect("/cakes-to-uk", ["US"]), null);
   });
 
   it("redirects sample products and broken crawler URLs", () => {
     const rules = retiredStaticRedirectRules();
-    assert.equal(rules.some((rule) => rule.source === "/products/sample-:slug" && rule.destination === "/products"), true);
-    assert.equal(RETIRED_STATIC_REDIRECTS["/robots.txt-Robots.txt"], "/robots.txt");
-    assert.equal(RETIRED_STATIC_REDIRECTS["/sitemap.xml-Sitemap"], "/sitemap.xml");
+    assert.equal(rules.some((rule) => rule.source === "/products/sample-:slug" && rule.destination === "/"), true);
+    assert.equal(rules.some((rule) => rule.source === "/"), false);
+    assert.equal(RETIRED_STATIC_REDIRECTS["/robots.txt-Robots.txt"], "/");
+    assert.equal(RETIRED_STATIC_REDIRECTS["/sitemap.xml-Sitemap"], "/");
     assert.equal(RETIRED_STATIC_REDIRECTS["/$"], "/");
-    assert.equal(RETIRED_STATIC_REDIRECTS["/gifts-to-"], "/products");
-    assert.equal(RETIRED_STATIC_REDIRECTS["/cakes-Cakes"], "/cakes");
-    assert.equal(RETIRED_STATIC_REDIRECTS["/blog/cake-delivery-birmingham"], "/blog/online-cake-delivery-usa");
+    assert.equal(RETIRED_STATIC_REDIRECTS["/gifts-to-"], "/");
+    assert.equal(RETIRED_STATIC_REDIRECTS["/cakes-Cakes"], "/");
+    assert.equal(RETIRED_STATIC_REDIRECTS["/blog/cake-delivery-birmingham"], "/");
   });
 });

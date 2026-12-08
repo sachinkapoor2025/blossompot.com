@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { FlowerCard } from "@/components/flower-guide/FlowerCard";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OccasionPage({ params }: Props) {
   const { slug } = await params;
   const page = getOccasionGuide(slug);
-  if (!page) notFound();
+  if (!page) redirectInvalidUrlToHome();
   const flowers = page.recommended.map((s) => directoryBySlug(s)).filter((f): f is NonNullable<typeof f> => Boolean(f));
   const locations = featuredFlowerLocations(6);
 

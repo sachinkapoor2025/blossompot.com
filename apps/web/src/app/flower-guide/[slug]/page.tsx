@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { FlowerCard } from "@/components/flower-guide/FlowerCard";
@@ -52,10 +52,10 @@ export default async function FlowerGuidePage({ params }: Props) {
     "flower-glossary",
     "identify",
   ]);
-  if (reserved.has(slug)) notFound();
+  if (reserved.has(slug)) redirectInvalidUrlToHome();
 
   const guide = getPublishedGuide(slug);
-  if (!guide || !isFlowerGuideIndexable(guide.status)) notFound();
+  if (!guide || !isFlowerGuideIndexable(guide.status)) redirectInvalidUrlToHome();
 
   const related = guide.relatedFlowers
     .map((s) => directoryBySlug(s))

@@ -22,6 +22,7 @@ import {
   shoppingSeoCountryStatus,
   ENABLED_SHOPPING_COUNTRIES_HEADER,
 } from "@/lib/location-seo-urls";
+import { invalidLocalContentPath } from "@/lib/invalid-local-paths";
 import { retiredShoppingRedirect } from "@/lib/retired-not-found-urls";
 
 const ENABLED_CACHE_MS = 30_000;
@@ -68,6 +69,10 @@ export async function middleware(request: NextRequest) {
       "https://www.blossompot.com"
     );
     return NextResponse.redirect(dest, 301);
+  }
+
+  if (invalidLocalContentPath(request.nextUrl.pathname)) {
+    return redirectToPublicPath(request, "/", 307, false);
   }
 
   const explicitCountry = explicitShoppingSeoCountry(request.nextUrl.pathname);
@@ -145,15 +150,21 @@ export async function middleware(request: NextRequest) {
  * Absolute 301. Cloning nextUrl on Amplify can keep the internal :3000 port,
  * so production hosts are built from the public www origin.
  */
-function redirectToPublicPath(request: NextRequest, pathname: string): NextResponse {
+function redirectToPublicPath(
+  request: NextRequest,
+  pathname: string,
+  status: 301 | 307 = 301,
+  keepSearch = true
+): NextResponse {
   const hostHeader = request.headers.get("host") ?? "www.blossompot.com";
   const hostname = hostHeader.split(":")[0]?.toLowerCase();
   const origin =
     hostname === "blossompot.com" || hostname === "www.blossompot.com"
       ? "https://www.blossompot.com"
       : `${request.nextUrl.protocol}//${hostHeader}`;
-  const dest = new URL(`${pathname}${request.nextUrl.search}`, origin);
-  const response = NextResponse.redirect(dest, 301);
+  const search = keepSearch ? request.nextUrl.search : "";
+  const dest = new URL(`${pathname}${search}`, origin);
+  const response = NextResponse.redirect(dest, status);
   stampBotHeaders(response, request);
   return response;
 }
