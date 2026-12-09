@@ -16,6 +16,7 @@ describe("USA footer topic heading", () => {
     assert.equal(footerUsaTopicHeading("/hampers-to-usa"), "Hampers Deliver in USA");
     assert.equal(footerUsaTopicHeading("/combos"), "Combos Deliver in USA");
     assert.equal(footerUsaTopicHeading("/gift-catalog"), "Flower & Cake Combo Deliver in USA");
+    assert.equal(footerUsaTopicHeading("/flower-cake-combos-to-usa"), "Flower & Cake Combo Deliver in USA");
   });
 
   it("keeps the existing label on unrelated routes", () => {

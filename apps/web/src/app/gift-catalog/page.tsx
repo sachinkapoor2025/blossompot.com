@@ -7,6 +7,7 @@ import { ListingPageSkeleton } from "@/components/route-skeletons";
 import { loadProducts } from "@/lib/product-loader";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { pageMetadata } from "@/lib/seo";
+import { flowerCakeCombosPath } from "@/lib/site";
 import { flowerCakeCombos, resolveDeliveryCountry } from "@blossompot/shared";
 import type { StorefrontCombo } from "@/lib/combos-page";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Flower & Cake Combos — One Flower with One Cake | BlossomPot",
   description:
     "Shop flower and cake combinations. Each combo pairs one flower or bouquet with one celebration cake for delivery.",
-  path: "/gift-catalog",
+  path: flowerCakeCombosPath,
 });
 
 export const dynamic = "force-dynamic";

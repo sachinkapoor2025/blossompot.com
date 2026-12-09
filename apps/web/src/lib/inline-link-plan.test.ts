@@ -64,6 +64,7 @@ const STATIC = new Set([
   "/editorial-policy",
   "/become-a-vendor",
   "/gift-catalog",
+  "/flower-cake-combos-to-usa",
   "/flower-delivery-usa",
   "/flower-delivery-uk",
   "/flower-delivery-canada",

@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { Suspense } from "react";
 import Link from "next/link";
-import { site, navItems, whatsappChatUrl, whatsappLinkLabel } from "@/lib/site";
+import { site, navItems, flowerCakeCombosPath, whatsappChatUrl, whatsappLinkLabel } from "@/lib/site";
 import { PaymentMethodIcons } from "@/components/PaymentMethodIcons";
 import { ShopLocationLink } from "@/components/ShopLocationLink";
 import { SiteLogoLink } from "@/components/SiteLogo";
@@ -103,7 +103,7 @@ const SOCIAL_LINKS: {
 
 const footerShopLinks = [
   ...navItems.filter((item) => "category" in item && item.category),
-  ...navItems.filter((item) => item.href === "/gift-catalog"),
+  ...navItems.filter((item) => item.href === flowerCakeCombosPath),
 ];
 
 const linkClass = "text-slate-700 hover:text-primary hover:underline";

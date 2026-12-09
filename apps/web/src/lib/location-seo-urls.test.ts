@@ -74,6 +74,8 @@ describe("location SEO shop URLs", () => {
     assert.equal(isLocationUrlExemptPath("/countries"), true);
     assert.equal(isLocationUrlExemptPath("/flower-delivery-usa"), true);
     assert.equal(isLocationUrlExemptPath("/gift-catalog"), true);
+    assert.equal(isLocationUrlExemptPath("/flower-cake-combos-to-usa"), true);
+    assert.equal(shopPathForLocation("/flower-cake-combos-to-usa", "GB"), "/flower-cake-combos-to-usa");
     assert.equal(shopPathForLocation("/", "US"), "/");
     assert.equal(shopPathForLocation("/remember", "GB"), "/remember");
     assert.equal(shopPathForLocation("/flower-delivery-usa", "GB"), "/flower-delivery-uk");

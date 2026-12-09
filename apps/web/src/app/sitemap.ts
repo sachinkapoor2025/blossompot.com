@@ -4,7 +4,7 @@ import { isProductSearchIndexable, dedupeStorefrontProducts, type Product } from
 import { siteUrl } from "@/lib/env";
 import { categoryHref } from "@/lib/category-urls";
 import { shoppingCountrySitemapPaths } from "@/lib/location-seo-urls";
-import { categoryOrder } from "@/lib/site";
+import { categoryOrder, flowerCakeCombosPath } from "@/lib/site";
 import { listAllBlogPosts } from "@/lib/content/blog-posts";
 import { allCollectionSlugs } from "@/lib/collections";
 import { publishedGeoLocations } from "@/lib/content/geo/locations";
@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: `${siteUrl}/gift-catalog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}${flowerCakeCombosPath}`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/products`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/reviews`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

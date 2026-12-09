@@ -59,6 +59,9 @@ export const site = {
   accentColor: "#1A3D34",
 } as const;
 
+/** Public URL for the “Send Flower & Cake Combos to USA” page. */
+export const flowerCakeCombosPath = "/flower-cake-combos-to-usa";
+
 /** Featured gift collections in the header mega-menu style. */
 export const giftSetsMenu = {
   label: "Gift Collections",
@@ -67,7 +70,7 @@ export const giftSetsMenu = {
     { label: "Flower Bouquets", href: categoryHref("flower-bouquets"), category: "flower-bouquets" },
     { label: "Cakes", href: categoryHref("cakes"), category: "cakes" },
     { label: "Gift Hampers", href: categoryHref("gift-hampers"), category: "gift-hampers" },
-    { label: "Gift Catalog", href: "/gift-catalog" },
+    { label: "Gift Catalog", href: flowerCakeCombosPath },
   ],
 } as const;
 
@@ -84,7 +87,7 @@ export const navItems = [
   { label: "New Year", href: categoryHref("new-year"), category: "new-year" },
   { label: "Valentine's", href: categoryHref("valentines-day-gifts"), category: "valentines-day-gifts" },
   { label: "Hampers", href: categoryHref("gift-hampers"), category: "gift-hampers" },
-  { label: "Flower & Cake Combo", href: "/gift-catalog" },
+  { label: "Flower & Cake Combo", href: flowerCakeCombosPath },
 ] as const;
 
 export type CityNavLink = {

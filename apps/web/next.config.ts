@@ -73,6 +73,8 @@ const nextConfig: NextConfig = {
       { source: "/christmas-to-:country/", destination: "/christmas-gifts-to-:country", statusCode: 301 },
       { source: "/new-year-to-:country", destination: "/new-year-gifts-to-:country", statusCode: 301 },
       { source: "/new-year-to-:country/", destination: "/new-year-gifts-to-:country", statusCode: 301 },
+      { source: "/gift-catalog", destination: "/flower-cake-combos-to-usa", statusCode: 301 },
+      { source: "/gift-catalog/", destination: "/flower-cake-combos-to-usa", statusCode: 301 },
     ];
   },
   async rewrites() {
@@ -80,6 +82,8 @@ const nextConfig: NextConfig = {
       ...specialDayRewriteRules(),
       ...categoryRewriteRules(),
       ...giftsCatalogCountryRewrites(),
+      { source: "/flower-cake-combos-to-usa", destination: "/gift-catalog" },
+      { source: "/flower-cake-combos-to-usa/", destination: "/gift-catalog" },
       { source: "/gifts-to-:slug", destination: "/locations/:slug" },
     ];
   },
