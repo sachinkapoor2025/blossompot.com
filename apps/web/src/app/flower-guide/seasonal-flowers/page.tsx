@@ -43,16 +43,16 @@ export default function SeasonalFlowersPage() {
         </ul>
         <h2 className="font-display text-3xl text-primary mt-12">Monthly flower calendar</h2>
         <p className="mt-2 text-slate-600">
-          Northern Hemisphere months are the default for the USA, Canada, the UK and most of Europe.
-          Australia is listed separately because the seasons are reversed.
+          Northern Hemisphere months are the default for USA delivery.
+          The southern column shows the reversed growing season.
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className="text-left border-b border-[#eadfd8]">
                 <th className="py-2 pr-3">Month</th>
-                <th className="py-2 pr-3">USA / Canada / UK / Europe</th>
-                <th className="py-2 pr-3">Australia</th>
+                <th className="py-2 pr-3">USA / Northern Hemisphere</th>
+                <th className="py-2 pr-3">Southern Hemisphere</th>
                 <th className="py-2">Note</th>
               </tr>
             </thead>

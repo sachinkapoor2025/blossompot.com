@@ -4,24 +4,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LocationSelector } from "@/components/geo/LocationSelector";
 import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
-import {
-  getInternationalLocation,
-  internationalPath,
-  isInternationalIndexable,
-  MARKET_SLUGS,
-} from "@/lib/content/geo/international";
-import { flowerDeliveryCountryIso } from "@/lib/content/country-flower-delivery";
 import { marketingPageInlineLinks } from "@/lib/content/page-inline-links";
 import { applyInlineLinks } from "@/lib/inline-links";
-import { publicFlowerDeliveryHref } from "@/lib/location-seo-urls";
 import { locationPublicPath } from "@/lib/content/seo-data";
-import { countriesMenu } from "@/lib/site";
-import { loadEnabledShoppingCountryCodes } from "@/lib/storefront-country";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Where BlossomPot Operates — USA Delivery & International Ordering",
+  title: "Where BlossomPot Delivers in the USA",
   description:
-    "BlossomPot delivers gifts across the United States. Shoppers in Canada, Australia, the UK, and Europe can order for a US address. Browse country hubs.",
+    "BlossomPot delivers flowers, cakes, and gifts across the United States. Browse states, cities, and flower delivery in the USA.",
   path: "/locations",
 });
 
@@ -33,17 +23,10 @@ const usaExamples = [
   { label: "Los Angeles", slug: "los-angeles" },
 ];
 
-export default async function LocationsHubPage() {
-  const enabledCountries = await loadEnabledShoppingCountryCodes();
-  const flowerLinks = countriesMenu.items.filter(
-    (item) => publicFlowerDeliveryHref(flowerDeliveryCountryIso(item.slug), enabledCountries) === item.href
-  );
+export default function LocationsHubPage() {
   const inlineLinks = marketingPageInlineLinks.locations;
   const usedHrefs = new Set<string>();
   const usedPhrases = new Set<string>();
-  const markets = MARKET_SLUGS.map((slug) => getInternationalLocation(slug)).filter(
-    (m): m is NonNullable<typeof m> => Boolean(m && isInternationalIndexable(m))
-  );
 
   return (
     <div className="site-container py-10">
@@ -53,37 +36,22 @@ export default async function LocationsHubPage() {
             { name: "Home", path: "/" },
             { name: "Locations", path: "/locations" },
           ]),
-          itemListJsonLd(
-            "BlossomPot location hubs",
-            markets.map((m) => ({ name: m.label, path: internationalPath(m) }))
-          ),
+          itemListJsonLd("USA delivery locations", [
+            ...usaExamples.map((ex) => ({ name: `Gifts to ${ex.label}`, path: locationPublicPath(ex.slug) })),
+            { name: "Full USA index", path: "/delivery-locations" },
+            { name: "Flower Delivery in USA", path: "/flower-delivery-usa" },
+          ]),
         ]}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Locations" }]} />
-      <h1 className="text-3xl font-bold text-primary mb-3">Where we operate</h1>
+      <h1 className="text-3xl font-bold text-primary mb-3">Where we deliver</h1>
       <p className="text-slate-600 mb-6 leading-relaxed">
         {applyInlineLinks(
-          "BlossomPot’s live delivery destination is the United States — all 50 states, DC, and Puerto Rico. Shoppers in Canada, Australia, the United Kingdom, and other European countries can order on this site and send flowers, cakes, and hampers to a US address. We do not invent local florist shops abroad. Country and city guides below explain how ordering works from those places, with unique time-zone and checkout notes. Thin or unfinished markets stay unpublished.",
+          "BlossomPot delivers flowers, cakes, and hampers across the United States — all 50 states, DC, and Puerto Rico. Same-day delivery depends on the recipient ZIP and the time you order. Browse states and cities below for delivery details.",
           inlineLinks,
           { usedHrefs, usedPhrases, currentPath: "/locations" }
         )}
       </p>
-
-      <section className="mb-10">
-        <h2 className="text-xl font-bold text-primary mb-3">Markets</h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {markets.map((market) => (
-            <li key={market.slug} className="rounded-xl border border-slate-200 bg-white p-4">
-              <h3 className="font-display font-semibold text-primary mb-1">
-                <Link href={internationalPath(market)} className="hover:underline">
-                  {market.label}
-                </Link>
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{market.availability}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section className="mb-10">
         <h2 className="text-xl font-bold text-primary mb-3">USA destination examples</h2>
@@ -103,23 +71,16 @@ export default async function LocationsHubPage() {
         </ul>
       </section>
 
-      {flowerLinks.length > 0 ? (
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-primary mb-3">Flower delivery by country</h2>
-          <p className="text-slate-700 mb-3 leading-relaxed">
-            Flower delivery landing pages for countries where delivery is live. Other country hubs above explain how to order gifts to a US address.
-          </p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {flowerLinks.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-nav hover:underline">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-primary mb-3">Flower delivery in the USA</h2>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <li>
+            <Link href="/flower-delivery-usa" className="text-nav hover:underline">
+              Flower Delivery in USA
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <LocationSelector />
     </div>

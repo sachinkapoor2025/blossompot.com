@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) {
+  if (!geo || !assertGeoLocationComplete(geo)) {
     return { title: "Gift Delivery", robots: { index: false, follow: false } };
   }
   const path = locationPublicPath(slug);
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: doc?.description || geoPageDescription(geo),
     path,
     absoluteTitle: true,
+    noIndex: !isGeoPublished(geo),
   });
 }
 
@@ -63,7 +64,7 @@ export default async function SeoLocationPage(props: Props) {
     await notFoundIfShoppingCountryDisabled(giftsCatalogLocationHref(catalogIso));
   } else {
     const geo = getGeoLocation(slug);
-    if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) redirectInvalidUrlToHome();
+    if (!geo || !assertGeoLocationComplete(geo)) redirectInvalidUrlToHome();
   }
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
@@ -81,7 +82,7 @@ async function SeoLocationContent({ params }: Props) {
   }
 
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) redirectInvalidUrlToHome();
+  if (!geo || !assertGeoLocationComplete(geo)) redirectInvalidUrlToHome();
 
   let products: Product[] = [];
   try {

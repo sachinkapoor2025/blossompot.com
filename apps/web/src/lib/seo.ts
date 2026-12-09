@@ -155,7 +155,7 @@ export function organizationJsonLd() {
       "Send flowers and gifts across the USA",
       "Order flowers, cakes, and gifts online",
       "Gift hampers USA",
-      "Worldwide flower delivery",
+      "USA flower delivery",
       "Personalized gifts USA",
       "Flower meanings and care guides",
       "Seasonal flower calendar",
@@ -174,13 +174,7 @@ export function onlineStoreJsonLd() {
     image: canonical(site.logoSrc),
     email: site.supportEmail,
     ...(site.phone ? { telephone: site.phone } : {}),
-    areaServed: [
-      { "@type": "Country", name: "United States" },
-      { "@type": "Country", name: "United Kingdom" },
-      { "@type": "Country", name: "Canada" },
-      { "@type": "Country", name: "Australia" },
-      { "@type": "Country", name: "United Arab Emirates" },
-    ],
+    areaServed: [{ "@type": "Country", name: "United States" }],
     parentOrganization: { "@id": `${siteUrl}/#organization` },
   };
 }
@@ -392,9 +386,9 @@ export function howToSendGiftJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How to send flowers, cakes & gifts online worldwide",
+    name: "How to send flowers, cakes & gifts online in the USA",
     description:
-      "Order flowers, cakes, bouquets, and curated gifts for worldwide delivery with BlossomPot.",
+      "Order flowers, cakes, bouquets, and curated gifts for USA delivery with BlossomPot.",
     totalTime: "P7D",
     step: [
       {
@@ -426,8 +420,8 @@ export function howToSendGiftJsonLd() {
       {
         "@type": "HowToStep",
         position: 5,
-        name: "Receive worldwide delivery",
-        text: "BlossomPot delivers worldwide. Timing depends on the recipient country, with faster windows to many cities when available.",
+        name: "Receive USA delivery",
+        text: "BlossomPot delivers across the USA. Timing depends on the US recipient address, with faster windows to many cities when available.",
       },
     ],
   };
@@ -442,7 +436,7 @@ export function contactPageJsonLd() {
     "@type": "ContactPage",
     name: `Contact ${site.name}`,
     url: canonical("/contact"),
-    description: `Contact ${site.name} for flower, cake, and gift delivery support worldwide.`,
+    description: `Contact ${site.name} for flower, cake, and gift delivery support in the USA.`,
     mainEntity: { "@id": `${siteUrl}/#organization` },
   };
 }

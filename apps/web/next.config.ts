@@ -23,7 +23,29 @@ const nextConfig: NextConfig = {
   },
   expireTime: 300,
   async redirects() {
+    const usaDelivery = "/flower-delivery-usa";
+    const toUsa = (source: string) => [
+      { source, destination: usaDelivery, statusCode: 301 as const },
+      { source: source.endsWith("/") ? source : `${source}/`, destination: usaDelivery, statusCode: 301 as const },
+    ];
     return [
+      // USA state/city aliases stay on their own gift pages. Everything else under /locations is not a delivery destination.
+      { source: "/locations/united-states/:state/:city", destination: "/gifts-to-:city", statusCode: 301 },
+      { source: "/locations/united-states/:state/:city/", destination: "/gifts-to-:city", statusCode: 301 },
+      { source: "/locations/united-states/:state", destination: "/gifts-to-:state", statusCode: 301 },
+      { source: "/locations/united-states/:state/", destination: "/gifts-to-:state", statusCode: 301 },
+      ...toUsa("/locations/united-states"),
+      ...toUsa("/locations"),
+      ...toUsa("/locations/canada"),
+      { source: "/locations/canada/:path*", destination: usaDelivery, statusCode: 301 },
+      ...toUsa("/locations/australia"),
+      { source: "/locations/australia/:path*", destination: usaDelivery, statusCode: 301 },
+      ...toUsa("/locations/europe"),
+      { source: "/locations/europe/:path*", destination: usaDelivery, statusCode: 301 },
+      ...toUsa("/flower-delivery-uk"),
+      ...toUsa("/flower-delivery-canada"),
+      ...toUsa("/flower-delivery-australia"),
+      ...toUsa("/flower-delivery-uae"),
       ...categoryRedirectRules(),
       ...legacyRedirectRules(),
       { source: "/cities/:slug", destination: "/gifts-to-:slug", statusCode: 301 },

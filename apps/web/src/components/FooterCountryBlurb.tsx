@@ -12,7 +12,7 @@ export function FooterCountryBlurb() {
     <p className="text-slate-600 leading-relaxed mb-3">
       {applyInlineLinks(
         localizeCopyForCountry(
-          "Flowers, cakes, and thoughtful gifts delivered across the Worldwide. Premium online gifting for every celebration.",
+          "Flowers, cakes, and thoughtful gifts delivered across the USA. Premium online gifting for every celebration.",
           iso
         ),
         [],

@@ -5,6 +5,7 @@ import {
   disabledFlowerDeliveryRedirect,
   giftsCatalogLocationHref,
   publicFlowerDeliveryHref,
+  usaOnlyDeliveryRedirect,
   isExistingGiftsToSeoPage,
   isLocationUrlExemptPath,
   localizeCopyForCountry,
@@ -32,17 +33,22 @@ describe("location SEO shop URLs", () => {
 
   it("sends disabled flower-delivery URLs to the published country guide", () => {
     assert.equal(publicFlowerDeliveryHref("US", ["US"]), "/flower-delivery-usa");
-    assert.equal(publicFlowerDeliveryHref("GB", ["US", "GB"]), "/flower-delivery-uk");
-    assert.equal(publicFlowerDeliveryHref("GB", ["US"]), "/locations/europe/united-kingdom");
-    assert.equal(publicFlowerDeliveryHref("CA", ["US"]), "/locations/canada");
-    assert.equal(publicFlowerDeliveryHref("AU", ["US"]), "/locations/australia");
-    assert.equal(publicFlowerDeliveryHref("AE", ["US"]), null);
-    assert.equal(publicFlowerDeliveryHref("AE", ["US", "AE"]), "/flower-delivery-uae");
-    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-uk"), "/locations/europe/united-kingdom");
-    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-canada/"), "/locations/canada");
-    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-australia"), "/locations/australia");
-    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-uae"), null);
+    assert.equal(publicFlowerDeliveryHref("GB", ["US", "GB"]), "/flower-delivery-usa");
+    assert.equal(publicFlowerDeliveryHref("GB", ["US"]), "/flower-delivery-usa");
+    assert.equal(publicFlowerDeliveryHref("CA", ["US"]), "/flower-delivery-usa");
+    assert.equal(publicFlowerDeliveryHref("AU", ["US"]), "/flower-delivery-usa");
+    assert.equal(publicFlowerDeliveryHref("AE", ["US"]), "/flower-delivery-usa");
+    assert.equal(publicFlowerDeliveryHref("AE", ["US", "AE"]), "/flower-delivery-usa");
+    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-uk"), "/flower-delivery-usa");
+    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-canada/"), "/flower-delivery-usa");
+    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-australia"), "/flower-delivery-usa");
+    assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-uae"), "/flower-delivery-usa");
     assert.equal(disabledFlowerDeliveryRedirect("/flower-delivery-usa"), null);
+    assert.equal(usaOnlyDeliveryRedirect("/locations/canada"), "/flower-delivery-usa");
+    assert.equal(usaOnlyDeliveryRedirect("/locations/europe/united-kingdom"), "/flower-delivery-usa");
+    assert.equal(usaOnlyDeliveryRedirect("/flowers-to-uk"), "/flowers-to-usa");
+    assert.equal(usaOnlyDeliveryRedirect("/gifts-to-uk"), "/gifts-to-usa");
+    assert.equal(usaOnlyDeliveryRedirect("/locations/united-states/california"), null);
   });
 
   it("parses location shop paths and rewrites internally", () => {
@@ -78,13 +84,13 @@ describe("location SEO shop URLs", () => {
     assert.equal(shopPathForLocation("/flower-cake-combos-to-usa", "GB"), "/flower-cake-combos-to-usa");
     assert.equal(shopPathForLocation("/", "US"), "/");
     assert.equal(shopPathForLocation("/remember", "GB"), "/remember");
-    assert.equal(shopPathForLocation("/flower-delivery-usa", "GB"), "/flower-delivery-uk");
+    assert.equal(shopPathForLocation("/flower-delivery-usa", "GB"), "/flower-delivery-usa");
   });
 
   it("updates category URLs when the selected country changes", () => {
     assert.equal(shopPathForLocation("/flowers", "US"), "/flowers-to-usa");
-    assert.equal(shopPathForLocation("/flowers-to-usa", "GB"), "/flowers-to-uk");
-    assert.equal(shopPathForLocation("/hampers-to-usa", "GB"), "/hampers-to-uk");
+    assert.equal(shopPathForLocation("/flowers-to-usa", "GB"), "/flowers-to-usa");
+    assert.equal(shopPathForLocation("/hampers-to-usa", "GB"), "/hampers-to-usa");
     assert.equal(shopPathForLocation("/flowers-to-usa", null), "/flowers");
     assert.equal(shopPathForLocation("/products", "US"), "/gifts-to-usa");
   });
@@ -144,13 +150,13 @@ describe("location SEO shop URLs", () => {
     assert.equal(countryIsoFromPathname("/", "GB"), "GB");
   });
 
-  it("keeps a known page or cookie country and falls unknown codes back to the US", () => {
+  it("resolves every known delivery signal to the USA", () => {
     assert.equal(
       resolveStorefrontCountryIso({
         pathname: "/flower-delivery-uk",
         cookieCountry: "US",
       }),
-      "GB"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
@@ -163,26 +169,26 @@ describe("location SEO shop URLs", () => {
       resolveStorefrontCountryIso({
         pathname: "/flower-delivery-canada",
       }),
-      "CA"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
         pathname: "/flower-delivery-uae",
       }),
-      "AE"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
         pathname: "/flower-delivery-australia",
       }),
-      "AU"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
         pathname: "/flowers",
         cookieCountry: "GB",
       }),
-      "GB"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
@@ -190,7 +196,7 @@ describe("location SEO shop URLs", () => {
         searchCountry: "AE",
         cookieCountry: "US",
       }),
-      "AE"
+      "US"
     );
     assert.equal(
       resolveStorefrontCountryIso({
@@ -199,7 +205,7 @@ describe("location SEO shop URLs", () => {
       }),
       "US"
     );
-    assert.equal(withCountryQuery("/products?search=roses", "GB"), "/products?search=roses&country=GB");
+    assert.equal(withCountryQuery("/products?search=roses", "GB"), "/products?search=roses&country=US");
     assert.equal(withCountryQuery("/products?search=roses", "US"), "/products?search=roses&country=US");
   });
 });

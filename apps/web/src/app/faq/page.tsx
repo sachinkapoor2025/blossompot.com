@@ -30,9 +30,9 @@ export async function generateMetadata({
     });
   }
   return pageMetadata({
-    title: "FAQ — Flowers, Cakes & Gifts Worldwide",
+    title: "FAQ — Flowers, Cakes & Gifts USA",
     description:
-      "Frequently asked questions about BlossomPot: worldwide delivery windows, gift messages, payments, and returns.",
+      "Frequently asked questions about BlossomPot: USA delivery windows, gift messages, payments, and returns.",
     path: "/faq",
   });
 }

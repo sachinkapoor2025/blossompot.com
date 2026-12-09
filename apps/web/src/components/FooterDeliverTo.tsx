@@ -1,20 +1,18 @@
 "use client";
 
-import { Suspense, use, useId, useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   COUNTRY_HUB,
   footerCityColumns,
-  isLocalFooterCityMenu,
   localCityMenu,
   shoppingSafeCityMenu,
   type CityMenuContent,
 } from "@/lib/city-menu-core";
-import { useDeliveryLocation } from "@/lib/delivery-location-context";
 import { footerUsaTopicHeading } from "@/lib/footer-usa-topic";
 import { useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
-import { countryDisplayName, countryIsoFromPathname, publicFlowerDeliveryHref } from "@/lib/location-seo-urls";
+import { countryDisplayName, publicFlowerDeliveryHref } from "@/lib/location-seo-urls";
 import { countriesMenu, cityNavHref } from "@/lib/site";
 
 const linkClass = "text-slate-700 hover:text-primary hover:underline";
@@ -30,60 +28,16 @@ export function FooterDeliverToFallback() {
   );
 }
 
-const internationalMenuCache = new Map<string, Promise<CityMenuContent>>();
-
-function internationalMenu(iso: string): Promise<CityMenuContent> {
-  const key = iso.trim().toUpperCase();
-  let pending = internationalMenuCache.get(key);
-  if (!pending) {
-    pending = import("@/lib/city-menu-international").then((mod) => mod.internationalCityMenu(key));
-    internationalMenuCache.set(key, pending);
-  }
-  return pending;
-}
-
-/**
- * Delivery column. Country follows the header selection, the page URL, or the saved location.
- * US and UAE menus are local. The international registry loads only once `loadInternationalCities` is true.
- */
+/** USA delivery column. City links stay on published US state and city pages. */
 export function FooterDeliverTo({
   idPrefix = "footer-cities",
   showHeading = true,
-  loadInternationalCities = false,
 }: {
   idPrefix?: string;
   showHeading?: boolean;
   loadInternationalCities?: boolean;
 }) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const { location, ready, pendingCountry } = useDeliveryLocation();
-  const pathIso = countryIsoFromPathname(pathname, searchParams.get("country"));
-  const iso = (pendingCountry ?? pathIso ?? (ready ? location?.countryCode : null) ?? "US").trim().toUpperCase();
-  if (isLocalFooterCityMenu(iso)) {
-    return <FooterCityColumn idPrefix={idPrefix} showHeading={showHeading} iso={iso} menu={localCityMenu(iso)} />;
-  }
-  if (!loadInternationalCities) {
-    return <FooterCityColumn idPrefix={idPrefix} showHeading={showHeading} iso={iso} menu={null} />;
-  }
-  return (
-    <Suspense fallback={<FooterCityColumn idPrefix={idPrefix} showHeading={showHeading} iso={iso} menu={null} />}>
-      <InternationalFooterCities idPrefix={idPrefix} showHeading={showHeading} iso={iso} />
-    </Suspense>
-  );
-}
-
-function InternationalFooterCities({
-  idPrefix,
-  showHeading,
-  iso,
-}: {
-  idPrefix: string;
-  showHeading: boolean;
-  iso: string;
-}) {
-  const menu = use(internationalMenu(iso));
-  return <FooterCityColumn idPrefix={idPrefix} showHeading={showHeading} iso={iso} menu={menu} />;
+  return <FooterCityColumn idPrefix={idPrefix} showHeading={showHeading} iso="US" menu={localCityMenu("US")} />;
 }
 
 function FooterCityColumn({
@@ -122,7 +76,7 @@ function FooterCityColumn({
   const visible = columns ? (expanded ? columns.all : columns.preview) : [];
   const canToggle = columns ? columns.all.length > columns.preview.length : false;
   const allLabel = safeMenu?.allLabel ?? hub?.label ?? "All locations";
-  const allHref = safeMenu?.allHref ?? hub?.href ?? "/locations";
+  const allHref = safeMenu?.allHref ?? hub?.href ?? "/delivery-locations";
 
   return (
     <div className="min-w-0" aria-busy={menu ? undefined : true}>

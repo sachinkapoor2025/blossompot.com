@@ -13,9 +13,9 @@ import { pageMetadata, canonical } from "@/lib/seo";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Customer Reviews — Flowers, Cakes & Gifts Worldwide",
+  title: "Customer Reviews — Flowers, Cakes & Gifts USA",
   description:
-    "Read customer reviews of BlossomPot flower, cake, and gift delivery worldwide. Find Google, Trustpilot, and local review sites for your country, and share your experience after delivery.",
+    "Read customer reviews of BlossomPot flower, cake, and gift delivery across the USA. Find Google, Trustpilot, and local review sites for your country, and share your experience after delivery.",
   path: "/reviews",
 });
 
@@ -27,7 +27,7 @@ function reviewsPageJsonLd(ratingValue: number, reviewCount: number) {
     "@type": "WebPage",
     name: `Customer Reviews — ${site.name}`,
     url: canonical("/reviews"),
-    description: "Customer reviews for BlossomPot flower, cake, and gift delivery worldwide.",
+    description: "Customer reviews for BlossomPot flower, cake, and gift delivery across the USA.",
     mainEntity: {
       "@type": "Organization",
       name: site.name,

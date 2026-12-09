@@ -66,11 +66,11 @@ describe("shopping country routes", () => {
   });
 
   it("switches /flower-delivery-usa to the equivalent enabled page and keeps /", () => {
-    assert.equal(shopPathForLocation("/flower-delivery-usa", "GB"), "/flower-delivery-uk");
-    assert.equal(deliverToDestination("/flower-delivery-usa", "GB", ""), "/flower-delivery-uk");
-    assert.equal(deliverToDestination("/flowers-to-usa", "GB", "sort=featured"), "/flowers-to-uk?sort=featured");
+    assert.equal(shopPathForLocation("/flower-delivery-usa", "GB"), "/flower-delivery-usa");
+    assert.equal(deliverToDestination("/flower-delivery-usa", "GB", ""), "/flower-delivery-usa?country=US");
+    assert.equal(deliverToDestination("/flowers-to-usa", "GB", "sort=featured"), "/flowers-to-usa?sort=featured&country=US");
     assert.equal(shopPathForLocation("/", "GB"), "/");
-    assert.equal(deliverToDestination("/", "GB", ""), "/?country=GB");
+    assert.equal(deliverToDestination("/", "GB", ""), "/?country=US");
     assert.equal(shopPathForLocation("/flower-delivery-usa", "IN"), "/flower-delivery-usa");
   });
 

@@ -7,11 +7,14 @@ import {
   type ApprovedDocBlock,
   type ApprovedDocPage,
 } from "@/lib/content/approved-doc-copy";
+import { cityListItemHref, linkListedPlaceNames } from "@/lib/content/geo/place-links";
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+const CITY_LIST_PREFIX = /^(send flowers to|gifts to)\s+/i;
 
-/** Renders only the links written into the approved copy. */
+/** Renders approved-copy links, plus city lists whose names have their own pages. */
 export function MarkedText({ text }: { text: string }) {
+  text = linkListedPlaceNames(text);
   const parts: ReactNode[] = [];
   let last = 0;
   let index = 0;
@@ -61,6 +64,31 @@ function groupBlocks(blocks: ApprovedDocBlock[]): Group[] {
     groups.push({ kind: numbered ? "ol" : "ul", items });
   }
   return groups;
+}
+
+type CityListLink = { text: string; href: string; prefix: string; name: string };
+
+/**
+ * A list of place names becomes links to those pages.
+ * If it is a city list but a name has no page, the list is dropped.
+ */
+function cityListLinks(items: string[]): CityListLink[] | "remove" | null {
+  if (items.length < 3) return null;
+  const resolved = items.map((text) => {
+    const href = cityListItemHref(text);
+    const prefixMatch = text.match(CITY_LIST_PREFIX);
+    const prefix = prefixMatch?.[0] ?? "";
+    const name = prefix ? text.slice(prefix.length) : text;
+    return href ? { text, href, prefix, name } : null;
+  });
+  const linked = resolved.filter((item): item is CityListLink => item !== null);
+  const looksLikeCityList = items.every((text) => {
+    const plain = text.trim();
+    return plain.length > 0 && plain.length <= 48 && !/[.!?]/.test(plain) && plain.split(/\s+/).length <= 5;
+  });
+  if (!looksLikeCityList) return null;
+  if (linked.length === items.length) return linked;
+  return "remove";
 }
 
 function BlockView({ block }: { block: ApprovedDocBlock }) {
@@ -122,6 +150,24 @@ export function ApprovedDocArticle({
   const renderGroups = (items: Group[]) =>
     items.map((group, index) => {
       if (group.kind === "block") return <BlockView key={index} block={group.block} />;
+      if (group.kind === "ul") {
+        const cityList = cityListLinks(group.items);
+        if (cityList === "remove") return null;
+        if (cityList) {
+          return (
+            <ul key={index} className="mb-4 space-y-2 list-disc list-inside">
+              {cityList.map((item) => (
+                <li key={item.text}>
+                  {item.prefix}
+                  <Link href={item.href} className="text-nav hover:underline">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+      }
       const List = group.kind === "ol" ? "ol" : "ul";
       return (
         <List

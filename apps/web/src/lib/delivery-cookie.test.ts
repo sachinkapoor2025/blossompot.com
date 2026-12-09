@@ -45,20 +45,20 @@ describe("shopping country options", () => {
         { countryCode: "GB", enabled: true },
         { countryCode: "RS", enabled: false },
       ]).map((country) => country.countryCode),
-      ["US", "GB"]
+      ["US"]
     );
     assert.deepEqual(
       shoppingCountriesFromGlobal([
         { countryCode: "US", enabled: false },
         { countryCode: "GB", enabled: true },
       ]).map((country) => country.countryCode),
-      ["GB"]
+      ["US"]
     );
     assert.deepEqual(
       shoppingCountriesFromGlobal([{ countryCode: "AU" }, { countryCode: "ZZ" }]).map(
         (country) => country.countryCode
       ),
-      ["AU"]
+      ["US"]
     );
   });
 
@@ -86,11 +86,11 @@ describe("shopping country options", () => {
 });
 
 describe("stored delivery location", () => {
-  it("keeps a known country and drops an unknown country back to the US", () => {
+  it("keeps a US address and drops every other country back to the US", () => {
     assert.deepEqual(parseDeliveryLocationToken("GB:SW1A1AA"), {
-      countryCode: "GB",
-      postalCode: "SW1A1AA",
-      postalDisplay: "SW1A1AA",
+      countryCode: "US",
+      postalCode: "",
+      postalDisplay: "US",
     });
     assert.deepEqual(parseDeliveryLocationToken("ZZ:12345"), {
       countryCode: "US",
@@ -166,14 +166,14 @@ describe("delivery cookie responses", () => {
       pathname: "/flower-delivery-uk",
       cookieCountry: null,
     });
-    assert.equal(resolved, "GB");
+    assert.equal(resolved, "US");
     assert.equal(isDeliveryCookieFlight(documentHeaders), false);
     const update = deliveryCookieUpdate({
       resolvedCountry: resolved,
       requestCookie: null,
       flight: false,
     });
-    assert.deepEqual(update, { value: "GB:", maxAge: DELIVERY_COOKIE_MAX_AGE_SECONDS });
+    assert.deepEqual(update, { value: "US:", maxAge: DELIVERY_COOKIE_MAX_AGE_SECONDS });
   });
 
   it("lets the current document response replace an older cookie", () => {
@@ -182,13 +182,13 @@ describe("delivery cookie responses", () => {
       searchCountry: "GB",
       cookieCountry: "CA",
     });
-    assert.equal(resolved, "GB");
+    assert.equal(resolved, "US");
     const update = deliveryCookieUpdate({
       resolvedCountry: resolved,
       requestCookie: "CA:",
       flight: false,
     });
-    assert.equal(update?.value, "GB:");
+    assert.equal(update?.value, "US:");
     assert.equal(update?.maxAge, 60 * 60 * 24 * 365);
   });
 
@@ -205,7 +205,7 @@ describe("delivery cookie responses", () => {
       requestCookie: "GB:SW1A1AA",
       flight: false,
     });
-    assert.equal(foreign?.value, "GB:SW1A1AA");
+    assert.equal(foreign?.value, "US:");
     assert.equal(
       resolveStorefrontCountryIso({
         pathname: "/flower-delivery-usa",

@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Occasion Gifts — Birthday, Anniversary & More | BlossomPot",
   description:
-    "Browse BlossomPot occasion hubs for birthday, anniversary, sympathy, congratulations, and more. Flowers, cakes, and gifts with worldwide delivery.",
+    "Browse BlossomPot occasion hubs for birthday, anniversary, sympathy, congratulations, and more. Flowers, cakes, and gifts with USA delivery.",
   path: "/occasions",
   absoluteTitle: true,
 });
@@ -31,7 +31,7 @@ export default function OccasionsIndexPage() {
       <h1 className="text-3xl font-bold text-primary mb-3">Shop by occasion</h1>
       <p className="text-slate-600 mb-8 leading-relaxed">
         {applyInlineLinks(
-          "Choose an occasion hub for gift ideas, etiquette notes, and curated flowers, cakes, and hampers with worldwide delivery guidance on every product.",
+          "Choose an occasion hub for gift ideas, etiquette notes, and curated flowers, cakes, and hampers with USA delivery guidance on every product.",
           marketingPageInlineLinks.occasions,
           { currentPath: path }
         )}

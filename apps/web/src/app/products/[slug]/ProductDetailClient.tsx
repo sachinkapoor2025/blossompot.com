@@ -13,7 +13,6 @@ import { trackProductView } from "@/lib/track";
 import { useCurrency } from "@/lib/currency-context";
 import { getDiscountPercent } from "@/lib/pricing";
 import { LeadCaptureInput } from "@/components/LeadCaptureInput";
-import { ExploreMoreSection, type ExploreMoreLink } from "@/components/ExploreMoreSection";
 import { useCart } from "@/lib/cart-context";
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
@@ -106,7 +105,6 @@ export function ProductDetailClient({
   deliveryCountryIso = "US",
   purchaseAllowed = true,
   flowerGuide = null,
-  exploreLinks,
   descriptionHtml = null,
 }: {
   product: Product;
@@ -118,7 +116,6 @@ export function ProductDetailClient({
   purchaseAllowed?: boolean;
   /** Matched on the server so the flower-guide catalog stays out of this bundle. */
   flowerGuide?: { name: string; slug: string; glance: string } | null;
-  exploreLinks: ExploreMoreLink[];
   /** Sanitized description HTML, or null when the description is plain text. */
   descriptionHtml?: string | null;
 }) {
@@ -519,9 +516,6 @@ export function ProductDetailClient({
               </div>
             )}
 
-            {/* Explore More sits immediately after Related searches for description-tab readers. */}
-            <ExploreMoreSection links={exploreLinks} />
-
             <div className="max-w-md space-y-3">
               <LeadCaptureInput
                 label="Your name (helps us assist you)"
@@ -588,11 +582,6 @@ export function ProductDetailClient({
             ))}
           </dl>
         )}
-
-        {/* Always in the document (not tab-gated) so crawlers and other tabs still get internal links. */}
-        {tab !== "description" ? (
-          <ExploreMoreSection links={exploreLinks} />
-        ) : null}
       </section>
 
       {relatedProducts}

@@ -13,6 +13,7 @@ import {
   LOCATION_SEO_HEADER,
   STOREFRONT_COUNTRY_HEADER,
   disabledFlowerDeliveryRedirect,
+  usaOnlyDeliveryRedirect,
   explicitShoppingSeoCountry,
   isoFromCountrySeoSlug,
   locationShopRewritePath,
@@ -74,6 +75,9 @@ export async function middleware(request: NextRequest) {
   if (invalidLocalContentPath(request.nextUrl.pathname)) {
     return redirectToPublicPath(request, "/", 307, false);
   }
+
+  const usaOnly = usaOnlyDeliveryRedirect(request.nextUrl.pathname);
+  if (usaOnly) return redirectToPublicPath(request, usaOnly);
 
   const explicitCountry = explicitShoppingSeoCountry(request.nextUrl.pathname);
   let enabledForRequest: string[] | null = null;

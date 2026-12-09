@@ -64,8 +64,8 @@ export function countryMenuDestination(pathname: string, countryCode: string, se
 }
 
 /** Deliver-to dialog. Homepage stays on `/?country=`, because `/` is location-exempt. */
-export function deliverToDestination(pathname: string, countryCode: string, search: string): string {
-  const iso = countryCode.trim().toUpperCase();
+export function deliverToDestination(pathname: string, _countryCode: string, search: string): string {
+  const iso = SHOPPING_COUNTRY_ISO;
   const nextPath = shopPathForLocation(pathname, iso);
   const next = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   if (nextPath !== normalizePathname(pathname)) next.delete("country");
@@ -132,6 +132,13 @@ export function planLocationCategorySync(input: {
   const enabled = new Set(
     (input.enabledCountryCodes ?? [SHOPPING_COUNTRY_ISO]).map((code) => code.trim().toUpperCase())
   );
+  if (pathIso && pathIso !== SHOPPING_COUNTRY_ISO) {
+    const search = input.search ?? "";
+    const desired = preserveShopQuery(shopPathForLocation(input.pathname, SHOPPING_COUNTRY_ISO), search);
+    const current = preserveShopQuery(input.pathname, search);
+    if (desired !== current) return { action: "rewrite", href: desired, clearPending: false };
+    return { action: "leave", clearPending: false };
+  }
   if (pathIso && !enabled.has(pathIso)) return { action: "leave", clearPending: false };
   const clearPending = Boolean(pathIso && pending && pathIso === pending);
   if (!shouldReconcilePathCountry({ pathIso, pendingCountry: pending })) {

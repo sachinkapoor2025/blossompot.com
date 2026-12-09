@@ -38,9 +38,9 @@ export default function DeliveryLocationsPage() {
     <CountrySeoArticle article={usaDeliverySeo} />
     <div className="site-container py-10">
       <p className="text-slate-600 mb-8 leading-relaxed">
-        Ordering from Canada, Australia, the UK, or Europe? Start at the{" "}
-        <Link href="/locations" className="text-nav hover:underline">
-          international locations hub
+        BlossomPot delivers flowers, cakes, and gifts to addresses across the United States.{" "}
+        <Link href="/flower-delivery-usa" className="text-nav hover:underline">
+          See USA flower delivery
         </Link>
         .
       </p>

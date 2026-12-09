@@ -11,7 +11,7 @@ export type CityMenuContent = {
 };
 
 export const COUNTRY_HUB: Record<string, { href: string; label: string }> = {
-  US: { href: "/locations", label: "All US locations" },
+  US: { href: "/delivery-locations", label: "All US locations" },
   GB: { href: "/locations/europe/united-kingdom", label: "All UK locations" },
   CA: { href: "/locations/canada", label: "All Canada locations" },
   AU: { href: "/locations/australia", label: "All Australia locations" },
@@ -55,7 +55,7 @@ export function shoppingSafeCityMenu(
   if (!flower || live === flower) return menu;
   const links = menu.links.filter((link) => link.href !== flower);
   if (menu.allHref !== flower) return { ...menu, links };
-  return { ...menu, links, allHref: "/locations", allLabel: "All locations" };
+  return { ...menu, links, allHref: "/delivery-locations", allLabel: "All US locations" };
 }
 
 export function localCityMenu(countryCode: string | null | undefined): CityMenuContent {

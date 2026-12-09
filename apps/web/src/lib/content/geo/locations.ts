@@ -48,8 +48,8 @@ function normalize(raw: RawLocation): GeoLocation {
   }
   const deliveryWindow =
     raw.type === "state"
-      ? `Standard worldwide shipping, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`
-      : `Standard worldwide shipping to ${raw.name}, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`;
+      ? `Standard USA shipping, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`
+      : `Standard USA shipping to ${raw.name}, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`;
   return {
     type: raw.type,
     slug: raw.slug,

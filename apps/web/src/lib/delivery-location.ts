@@ -19,7 +19,7 @@ export type StoredDeliveryLocation = {
 export function toShoppingDeliveryLocation(location: StoredDeliveryLocation): StoredDeliveryLocation {
   const iso = location.countryCode.trim().toUpperCase();
   const country = getDeliveryCountry(iso);
-  if (!country) {
+  if (!country || country.countryCode !== SHOPPING_COUNTRY_ISO) {
     return {
       countryCode: SHOPPING_COUNTRY_ISO,
       postalCode: "",
@@ -95,8 +95,7 @@ export function deliveryCookieUpdate(input: {
   flight: boolean;
 }): DeliveryCookieUpdate | null {
   if (!input.resolvedCountry || input.flight) return null;
-  const requested = input.resolvedCountry.trim().toUpperCase();
-  const country = getDeliveryCountry(requested)?.countryCode ?? SHOPPING_COUNTRY_ISO;
+  const country = SHOPPING_COUNTRY_ISO;
   const existing = parseDeliveryLocationToken(input.requestCookie);
   const postalCode = existing?.countryCode === country ? existing.postalCode : "";
   return {

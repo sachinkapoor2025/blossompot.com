@@ -43,9 +43,9 @@ export async function GET() {
 ${site.description}
 
 **Website:** ${siteUrl}
-**Primary buyers:** Customers ordering flowers, cakes, and gifts for worldwide delivery.
+**Primary buyers:** Customers ordering flowers, cakes, and gifts for USA delivery.
 **Catalog focus:** Flowers, bouquets, cakes, hampers, personalized gifts, and occasion collections.
-**Delivery:** Worldwide coverage with faster windows to major cities when available.
+**Delivery:** USA coverage, with faster windows to major US cities when available.
 **Payments:** Stripe (USD), Razorpay (INR / UPI).
 
 ---

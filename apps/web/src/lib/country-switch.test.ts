@@ -37,7 +37,7 @@ describe("country switch navigation", () => {
       commit: () => check,
       navigate: (href) => {
         assert.equal(resolved, false);
-        assert.equal(href, "/?country=GB");
+        assert.equal(href, "/?country=US");
         navigated = true;
       },
     });
@@ -139,8 +139,8 @@ describe("country switch navigation", () => {
   });
 
   it("keeps the homepage dialog on the homepage", () => {
-    assert.equal(deliverToDestination("/", "CA", ""), "/?country=CA");
-    assert.equal(deliverToDestination("/", "gb", "country=US"), "/?country=GB");
+    assert.equal(deliverToDestination("/", "CA", ""), "/?country=US");
+    assert.equal(deliverToDestination("/", "gb", "country=US"), "/?country=US");
   });
 
   it("adopts an enabled UK page and still leaves a disabled Canada page alone", () => {
@@ -151,7 +151,7 @@ describe("country switch navigation", () => {
       pendingCountry: null,
       enabledCountryCodes: ["US", "GB"],
     });
-    assert.deepEqual(uk, { action: "adopt", countryCode: "GB", postalCode: "" });
+    assert.deepEqual(uk, { action: "rewrite", href: "/flower-delivery-usa", clearPending: false });
     const canada = planLocationCategorySync({
       pathname: "/flower-delivery-canada",
       savedCountry: "US",
@@ -159,15 +159,25 @@ describe("country switch navigation", () => {
       pendingCountry: null,
       enabledCountryCodes: ["US", "GB"],
     });
-    assert.deepEqual(canada, { action: "leave", clearPending: false });
+    assert.deepEqual(canada, { action: "rewrite", href: "/flower-delivery-usa", clearPending: false });
   });
 
-  it("does not clear a saved US ZIP when a guide or non-US shop URL opens", () => {
+  it("sends non-US shop URLs to the USA page and leaves the saved ZIP untouched", () => {
     const saved = { savedCountry: "US", savedPostal: "90012", pendingCountry: null as string | null };
-    for (const pathname of ["/flower-delivery-uk", "/locations/canada", "/flowers-to-uk"]) {
-      const plan = planLocationCategorySync({ pathname, ...saved });
-      assert.deepEqual(plan, { action: "leave", clearPending: false });
-    }
+    assert.deepEqual(planLocationCategorySync({ pathname: "/flower-delivery-uk", ...saved }), {
+      action: "rewrite",
+      href: "/flower-delivery-usa",
+      clearPending: false,
+    });
+    assert.deepEqual(planLocationCategorySync({ pathname: "/flowers-to-uk", ...saved }), {
+      action: "rewrite",
+      href: "/flowers-to-usa",
+      clearPending: false,
+    });
+    assert.deepEqual(planLocationCategorySync({ pathname: "/locations/canada", ...saved }), {
+      action: "leave",
+      clearPending: false,
+    });
     assert.equal(saved.savedPostal, "90012");
   });
 
@@ -188,13 +198,13 @@ describe("country switch navigation", () => {
         `${pathname} ${country}`
       );
     }
-    assert.equal(countryMenuDestination("/", "CA", ""), "/?country=CA");
-    assert.equal(countryMenuDestination("/flowers-to-usa", "GB", "sort=featured"), "/flowers-to-uk?sort=featured");
-    assert.equal(countryMenuDestination("/flower-delivery-usa", "GB", ""), "/flower-delivery-uk");
-    assert.equal(countryMenuDestination("/cakes", "GB", ""), "/cakes-to-uk");
-    assert.equal(countryMenuDestination("/locations", "GB", ""), "/locations?country=GB");
-    assert.equal(countryMenuDestination("/about", "GB", ""), "/about?country=GB");
-    assert.equal(countryMenuDestination("/flower-delivery-usa", "IN", ""), "/flower-delivery-usa?country=IN");
+    assert.equal(countryMenuDestination("/", "CA", ""), "/?country=US");
+    assert.equal(countryMenuDestination("/flowers-to-usa", "GB", "sort=featured"), "/flowers-to-usa?sort=featured&country=US");
+    assert.equal(countryMenuDestination("/flower-delivery-usa", "GB", ""), "/flower-delivery-usa?country=US");
+    assert.equal(countryMenuDestination("/cakes", "GB", ""), "/cakes-to-usa");
+    assert.equal(countryMenuDestination("/locations", "GB", ""), "/locations?country=US");
+    assert.equal(countryMenuDestination("/about", "GB", ""), "/about?country=US");
+    assert.equal(countryMenuDestination("/flower-delivery-usa", "IN", ""), "/flower-delivery-usa?country=US");
   });
 
   it("does not offer a countries menu in the header", () => {

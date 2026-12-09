@@ -7,9 +7,9 @@ import { aboutPageJsonLd, pageMetadata } from "@/lib/seo";
 import { BackToHome } from "@/components/BackToHome";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About BlossomPot — Flowers, Cakes & Gifts | Worldwide Delivery",
+  title: "About BlossomPot — Flowers, Cakes & Gifts | USA Delivery",
   description:
-    "At BlossomPot, we believe a thoughtful gift can transform an ordinary moment into something special. Send flowers, bouquets, cakes, gift hampers and personalized gifts with worldwide delivery.",
+    "At BlossomPot, we believe a thoughtful gift can transform an ordinary moment into something special. Send flowers, bouquets, cakes, gift hampers and personalized gifts with USA delivery.",
   path: "/about",
 });
 
@@ -33,7 +33,7 @@ export default function AboutPage() {
         </p>
         <p>
           {applyInlineLinks(
-            `${site.name} is a leading online gifting destination with worldwide delivery. Whether it's a birthday, anniversary, Valentine's Day, Mother's Day, a wedding, a new beginning or just to say thank you, we have a selection of gifts for all occasions and relationships.`,
+            `${site.name} is a leading online gifting destination with USA delivery. Whether it's a birthday, anniversary, Valentine's Day, Mother's Day, a wedding, a new beginning or just to say thank you, we have a selection of gifts for all occasions and relationships.`,
             inlineLinks,
             linkOpts
           )}
@@ -81,10 +81,10 @@ export default function AboutPage() {
           gifting occasions.
         </p>
 
-        <h2 className="text-xl font-bold text-primary pt-4">Worldwide Delivery</h2>
+        <h2 className="text-xl font-bold text-primary pt-4">USA Delivery</h2>
         <p>
           {applyInlineLinks(
-            `${site.name} delivers flowers, cakes, and gifts worldwide. Choose the recipient country in the header or at checkout. We partner with fulfilment partners and delivery networks to help ensure that orders arrive safely and within the expected delivery window.`,
+            `${site.name} delivers flowers, cakes, and gifts across the USA. Choose the recipient country in the header or at checkout. We partner with fulfilment partners and delivery networks to help ensure that orders arrive safely and within the expected delivery window.`,
             [],
             linkOpts
           )}
@@ -112,7 +112,7 @@ export default function AboutPage() {
         <h2 className="text-xl font-bold text-primary pt-4">A Focus on a Better Gifting Experience</h2>
         <p>
           {site.name} is operated by <strong>Divit Global Ventures (DGV)</strong>, with fulfillment
-          partners and customer support for worldwide gift delivery.
+          partners and customer support for the USA gift delivery.
         </p>
         <p>
           We combine online convenience with a personal approach to gifting. From selecting products to

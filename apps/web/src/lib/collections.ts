@@ -39,10 +39,10 @@ function matchesAnyKeyword(product: Product, keywords: string[]): boolean {
 export const COLLECTIONS: CollectionDefinition[] = [
   {
     slug: "red-roses",
-    title: "Red Roses Delivery Worldwide | BlossomPot",
+    title: "Red Roses Delivery USA | BlossomPot",
     h1: "Red Rose Bouquets",
-    description: "Shop classic red rose arrangements for worldwide delivery — birthdays, anniversaries, and romantic surprises.",
-    intro: "Choose elegant red rose bouquets with clear worldwide shipping guidance on every product.",
+    description: "Shop classic red rose arrangements for USA delivery — birthdays, anniversaries, and romantic surprises.",
+    intro: "Choose elegant red rose bouquets with clear the USA shipping guidance on every product.",
     filter: (products) =>
       limitVendorOrdered(
         products.filter((p) => matchesAnyKeyword(p, ["red rose", "roses"]) || inCategory(p, "flowers")),
@@ -51,10 +51,10 @@ export const COLLECTIONS: CollectionDefinition[] = [
   },
   {
     slug: "birthday-flowers",
-    title: "Birthday Flowers Worldwide | BlossomPot",
+    title: "Birthday Flowers USA | BlossomPot",
     h1: "Birthday Flowers & Gifts",
-    description: "Bright birthday flower arrangements and gift combos with worldwide delivery.",
-    intro: "Celebrate with colorful blooms and celebration-ready gifts shipped worldwide.",
+    description: "Bright birthday flower arrangements and gift combos with USA delivery.",
+    intro: "Celebrate with colorful blooms and celebration-ready gifts shipped across the USA.",
     filter: (products) =>
       limitVendorOrdered(
         products.filter((p) => inCategory(p, "birthday-gifts") || matchesAnyKeyword(p, ["birthday"])),
@@ -63,9 +63,9 @@ export const COLLECTIONS: CollectionDefinition[] = [
   },
   {
     slug: "anniversary-roses",
-    title: "Anniversary Roses & Gifts Worldwide | BlossomPot",
+    title: "Anniversary Roses & Gifts USA | BlossomPot",
     h1: "Anniversary Roses & Romantic Gifts",
-    description: "Romantic anniversary flowers, roses, and gift sets for worldwide delivery.",
+    description: "Romantic anniversary flowers, roses, and gift sets for USA delivery.",
     intro: "Mark milestones with roses, mixed bouquets, and dessert pairings.",
     filter: (products) =>
       limitVendorOrdered(
@@ -75,33 +75,33 @@ export const COLLECTIONS: CollectionDefinition[] = [
   },
   {
     slug: "gift-hampers",
-    title: "Gift Hampers Worldwide | BlossomPot",
+    title: "Gift Hampers USA | BlossomPot",
     h1: "Curated Gift Hampers",
-    description: "Curated gift hampers and celebration boxes with worldwide delivery.",
+    description: "Curated gift hampers and celebration boxes with USA delivery.",
     intro: "Thoughtful hampers for thank-yous, birthdays, and corporate gestures.",
     filter: (products) => limitVendorOrdered(products.filter((p) => inCategory(p, "gift-hampers")), 36),
   },
   {
     slug: "under-50",
-    title: "Gifts Under $50 Worldwide | BlossomPot",
+    title: "Gifts Under $50 USA | BlossomPot",
     h1: "Gifts Under $50",
-    description: "Flowers, cakes, and gifts under $50 with worldwide delivery options.",
+    description: "Flowers, cakes, and gifts under $50 with USA delivery options.",
     intro: "Budget-friendly picks that still feel polished and ready to gift.",
     filter: (products) => limitVendorOrderedByUpdated(products.filter((p) => usdPrice(p) <= 50), 36),
   },
   {
     slug: "under-100",
-    title: "Gifts Under $100 Worldwide | BlossomPot",
+    title: "Gifts Under $100 USA | BlossomPot",
     h1: "Gifts Under $100",
-    description: "Premium flowers, cakes, and gift sets under $100 for worldwide delivery.",
+    description: "Premium flowers, cakes, and gift sets under $100 for USA delivery.",
     intro: "A wider selection for celebrations when you want more presence without overspending.",
     filter: (products) => limitVendorOrderedByUpdated(products.filter((p) => usdPrice(p) <= 100), 36),
   },
   {
     slug: "cakes",
-    title: "Celebration Cakes Worldwide | BlossomPot",
+    title: "Celebration Cakes USA | BlossomPot",
     h1: "Celebration Cakes",
-    description: "Birthday and celebration cakes with worldwide delivery guidance.",
+    description: "Birthday and celebration cakes with USA delivery guidance.",
     intro: "Pair cakes with flowers or send dessert on its own for birthdays and thank-yous.",
     filter: (products) => limitVendorOrdered(products.filter((p) => inCategory(p, "cakes")), 36),
   },

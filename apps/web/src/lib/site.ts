@@ -43,7 +43,7 @@ export const site = {
   foundingDate: "2024",
   tagline: "Flowers ♥ Cakes ♥ Gifts — Delivering Smiles",
   description:
-    "BlossomPot.com — premium online gifting for flowers, bouquets, cakes, and curated gifts with worldwide delivery. Elegant designs for birthdays, anniversaries, Valentine's Day, Mother's Day, and more.",
+    "BlossomPot.com — premium online gifting for flowers, bouquets, cakes, and curated gifts with USA delivery. Elegant designs for birthdays, anniversaries, Valentine's Day, Mother's Day, and more.",
   supportEmail: "support@blossompot.com",
   phone: SUPPORT_PHONE_DISPLAY,
   whatsapp: SUPPORT_PHONE_DIGITS,
@@ -130,16 +130,10 @@ export function isUsCityNavLink(link: CityNavLink): boolean {
 
 export const usCityLinks = cityLinks.filter(isUsCityNavLink);
 
-/** Country flower-delivery landing pages in the header Countries menu. */
+/** USA flower delivery. International flower-delivery URLs redirect here. */
 export const countriesMenu = {
-  label: "Countries",
-  items: [
-    { label: "Flower Delivery in USA", href: "/flower-delivery-usa", slug: "usa" },
-    { label: "Flower Delivery in UK", href: "/flower-delivery-uk", slug: "uk" },
-    { label: "Flower Delivery in Canada", href: "/flower-delivery-canada", slug: "canada" },
-    { label: "Flower Delivery in Australia", href: "/flower-delivery-australia", slug: "australia" },
-    { label: "Flower Delivery in UAE", href: "/flower-delivery-uae", slug: "uae" },
-  ],
+  label: "Delivery",
+  items: [{ label: "Flower Delivery in USA", href: "/flower-delivery-usa", slug: "usa" as const }],
 } as const;
 
 export const homeBanners = [
@@ -181,7 +175,7 @@ export const homeBanners = [
   },
   {
     src: "/banners/home-banner-fresh-flowers.jpg",
-    alt: "Fresh flowers from blossompot.com — roses, mixed bouquets, and worldwide delivery",
+    alt: "Fresh flowers from blossompot.com — roses, mixed bouquets, and USA delivery",
     href: "/flowers",
     layout: "full" as const,
     eyebrow: "BLOSSOMPOT.COM",
@@ -189,7 +183,7 @@ export const homeBanners = [
     titleAccent: "fresh flowers",
     description: "Roses, mixed bouquets, sunflowers and more for every occasion.",
     cta: "Shop Flowers",
-    pill: "Premium quality · Worldwide delivery · Freshness guaranteed",
+    pill: "Premium quality · USA delivery · Freshness guaranteed",
   },
 ] as const;
 
@@ -245,46 +239,46 @@ export const testimonials = [
   },
   {
     name: "Sarah",
-    country: "UK",
-    city: "London",
+    country: "USA",
+    city: "Chicago",
     rating: 5,
     timeAgo: "1 week ago",
     image: editorialCdnUrl("testimonial-sarah.jpg"),
-    text: "I sent a birthday bouquet to my mum in London from abroad. It arrived on the day we chose, looked lovely, and the handwritten card made her morning. Delivery was smooth the whole way.",
+    text: "I sent a birthday bouquet to my mum in Chicago. It arrived on the day we chose, looked lovely, and the handwritten card made her morning. Delivery was smooth the whole way.",
   },
   {
     name: "Priya",
-    country: "UAE",
-    city: "Dubai",
+    country: "USA",
+    city: "Houston",
     rating: 5,
     timeAgo: "2 weeks ago",
     image: editorialCdnUrl("testimonial-priya.jpg"),
-    text: "I ordered flowers and a small cake for my wife in Dubai. Everything arrived beautifully presented on her birthday, and the gift looked as elegant as the photos. She was thrilled.",
+    text: "I ordered flowers and a small cake for my wife in Houston. Everything arrived beautifully presented on her birthday, and the gift looked as elegant as the photos. She was thrilled.",
   },
   {
     name: "Jessica",
-    country: "Canada",
-    city: "Toronto",
+    country: "USA",
+    city: "Seattle",
     rating: 5,
     timeAgo: "3 weeks ago",
     image: editorialCdnUrl("testimonial-jessica.jpg"),
-    text: "I sent a bouquet to my friend in Toronto for her new home. The flowers were fresh and elegant, carefully packed, and looked just like the listing. It made the house feel welcoming.",
+    text: "I sent a bouquet to my friend in Seattle for her new home. The flowers were fresh and elegant, carefully packed, and looked just like the listing. It made the house feel welcoming.",
   },
   {
     name: "Amanda",
-    country: "Australia",
-    city: "Sydney",
+    country: "USA",
+    city: "Miami",
     rating: 5,
     timeAgo: "1 month ago",
     image: editorialCdnUrl("testimonial-amanda.jpg"),
-    text: "I ordered a surprise flower hamper for my sister in Sydney. It arrived beautifully packed on the date we picked, and she loved the mix of blooms. I'll order again for her birthday.",
+    text: "I ordered a surprise flower hamper for my sister in Miami. It arrived beautifully packed on the date we picked, and she loved the mix of blooms. I'll order again for her birthday.",
   },
 ] as const;
 
 export const faqs = [
   {
     q: "What does BlossomPot deliver?",
-    a: "Flowers, bouquets, cakes, gift hampers, personalized gifts, plants, and occasion collections for birthdays, anniversaries, Valentine's Day, Mother's Day, weddings, and more — with worldwide delivery.",
+    a: "Flowers, bouquets, cakes, gift hampers, personalized gifts, plants, and occasion collections for birthdays, anniversaries, Valentine's Day, Mother's Day, weddings, and more — with delivery across the USA.",
   },
   {
     q: "How long does delivery take?",
@@ -296,7 +290,7 @@ export const faqs = [
   },
   {
     q: "Where does BlossomPot deliver?",
-    a: "We deliver gifts worldwide. Enter the recipient address at checkout to see available delivery windows for that country.",
+    a: "We deliver flowers, cakes, and gifts to addresses across the United States. Enter the US recipient address at checkout to see available delivery windows.",
   },
   {
     q: "What payment methods do you accept?",
@@ -331,8 +325,8 @@ export const faqs = [
     a: "Our goal is to provide fresh flowers and arrangements that are carefully prepared. The flowers are seasonal and naturally unique so exact varieties, colours or appearance may differ from time to time based on local availability.",
   },
   {
-    q: "Can I send a gift worldwide?",
-    a: "Yes. BlossomPot delivers gifts worldwide. Choose the recipient country at checkout — availability and estimated delivery times vary by location.",
+    q: "Can I send a gift to a USA address?",
+    a: "Yes. BlossomPot delivers flowers, cakes, and gifts to addresses across the United States. Availability and estimated delivery times are shown on the product page and at checkout.",
   },
   {
     q: "Can I order flowers, cakes and other gifts in same order?",

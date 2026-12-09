@@ -101,7 +101,7 @@ function stateContent(
       },
       {
         q: `Can I send gifts to ${label} from outside the USA?`,
-        a: `Yes. Enter the recipient's ${label} shipping address at checkout. We accept orders worldwide and deliver within the United States.`,
+        a: `Yes. Enter the recipient's ${label} shipping address at checkout. We accept orders for USA delivery and deliver within the United States.`,
       },
       {
         q: `Do you deliver to all cities in ${label}?`,
@@ -244,7 +244,7 @@ const cityPages: CityPageContent[] = [
     metaExtra: "Flower, cake, and gift delivery to San Francisco, Oakland, San Jose & Bay Area.",
     intro: [
       "The San Francisco Bay Area — including San Francisco, Oakland, San Jose, and Silicon Valley — is a popular destination for celebration gifts. BlossomPot helps you send flowers and cakes with premium presentation.",
-      "Order from anywhere worldwide. We fulfill for United States delivery so Bay Area recipients get a smooth domestic experience.",
+      "Order for a USA address. We fulfill for United States delivery so Bay Area recipients get a smooth domestic experience.",
     ],
     delivery: {
       heading: "Bay Area Gift Delivery",
@@ -284,7 +284,7 @@ const cityPages: CityPageContent[] = [
       },
       {
         q: "Can I order gifts for someone in SF from abroad?",
-        a: "Yes. BlossomPot accepts orders worldwide with delivery to San Francisco addresses.",
+        a: "Yes. BlossomPot delivers to USA addresses with delivery to San Francisco addresses.",
       },
     ],
     relatedCategories: [...sharedCategories],

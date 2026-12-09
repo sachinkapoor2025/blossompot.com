@@ -1,10 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
-import {
-  assertGeoLocationComplete,
-  getGeoLocation,
-  isGeoPublished,
-} from "@/lib/content/geo/locations";
+import { assertGeoLocationComplete, getGeoLocation } from "@/lib/content/geo/locations";
 import { locationPublicPath } from "@/lib/content/seo-data";
 
 interface Props {
@@ -21,7 +17,7 @@ export default async function UnitedStatesLegacyPath({ params }: Props) {
 
   const slug = path[path.length - 1]!;
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) redirectInvalidUrlToHome();
+  if (!geo || !assertGeoLocationComplete(geo)) redirectInvalidUrlToHome();
 
   if (path.length === 2 && geo.type === "city") {
     const state = getGeoLocation(path[0]!);

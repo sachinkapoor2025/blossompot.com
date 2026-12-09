@@ -7,11 +7,11 @@ import { cityNavHref } from "@/lib/site";
 /** SEO-rich homepage copy — flowers, cakes & gifts. */
 export const homeSeoContent = {
   intro: {
-    heading: "Send Flowers, Cakes & Gifts Online — Worldwide Delivery",
+    heading: "Send Flowers, Cakes & Gifts Online — USA Delivery",
     paragraphs: [
-      "BlossomPot is an online gifting destination for flowers, bouquets, cakes, plants, and thoughtful gift hampers. Whether you are celebrating a birthday, anniversary, Valentine’s Day, Mother’s Day, or a simple thank-you, shop premium gifts with worldwide delivery.",
-      "Browse florist-quality roses and mixed bouquets, celebration cakes, personalized boxes, and curated hampers — all in one marketplace-style experience designed for modern worldwide gifting.",
-      "From classic bouquets to curated hampers, BlossomPot helps you send something beautiful with worldwide delivery — without the guesswork.",
+      "BlossomPot is an online gifting destination for flowers, bouquets, cakes, plants, and thoughtful gift hampers. Whether you are celebrating a birthday, anniversary, Valentine’s Day, Mother’s Day, or a simple thank-you, shop premium gifts with USA delivery.",
+      "Browse florist-quality roses and mixed bouquets, celebration cakes, personalized boxes, and curated hampers — all in one marketplace-style experience designed for modern USA gifting.",
+      "From classic bouquets to curated hampers, BlossomPot helps you send something beautiful with USA delivery — without the guesswork.",
     ],
   },
   categories: {
@@ -103,7 +103,7 @@ export const homeSeoContent = {
       },
       {
         q: "How long does delivery take?",
-        a: "Most gifts use the worldwide delivery window shown on the product page and at checkout after you enter the recipient address.",
+        a: "Most gifts use the USA delivery window shown on the product page and at checkout after you enter the recipient address.",
       },
       {
         q: "Can I add a gift message?",

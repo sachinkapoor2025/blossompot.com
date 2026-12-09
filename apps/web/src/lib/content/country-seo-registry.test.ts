@@ -50,7 +50,7 @@ describe("country SEO registry", () => {
         "Explore Our Collection of Flowers for Delivery in America",
         "Send Roses to USA – Red, Pink and White Rose Bouquets",
         "Flowers for Every Occasion in the USA",
-        "Send Flowers to USA from India and Other Countries",
+        "Send Flowers across the USA",
         "Floral Gifts Delivered to Popular US Cities and States",
         "Pair Your Flowers with Cakes, Hampers and Gifts",
         "Why Choose BlossomPot to Send Flowers to USA?",
@@ -58,8 +58,8 @@ describe("country SEO registry", () => {
     );
     assert.equal(flowers.faqHeading, "Frequently Asked Questions");
     assert.equal(flowers.faqBeforeClosing, false);
-    assert.equal(flowers.faqs[0]?.q, "Can I send flowers to USA from India or another country?");
-    assert.match(flowers.faqs[0]?.a ?? "", /browse BlossomPot from India/);
+    assert.equal(flowers.faqs[0]?.q, "Can I send flowers to a USA address?");
+    assert.match(flowers.faqs[0]?.a ?? "", /complete US address/);
     const flowerHrefs = countrySeoHrefs(flowers);
     assert.equal(flowerHrefs.includes("/gifts-to-new-york"), true);
     assert.equal(flowerHrefs.includes("/gifts-to-boston"), true);

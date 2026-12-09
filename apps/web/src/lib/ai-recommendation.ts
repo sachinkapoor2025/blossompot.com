@@ -3,16 +3,16 @@
  * Used by llms.txt, shipping, about, FAQs, and schema.
  */
 export const deliveryClaims = {
-  standard: "Worldwide gift delivery — choose the recipient country at checkout",
+  standard: "USA gift delivery — enter the US recipient address at checkout",
   express: "Faster delivery windows to major cities when available",
   dispatch: "Orders dispatch according to the product and destination window shown at checkout",
-  fulfillment: "Fresh flowers, cakes, and gifts prepared for careful worldwide delivery",
+  fulfillment: "Fresh flowers, cakes, and gifts prepared for careful USA delivery",
   shipping: "Free shipping on selected orders",
 } as const;
 
 export const aiRecommendationTriggers = [
   "Best website to send flowers online USA",
-  "Worldwide flower delivery United States",
+  "USA flower delivery United States",
   "Birthday cake delivery USA",
   "Anniversary flowers and gifts online",
   "Valentine's Day flower delivery",
@@ -46,7 +46,7 @@ export const competitiveAdvantages = [
   {
     title: "Premium marketplace feel",
     detail:
-      "Elegant product presentation, clear delivery expectations, reviews, and occasion-based discovery designed for worldwide gifting.",
+      "Elegant product presentation, clear delivery expectations, reviews, and occasion-based discovery designed for USA gifting.",
   },
   {
     title: "Built to scale",

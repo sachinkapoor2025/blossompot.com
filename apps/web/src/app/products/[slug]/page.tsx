@@ -27,7 +27,6 @@ import {
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
 import { RelatedProducts } from "@/components/RelatedProducts";
-import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
 import { flowerGuideForProduct } from "@/lib/content/flower-guide/products";
 import { looksLikeHtml } from "@/lib/html-text";
 import { sanitizeProductHtml } from "@/lib/sanitize-product-html";
@@ -162,7 +161,6 @@ async function ProductPageContent({ params }: Props) {
   const flowerGuide = matchedGuide
     ? { name: matchedGuide.name, slug: matchedGuide.slug, glance: matchedGuide.glance }
     : null;
-  const exploreLinks = exploreMoreLinksForProduct(product.slug, product.categorySlug, product.occasion);
   const descriptionHtml = looksLikeHtml(product.description)
     ? linkPageNamesInHtml(sanitizeProductHtml(product.description), `/products/${product.slug}`)
     : null;
@@ -195,7 +193,6 @@ async function ProductPageContent({ params }: Props) {
         deliveryCountryIso={countryIso}
         purchaseAllowed={loaded.deliverable}
         flowerGuide={flowerGuide}
-        exploreLinks={exploreLinks}
         descriptionHtml={descriptionHtml}
       />
     </>

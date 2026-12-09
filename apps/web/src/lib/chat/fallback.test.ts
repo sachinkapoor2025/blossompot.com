@@ -19,9 +19,10 @@ describe("AI assistant fallback", () => {
 });
 
 describe("AI assistant shipping", () => {
-  it("answers shipping questions with worldwide delivery, not USA-only", () => {
+  it("answers shipping questions with USA delivery", () => {
     const reply = fallbackChatReply("How long is shipping?");
-    assert.match(reply, /worldwide/i);
+    assert.match(reply, /USA/);
+    assert.doesNotMatch(reply, /worldwide/i);
     assert.match(reply, /Shipping & Delivery/);
   });
 });
