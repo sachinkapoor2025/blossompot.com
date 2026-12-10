@@ -14,7 +14,7 @@ export function faqsForCountry(_countryIso: string | null | undefined): FaqItem[
   return faqs.map((item) => {
     if (item.q === "How long does delivery take?") return { q: item.q, a: timing };
     if (item.q === "Where does BlossomPot deliver?") return { q: item.q, a: where };
-    if (item.q === "Can I send a gift to a USA address?" || item.q === "Can I send a gift to the USA?") {
+    if (item.q === "Can I send a gift to a USA address?") {
       return {
         q: item.q,
         a: "Yes. Orders can be placed from anywhere, and the recipient address must be in the United States. Delivery dates and shipping charges are shown at checkout.",
