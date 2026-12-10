@@ -112,6 +112,8 @@ const nextConfig: NextConfig = {
       ...specialDayRewriteRules(),
       ...categoryRewriteRules(),
       ...giftsCatalogCountryRewrites(),
+      { source: "/flower-cake-combos-to-usa", destination: "/gift-catalog" },
+      { source: "/flower-cake-combos-to-usa/", destination: "/gift-catalog" },
       { source: "/gifts-to-:slug", destination: "/locations/:slug" },
     ];
   },
