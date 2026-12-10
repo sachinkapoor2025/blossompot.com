@@ -44,13 +44,17 @@ export function FaqAccordion({
                 </span>
               </button>
             </h3>
-            {expanded ? (
-              <p id={panelId} role="region" aria-labelledby={buttonId} className="px-5 pb-4 text-slate-600 leading-relaxed">
-                {typeof faq.a === "string"
-                  ? applyInlineLinks(faq.a, links, { usedHrefs, usedPhrases, currentPath: pathname, pageNames })
-                  : faq.a}
-              </p>
-            ) : null}
+            <p
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              hidden={!expanded}
+              className="px-5 pb-4 text-slate-600 leading-relaxed"
+            >
+              {typeof faq.a === "string"
+                ? applyInlineLinks(faq.a, links, { usedHrefs, usedPhrases, currentPath: pathname, pageNames })
+                : faq.a}
+            </p>
           </div>
         );
       })}

@@ -396,10 +396,13 @@ export function withCountryQuery(href: string, country: string | null | undefine
   return qs ? `${path}?${qs}` : path;
 }
 
-/** Internal rewrite target. Use public category paths so /categories/* 301s do not strip the SEO URL. */
+/**
+ * Internal rewrite target. USA canonical URLs such as `/flowers-to-usa` rewrite here.
+ * `/categories/:slug` is not a next.config redirect for those categories, so this is not a loop.
+ */
 export function locationShopRewritePath(parsed: ParsedLocationShopPath): string {
   if (parsed.kind === "gifts-catalog") return "/products";
-  return categoryHref(parsed.internalSlug);
+  return `/categories/${parsed.internalSlug}`;
 }
 
 export function categoryLocationHref(internalSlug: string, countryIso: string): string {

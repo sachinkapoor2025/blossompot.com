@@ -10,7 +10,6 @@ function Bone({ className }: { className: string }) {
 export function ListingPageSkeleton() {
   return (
     <div className="site-container animate-pulse py-10" aria-busy="true" aria-live="polite">
-      <p className="sr-only">Loading</p>
       <Bone className="h-4 w-40 mb-6" />
       <Bone className="h-9 w-72 max-w-full mb-4" />
       <Bone className="h-4 w-full max-w-2xl mb-8" />
@@ -38,7 +37,6 @@ export function ListingPageSkeleton() {
 export function ProductPageSkeleton() {
   return (
     <div className="site-container animate-pulse pt-6 pb-16" aria-busy="true" aria-live="polite">
-      <p className="sr-only">Loading product</p>
       <Bone className="h-4 w-64 max-w-full mb-6" />
       <div className="grid md:grid-cols-2 gap-8 lg:gap-10 items-start">
         <div className="aspect-square rounded-xl bg-slate-100 border border-slate-100" />

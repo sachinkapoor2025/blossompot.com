@@ -209,6 +209,32 @@ export function sampleProductsAreIndexable(): boolean {
   return v === "1" || v.toLowerCase() === "true";
 }
 
+const BLOCKED_STOREFRONT_SLUGS = new Set([
+  "two-dozens-wild-rainbow-roses",
+  "luxury-bloom-vase-hamper-not-real",
+  "sample-velvet-chocolate-wedding-cake",
+  "sample-classic-vanilla-anniversary-cake",
+  "sample-boutique-flowers-cake",
+  "crystal-skull",
+]);
+
+/** Sample, test, and explicitly retired SKUs must not be sold or indexed. */
+export function isBlockedStorefrontProduct(product: {
+  slug?: string | null;
+  name?: string | null;
+  sku?: string | null;
+}): boolean {
+  const slug = (product.slug ?? "").trim().toLowerCase();
+  const sku = (product.sku ?? "").trim().toLowerCase();
+  const name = (product.name ?? "").trim().toLowerCase();
+  if (BLOCKED_STOREFRONT_SLUGS.has(slug) || BLOCKED_STOREFRONT_SLUGS.has(sku)) return true;
+  if (slug.startsWith("sample-") || sku.startsWith("sample-") || slug.startsWith("test-")) return true;
+  if (slug.includes("crystal-skull") || sku.includes("crystal-skull") || name.includes("crystal skull")) return true;
+  if (/\bnot[- ]real\b/.test(slug) || /\bnot[- ]real\b/.test(name)) return true;
+  if (/\btest product\b/.test(name)) return true;
+  return false;
+}
+
 /** Whether a product should appear in sitemaps / Google / AI catalog feeds. */
 export function isProductSearchIndexable(product: {
   isSampleProduct?: boolean;
@@ -219,10 +245,12 @@ export function isProductSearchIndexable(product: {
   fulfilledByName?: string | null;
   sku?: string | null;
   slug?: string | null;
+  name?: string | null;
   images?: string[] | null;
 }): boolean {
   if (product.published === false) return false;
   if (product.indexable === false) return false;
+  if (isBlockedStorefrontProduct(product)) return false;
   if (isSampleCatalogProduct(product) && !sampleProductsAreIndexable()) return false;
   return true;
 }
@@ -236,9 +264,11 @@ export function isProductStorefrontVisible(product: {
   fulfilledByName?: string | null;
   sku?: string | null;
   slug?: string | null;
+  name?: string | null;
   images?: string[] | null;
 }): boolean {
   if (product.published === false) return false;
+  if (isBlockedStorefrontProduct(product)) return false;
   if (isSampleCatalogProduct(product)) return false;
   return true;
 }

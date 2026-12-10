@@ -1,5 +1,3 @@
-import { testimonials } from "@/lib/site";
-
 export type GoogleReview = {
   id: string;
   authorName: string;
@@ -36,14 +34,7 @@ function fallbackReviews(): GoogleReviewsPayload {
   return {
     source: "fallback",
     mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() || undefined,
-    reviews: testimonials.map((t, i) => ({
-      id: `site-${i}-${t.name}`,
-      authorName: t.name,
-      rating: t.rating,
-      text: t.text,
-      dateLabel: t.timeAgo,
-      fromGoogle: false,
-    })),
+    reviews: [],
   };
 }
 
@@ -69,7 +60,7 @@ type PlaceDetailsResponse = {
 
 /**
  * Load Google Business reviews via Places Details API when
- * GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set; otherwise site testimonials.
+ * GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set; otherwise no review quotes are shown.
  */
 export async function getGoogleReviews(): Promise<GoogleReviewsPayload> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();

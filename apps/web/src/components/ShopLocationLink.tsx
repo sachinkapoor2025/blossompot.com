@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categoryLocationHref, giftsCatalogLocationHref, shopPathForLocation } from "@/lib/location-seo-urls";
-import { useStorefrontCountryIso } from "@/lib/use-storefront-country";
 
 export function ShopLocationLink({
   href,
@@ -18,7 +17,7 @@ export function ShopLocationLink({
   className?: string;
   children: ReactNode;
 }) {
-  const country = useStorefrontCountryIso() ?? "US";
+  const country = "US";
   let dest = href;
   if (category) dest = categoryLocationHref(category, country);
   else if (catalog) dest = giftsCatalogLocationHref(country);

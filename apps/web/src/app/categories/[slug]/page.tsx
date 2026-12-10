@@ -28,6 +28,7 @@ import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
 import { categoryOrder } from "@/lib/site";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
 import { GBO_CATEGORY_SLUG, type Category } from "@blossompot/shared";
+import { productAllowedInCategory } from "@/lib/catalog-placement";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -238,7 +239,10 @@ async function CategoryProductListing({
   earlyProducts?: ReturnType<typeof loadCategoryPageProducts>;
 }) {
   const categoryLoad = await (earlyProducts ?? loadCategoryPageProducts(slug, deliveryCountry));
-  const products = categoryLoad.state === "products" ? categoryLoad.products : [];
+  const products =
+    categoryLoad.state === "products"
+      ? categoryLoad.products.filter((product) => productAllowedInCategory(slug, product))
+      : [];
 
   return (
     <>

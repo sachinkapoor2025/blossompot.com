@@ -54,12 +54,12 @@ describe("location SEO shop URLs", () => {
   it("parses location shop paths and rewrites internally", () => {
     const flowers = parseLocationShopPath("/flowers-to-usa");
     assert.deepEqual(flowers, { kind: "category", internalSlug: "flowers", countryIso: "US", stem: "flowers" });
-    assert.equal(flowers && locationShopRewritePath(flowers), "/flowers");
+    assert.equal(flowers && locationShopRewritePath(flowers), "/categories/flowers");
 
     const hampers = parseLocationShopPath("/hampers-to-uk/");
     assert.equal(hampers?.kind, "category");
     assert.equal(hampers && hampers.kind === "category" ? hampers.internalSlug : null, "gift-hampers");
-    assert.equal(hampers && locationShopRewritePath(hampers), "/gift-hampers");
+    assert.equal(hampers && locationShopRewritePath(hampers), "/categories/gift-hampers");
 
     const gifts = parseLocationShopPath("/gifts-to-usa");
     assert.deepEqual(gifts, { kind: "gifts-catalog", countryIso: "US", stem: "gifts" });
@@ -91,7 +91,7 @@ describe("location SEO shop URLs", () => {
     assert.equal(shopPathForLocation("/flowers", "US"), "/flowers-to-usa");
     assert.equal(shopPathForLocation("/flowers-to-usa", "GB"), "/flowers-to-usa");
     assert.equal(shopPathForLocation("/hampers-to-usa", "GB"), "/hampers-to-usa");
-    assert.equal(shopPathForLocation("/flowers-to-usa", null), "/flowers");
+    assert.equal(shopPathForLocation("/flowers-to-usa", null), "/flowers-to-usa");
     assert.equal(shopPathForLocation("/products", "US"), "/gifts-to-usa");
   });
 

@@ -26,12 +26,12 @@ export function exploreMoreLinksForProduct(productSlug?: string, categorySlug?: 
     "flower-bouquets": [
       { label: "Fresh flowers", href: categoryHref("flowers") },
       { label: "Valentine's Day gifts", href: categoryHref("valentines-day-gifts") },
-      { label: "Gift catalog", href: "/gift-catalog" },
+      { label: "Flower & Cake Combos", href: "/flower-cake-combos-to-usa" },
     ],
     cakes: [
       { label: "Birthday gifts", href: categoryHref("birthday-gifts") },
       { label: "Gift hampers", href: categoryHref("gift-hampers") },
-      { label: "Gift catalog", href: "/gift-catalog" },
+      { label: "Flower & Cake Combos", href: "/flower-cake-combos-to-usa" },
     ],
     "gift-hampers": [
       { label: "Birthday gifts", href: categoryHref("birthday-gifts") },
@@ -41,7 +41,7 @@ export function exploreMoreLinksForProduct(productSlug?: string, categorySlug?: 
     "birthday-gifts": [
       { label: "Celebration cakes", href: categoryHref("cakes") },
       { label: "Fresh flowers", href: categoryHref("flowers") },
-      { label: "Gift catalog", href: "/gift-catalog" },
+      { label: "Flower & Cake Combos", href: "/flower-cake-combos-to-usa" },
     ],
     "anniversary-gifts": [
       { label: "Flower bouquets", href: categoryHref("flower-bouquets") },

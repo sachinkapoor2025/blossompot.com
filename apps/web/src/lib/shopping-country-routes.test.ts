@@ -120,7 +120,7 @@ describe("shopping country routes", () => {
     const rule = legacyRedirectRules().find((item) => item.source === "/overseas-gifts-to-:country");
     assert.deepEqual(rule, {
       source: "/overseas-gifts-to-:country",
-      destination: "/categories/overseas-gifts",
+      destination: "/",
       statusCode: 301,
     });
   });

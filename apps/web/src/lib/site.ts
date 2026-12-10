@@ -282,7 +282,7 @@ export const faqs = [
   },
   {
     q: "How long does delivery take?",
-    a: "Delivery windows depend on the product and the recipient address. Estimated timing is shown on the product page and at checkout after you choose the delivery country.",
+    a: "Shipping follows the delivery date chosen at checkout for a United States address. Next-day delivery is $18, delivery within 3 days is $16, and delivery within 5 days or later is $0. If a same-day date is available, that rate is $20. Deliveries are paused on Saturdays, Sundays, and U.S. national holidays.",
   },
   {
     q: "Can I add a gift message?",

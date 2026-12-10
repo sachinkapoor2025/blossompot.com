@@ -5,7 +5,7 @@ import { ProductPageSkeleton } from "@/components/route-skeletons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailClient } from "./ProductDetailClient";
-import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata, storefrontProductTitle } from "@/lib/seo";
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { resolveImageUrl } from "@/lib/images";
 import { loadProductForCountry, loadProducts, getStaticProductSlugs } from "@/lib/product-loader";
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return productPageMetadata({
-    title: p.seoTitle ?? p.name,
+    title: storefrontProductTitle(p.name, p.seoTitle),
     seoDescription: p.seoDescription,
     description: p.description,
     path: `/products/${slug}`,
@@ -140,7 +140,7 @@ async function ProductPageContent({ params }: Props) {
       <div className="site-container py-10">
         <h1 className="text-2xl font-bold text-primary mb-3">{notice.heading}</h1>
         <p className="text-slate-600 mb-6 max-w-2xl">{notice.body}</p>
-        <Link href="/gift-catalog" className="btn-nav bg-primary inline-flex mb-10">
+        <Link href="/flower-cake-combos-to-usa" className="btn-nav bg-primary inline-flex mb-10">
           Shop gifts for {countryName}
         </Link>
         {available.length > 0 ? (

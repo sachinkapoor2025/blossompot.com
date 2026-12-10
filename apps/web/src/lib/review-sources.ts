@@ -20,19 +20,13 @@ const BY_COUNTRY: Record<string, ReviewSource[]> = {
       id: "google",
       name: "Google",
       href: googleMapsOrSearch(),
-      blurb: "Read or leave a Google review for BlossomPot gift delivery.",
+      blurb: "Read or leave a Google review for BlossomPot gift delivery in the USA.",
     },
     {
       id: "trustpilot",
       name: "Trustpilot",
       href: TRUSTPILOT,
       blurb: "Independent Trustpilot reviews from customers in the United States.",
-    },
-    {
-      id: "bbb",
-      name: "Better Business Bureau",
-      href: "https://www.bbb.org/search?find_text=BlossomPot&find_country=USA",
-      blurb: "Check BBB listings and customer ratings in the United States.",
     },
   ],
 };

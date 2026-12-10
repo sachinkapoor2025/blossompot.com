@@ -29,6 +29,7 @@ export default function robots(): MetadataRoute.Robots {
           "/*?*sort=",
           "/*?*orderby=",
           "/*?*search=",
+          "/*?*page=",
         ],
       },
       // Verified search / AI search crawlers (see docs/CRAWLER-POLICY.md).

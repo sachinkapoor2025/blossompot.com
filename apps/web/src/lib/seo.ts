@@ -60,6 +60,19 @@ export function pageMetadata(opts: {
   };
 }
 
+/** Strip a repeated brand so the layout template adds "BlossomPot" once. */
+export function storefrontProductTitle(name: string, seoTitle?: string | null): string {
+  const raw = (seoTitle?.trim() || name.trim() || "Gift").replace(/\s+/g, " ");
+  const title = raw
+    .replace(/\s*[|\-–—]\s*BlossomPot(?:\.com)?(?:\s+USA\s+Delivery)?\s*$/i, "")
+    .replace(/\bBlossomPot(?:\.com)?\b/gi, "")
+    .replace(/\s*[|\-–—]\s*$/g, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+\|/g, " |")
+    .trim();
+  return title || name.trim() || "Gift";
+}
+
 /** Product pages — og:type=product for WhatsApp/Facebook link previews. */
 export function productPageMetadata(opts: {
   title: string;

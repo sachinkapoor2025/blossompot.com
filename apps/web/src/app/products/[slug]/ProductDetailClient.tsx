@@ -8,11 +8,9 @@ import { WishlistButton } from "@/components/WishlistButton";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ProductReviewsPreview } from "@/components/ProductReviewsPreview";
 import { StickyAddToCartBar } from "@/components/StickyAddToCartBar";
-import { useSessionId, useDebouncedLeadCapture, useLeadCapture } from "@/lib/session";
 import { trackProductView } from "@/lib/track";
 import { useCurrency } from "@/lib/currency-context";
 import { getDiscountPercent } from "@/lib/pricing";
-import { LeadCaptureInput } from "@/components/LeadCaptureInput";
 import { useCart } from "@/lib/cart-context";
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
@@ -132,9 +130,6 @@ export function ProductDetailClient({
     product.categorySlug,
     deliveryDestinationName(selectedIso, catalogName)
   );
-  const sessionId = useSessionId();
-  const captureLead = useDebouncedLeadCapture(sessionId);
-  const captureLeadNow = useLeadCapture(sessionId);
   const { cart, itemCount } = useCart();
   const { format, formatDisplay, convert, displayCurrency, usdInrRate } = useCurrency();
   const locationSet = Boolean(delivery.location);
@@ -146,9 +141,6 @@ export function ProductDetailClient({
     delivery.checking ||
     delivery.vendorSlugs.includes(vendorKey);
   const deliverable = purchaseAllowed && locationDeliverable;
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [tab, setTab] = useState<Tab>("description");
   const [productUrl, setProductUrl] = useState("");
   const [galleryImages, setGalleryImages] = useState(product.images ?? []);
@@ -206,27 +198,9 @@ export function ProductDetailClient({
   const fastSelling = isFastSelling(product);
   const unitsSold = getUnitsSold(product);
 
-  const contactFields = () => ({
-    name: name.trim() || undefined,
-    email: email.trim() || undefined,
-    phone: phone.trim() || undefined,
-  });
-
-  const captureContactNow = async () => {
-    const fields = contactFields();
-    if (!fields.name && !fields.email && !fields.phone) return;
-    await captureLeadNow({
-      ...fields,
-      page: `/products/${product.slug}`,
-      productSlug: product.slug,
-      source: "product",
-    });
-  };
-
-  const getContact = () => {
-    void captureContactNow();
-    return contactFields();
-  };
+  const visibleTags = (product.tags ?? []).filter(
+    (tag) => !/\b(fnp-usa-import|tf-usa|sample|test|fixed-price|gbo)\b/i.test(tag)
+  );
 
   return (
     <>
@@ -398,7 +372,6 @@ export function ProductDetailClient({
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}
-                    getContact={getContact}
                   />
                 </div>
 
@@ -437,7 +410,6 @@ export function ProductDetailClient({
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}
-                    getContact={getContact}
                   />
                 </div>
                 <WishlistButton product={product} variant="toolbar" />
@@ -503,71 +475,18 @@ export function ProductDetailClient({
               </article>
             )}
 
-            {product.tags && product.tags.length > 0 && (
+            {visibleTags.length > 0 ? (
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase mb-3">Related searches</p>
                 <div className="flex flex-wrap gap-2">
-                  {product.tags.map((tag) => (
+                  {visibleTags.map((tag) => (
                     <span key={tag} className="px-3 py-1.5 bg-slate-100 text-slate-600 text-xs rounded-full">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-            )}
-
-            <div className="max-w-md space-y-3">
-              <LeadCaptureInput
-                label="Your name (helps us assist you)"
-                placeholder="Start typing your name..."
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onDebouncedChange={(value) =>
-                  captureLead({
-                    name: value,
-                    email: email || undefined,
-                    phone: phone || undefined,
-                    page: `/products/${product.slug}`,
-                    productSlug: product.slug,
-                    source: "product",
-                  })
-                }
-              />
-              <LeadCaptureInput
-                label="Email (optional — for order updates)"
-                placeholder="you@example.com"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                onDebouncedChange={(value) =>
-                  captureLead({
-                    name: name || undefined,
-                    email: value,
-                    phone: phone || undefined,
-                    page: `/products/${product.slug}`,
-                    productSlug: product.slug,
-                    source: "product",
-                  })
-                }
-              />
-              <LeadCaptureInput
-                label="Phone (optional — WhatsApp support)"
-                placeholder="+1 555 000 0000"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                onDebouncedChange={(value) =>
-                  captureLead({
-                    name: name || undefined,
-                    email: email || undefined,
-                    phone: value,
-                    page: `/products/${product.slug}`,
-                    productSlug: product.slug,
-                    source: "product",
-                  })
-                }
-              />
-            </div>
+            ) : null}
 
           </div>
         ) : tab === "reviews" ? (
@@ -600,7 +519,6 @@ export function ProductDetailClient({
     </div>
     <StickyAddToCartBar
       product={product}
-      getContact={getContact}
       shippingOptionLabel={shippingOptionLabel}
       disabled={!deliverable}
     />

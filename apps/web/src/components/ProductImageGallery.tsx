@@ -333,9 +333,6 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
             </>
           )}
 
-          <span className="absolute bottom-3 right-3 text-[11px] bg-white/90 text-slate-600 px-2 py-0.5 rounded shadow-sm md:hidden">
-            Tap to zoom
-          </span>
         </div>
 
         {imgs.length > 1 && (

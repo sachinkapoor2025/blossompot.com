@@ -20,6 +20,7 @@ import { giftsCatalogCountryIso, giftsCatalogLocationHref } from "@/lib/location
 import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
 import { getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { pageMetadata } from "@/lib/seo";
+import { productAllowedOnCityPage } from "@/lib/catalog-placement";
 import ProductsPage, { generateMetadata as generateProductsMetadata } from "../../products/page";
 
 interface Props {
@@ -94,7 +95,7 @@ async function SeoLocationContent({ params }: Props) {
   } catch {
     products = [];
   }
-  products = mergeProductsForCountry(products, "US");
+  products = mergeProductsForCountry(products, "US").filter((product) => productAllowedOnCityPage(product));
   const cityProducts = toListingCardProducts(shuffleForCity(products, slug).slice(0, 24));
   const path = locationPublicPath(slug);
 
