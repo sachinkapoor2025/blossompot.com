@@ -8,7 +8,13 @@ import { loadProducts } from "@/lib/product-loader";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { pageMetadata } from "@/lib/seo";
 import { flowerCakeCombosPath } from "@/lib/site";
-import { flowerCakeCombos, photographedFlowerCakeProducts, resolveDeliveryCountry, type Product } from "@blossompot/shared";
+import {
+  featuredGiftCombos,
+  flowerCakeCombos,
+  photographedFlowerCakeProducts,
+  resolveDeliveryCountry,
+  type Product,
+} from "@blossompot/shared";
 import type { StorefrontCombo } from "@/lib/combos-page";
 
 export const metadata: Metadata = pageMetadata({
@@ -44,14 +50,15 @@ async function GiftCatalogContent({
   const destinationName = resolveDeliveryCountry(deliveryCountry).countryName;
 
   try {
-    const [flowers, bouquets, cakes] = await Promise.all([
+    const [flowers, bouquets, cakes, hampers] = await Promise.all([
       loadProducts({ category: "flowers", country: deliveryCountry }),
       loadProducts({ category: "flower-bouquets", country: deliveryCountry }),
       loadProducts({ category: "cakes", country: deliveryCountry }),
+      loadProducts({ category: "gift-hampers", country: deliveryCountry }),
     ]);
-    const catalog = [...flowers, ...bouquets, ...cakes];
+    const catalog = [...flowers, ...bouquets, ...cakes, ...hampers];
     photographed = photographedFlowerCakeProducts(catalog);
-    combos = flowerCakeCombos(catalog);
+    combos = [...featuredGiftCombos(catalog), ...flowerCakeCombos(catalog)];
   } catch (err) {
     catalogError = err instanceof Error ? err.message : "Flower & Cake Combo is temporarily unavailable.";
   }

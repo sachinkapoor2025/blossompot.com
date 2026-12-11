@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  featuredGiftCombos,
   flowerCakeCombos,
   photographedFlowerCakeProducts,
   type FlowerCakeComboProduct,
@@ -63,8 +64,8 @@ describe("flower and cake combos", () => {
     assert.deepEqual(
       combos.map((combo) => combo.components.map((component) => component.slug)),
       [
-        ["bp-roses", "bp-cake"],
         ["fnp-roses", "fnp-cake"],
+        ["bp-roses", "bp-cake"],
       ]
     );
   });
@@ -145,6 +146,43 @@ describe("flower and cake combos", () => {
     assert.equal(combos[0]?.currency, "USD");
     assert.equal(combos[0]?.price, 25);
     assert.equal(combos[0]?.components[1]?.slug, "usd-cake");
+  });
+
+  it("leaves festival sweets and wine-and-rose bundles off the grid", () => {
+    const combos = flowerCakeCombos([
+      item("roses", "flowers", { name: "Red Roses" }),
+      item("diyas", "flowers", { name: "Floral Diyas With Greeting Card And Kaju Katli" }),
+      item("wine", "flower-bouquets", { name: "Chardonnay N Roses Combo" }),
+      item("cake", "cakes", { name: "Carrot Cake" }),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => combo.components.map((component) => component.slug)),
+      [["roses", "cake"]]
+    );
+  });
+
+  it("builds the three UsaRakhi showcase cards from catalog products", () => {
+    const combos = featuredGiftCombos([
+      item("50-red-roses", "flower-bouquets", { name: "50 Red Roses", price: 88.99 }),
+      item("anniversary-triple-chocolate-enrobed-brownie-cake", "cakes", {
+        name: "Anniversary Triple Chocolate Enrobed Brownie Cake",
+        price: 60.99,
+      }),
+      item("pop-fizz-sparkling-rose-wine-and-women-fragrance-gift-hamper", "gift-hampers", {
+        name: "Pop Fizz Sparkling Rose Wine and Women Fragrance Gift Hamper",
+        price: 65.49,
+      }),
+    ]);
+    assert.deepEqual(
+      combos.map((combo) => [combo.slug, combo.name, combo.price]),
+      [
+        ["flower-and-cake-combo", "Flower & Cake Gift Combo", 149.98],
+        ["cake-and-hamper-combo", "Cake & Hamper Gift Combo", 126.48],
+        ["flower-and-hamper-combo", "Flower & Hamper Gift Combo", 154.48],
+      ]
+    );
+    assert.equal(combos[0]?.components[0]?.slug, "50-red-roses");
+    assert.equal(combos[1]?.components[0]?.image, "https://example.com/anniversary-triple-chocolate-enrobed-brownie-cake.jpg");
   });
 
   it("ignores unpublished products and duplicate slugs", () => {
