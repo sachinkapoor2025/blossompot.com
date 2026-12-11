@@ -8,7 +8,7 @@ import { loadProducts } from "@/lib/product-loader";
 import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { pageMetadata } from "@/lib/seo";
 import { flowerCakeCombosPath } from "@/lib/site";
-import { flowerCakeCombos, resolveDeliveryCountry } from "@blossompot/shared";
+import { flowerCakeCombos, photographedFlowerCakeProducts, resolveDeliveryCountry, type Product } from "@blossompot/shared";
 import type { StorefrontCombo } from "@/lib/combos-page";
 
 export const metadata: Metadata = pageMetadata({
@@ -38,6 +38,7 @@ async function GiftCatalogContent({
 }) {
   const params = await searchParams;
   let combos: StorefrontCombo[] = [];
+  let photographed: Product[] = [];
   let catalogError = "";
   const deliveryCountry = await getStorefrontDeliveryCountry(params.country);
   const destinationName = resolveDeliveryCountry(deliveryCountry).countryName;
@@ -48,7 +49,9 @@ async function GiftCatalogContent({
       loadProducts({ category: "flower-bouquets", country: deliveryCountry }),
       loadProducts({ category: "cakes", country: deliveryCountry }),
     ]);
-    combos = flowerCakeCombos([...flowers, ...bouquets, ...cakes]);
+    const catalog = [...flowers, ...bouquets, ...cakes];
+    photographed = photographedFlowerCakeProducts(catalog);
+    combos = flowerCakeCombos(catalog);
   } catch (err) {
     catalogError = err instanceof Error ? err.message : "Flower & Cake Combo is temporarily unavailable.";
   }
@@ -64,16 +67,15 @@ async function GiftCatalogContent({
       />
       <h1 className="text-3xl font-bold text-primary mb-2">Send Flower & Cake Combos to USA</h1>
       <p className="text-sm text-slate-600 mb-8">
-        {combos.length
-          ? `${combos.length} flower and cake combination${combos.length === 1 ? "" : "s"} for ${destinationName}. Each one pairs one flower with one cake.`
-          : `Flower and cake combinations for ${destinationName}. Each one pairs one flower with one cake.`}
+        Flower and cake combinations for {destinationName}. Gifts that already include both use that combo photo.
+        The other cards pair one flower with one cake, and the price is the sum of the two.
       </p>
       {catalogError ? (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
           {catalogError}
         </p>
       ) : (
-        <OverseasGiftGrid combos={combos} />
+        <OverseasGiftGrid products={photographed} combos={combos} />
       )}
     </div>
   );

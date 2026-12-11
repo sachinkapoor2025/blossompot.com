@@ -125,6 +125,42 @@ export function flowerCakeCombos(products: readonly FlowerCakeComboProduct[]): F
   return combos;
 }
 
+/** Catalog gifts that are already a flower and a cake in one photo, such as "Chocolate Cake And Red Roses". */
+export function isPhotographedFlowerCakeCombo(product: FlowerCakeComboProduct): boolean {
+  if (product.published === false) return false;
+  if (!Number.isFinite(product.price) || product.price <= 0) return false;
+  if (!firstImage(product.images)) return false;
+  const name = product.name ?? "";
+  return FLOWER_IN_NAME.test(name) && CAKE_IN_NAME.test(name);
+}
+
+const PHOTOGRAPHED_COMBO_ORDER = [
+  "chocolate-cake-and-red-roses",
+  "mixed-flowers-bunch-and-chocolate-cake",
+  "mixed-roses-bouquet-n-wine-with-chocolate-cake",
+  "new-york-cheesecake-and-mixed-flowers",
+  "ny-cheesecake-and-red-roses",
+  "red-velvet-cake-with-roses-gift",
+  "salted-caramel-cake-with-vibrant-roses-gift",
+];
+
+/** Ready-made flower-and-cake gifts, each with its own combined photo. */
+export function photographedFlowerCakeProducts<T extends FlowerCakeComboProduct>(products: readonly T[]): T[] {
+  const unique = new Map<string, T>();
+  for (const product of products) {
+    const slug = product.slug.trim();
+    if (!slug || unique.has(slug) || !isPhotographedFlowerCakeCombo(product)) continue;
+    unique.set(slug, product);
+  }
+  return [...unique.values()].sort((a, b) => {
+    const aOrder = PHOTOGRAPHED_COMBO_ORDER.indexOf(a.slug.trim());
+    const bOrder = PHOTOGRAPHED_COMBO_ORDER.indexOf(b.slug.trim());
+    const aRank = aOrder === -1 ? PHOTOGRAPHED_COMBO_ORDER.length : aOrder;
+    const bRank = bOrder === -1 ? PHOTOGRAPHED_COMBO_ORDER.length : bOrder;
+    return aRank - bRank || a.name.localeCompare(b.name) || a.slug.localeCompare(b.slug);
+  });
+}
+
 function comboRole(product: FlowerCakeComboProduct): "flowers" | "cakes" | null {
   const category = product.categorySlug.trim().toLowerCase();
   const name = product.name ?? "";

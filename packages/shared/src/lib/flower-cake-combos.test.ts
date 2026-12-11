@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { flowerCakeCombos, type FlowerCakeComboProduct } from "./flower-cake-combos";
+import {
+  flowerCakeCombos,
+  photographedFlowerCakeProducts,
+  type FlowerCakeComboProduct,
+} from "./flower-cake-combos";
 
 function item(
   slug: string,
@@ -95,6 +99,26 @@ describe("flower and cake combos", () => {
         ["rose-a", "cake-a"],
         ["rose-a", "cake-b"],
       ]
+    );
+  });
+
+  it("lists photographed flower-and-cake gifts ahead of the other pairs", () => {
+    const products = [
+      item("salted-caramel-cake-with-vibrant-roses-gift", "cakes", {
+        name: "Salted Caramel Cake With Vibrant Roses Gift",
+      }),
+      item("plain-roses", "flowers", { name: "Classic Roses" }),
+      item("chocolate-cake-and-red-roses", "cakes", { name: "Chocolate Cake And Red Roses" }),
+      item("carrot", "cakes", { name: "Carrot Cake" }),
+      item("no-photo", "cakes", { name: "Orchid Cake", images: [] }),
+    ];
+    assert.deepEqual(
+      photographedFlowerCakeProducts(products).map((product) => product.slug),
+      ["chocolate-cake-and-red-roses", "salted-caramel-cake-with-vibrant-roses-gift"]
+    );
+    assert.deepEqual(
+      flowerCakeCombos(products).map((combo) => combo.components.map((component) => component.slug)),
+      [["plain-roses", "carrot"]]
     );
   });
 
