@@ -18,7 +18,7 @@ export function HomeHero({ banners }: { banners: readonly HomeBanner[] }) {
       alt={first.alt}
       fill
       className={HOME_BANNER_IMAGE_CLASS}
-      sizes="(max-width: 1280px) 100vw, 1280px"
+      sizes="100vw"
       quality={75}
       priority
       fetchPriority="high"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ReactNode } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import Image from "next/image";
 import { ShopLocationLink } from "@/components/ShopLocationLink";
 
@@ -81,13 +81,8 @@ function Eyebrow({ text }: { text: string }) {
   );
 }
 
-/**
- * One crop for every slide: fill the shared 2:1 frame without stretching.
- * Exact 2:1 artwork fills the frame, so object-position does not crop it.
- * Wider artwork is covered with the focal point slightly left of center so
- * the headline and CTA stay inside the same frame.
- */
-export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-[34%_center]";
+/** Fill the fullscreen frame. The frame itself is the full viewport width. */
+export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
 
 function SlideImage({
   banner,
@@ -102,7 +97,7 @@ function SlideImage({
       alt={banner.alt}
       fill
       className={HOME_BANNER_IMAGE_CLASS}
-      sizes="(max-width: 1280px) 100vw, 1280px"
+      sizes="100vw"
       quality={75}
       priority={priority}
       fetchPriority={priority ? "high" : "low"}
@@ -144,60 +139,6 @@ export function BannerCarousel({
     return () => clearInterval(timer);
   }, [banners.length, paused, index, goTo]);
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const shellRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const dotsRef = useRef<HTMLDivElement>(null);
-  const fitFrame = banners.length > 0 && banners.every((item) => item.layout === "full");
-
-  // Scale the shared 2:1 frame to the space under the real chrome (promo, location
-  // bar when present, header, nav, hero padding, and dots). Width and height move
-  // together so the crop does not change between slides or viewports.
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const frame = frameRef.current;
-    if (!section || !frame || !fitFrame) return;
-
-    const fit = () => {
-      if (window.innerWidth < 1024) {
-        frame.style.width = "";
-        return;
-      }
-      const shell = shellRef.current;
-      const shellStyle = shell ? getComputedStyle(shell) : null;
-      const pad = shellStyle
-        ? parseFloat(shellStyle.paddingTop) +
-          parseFloat(shellStyle.paddingBottom) +
-          parseFloat(shellStyle.marginTop) +
-          parseFloat(shellStyle.marginBottom)
-        : 0;
-      const borderHost = section.firstElementChild;
-      const border =
-        borderHost instanceof HTMLElement
-          ? parseFloat(getComputedStyle(borderHost).borderTopWidth) +
-            parseFloat(getComputedStyle(borderHost).borderBottomWidth)
-          : 0;
-      const dotsH = dotsRef.current?.getBoundingClientRect().height ?? 0;
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      const available = window.innerHeight - top - dotsH - pad - border - 1;
-      const width = Math.max(0, Math.floor(available * 2));
-      frame.style.width = `min(100%, ${width}px)`;
-    };
-
-    fit();
-    const observer = new ResizeObserver(fit);
-    const header = document.querySelector("header");
-    if (header) observer.observe(header);
-    const promo = header?.previousElementSibling;
-    if (promo instanceof HTMLElement) observer.observe(promo);
-    window.addEventListener("resize", fit);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", fit);
-      frame.style.width = "";
-    };
-  }, [fitFrame]);
-
   const banner = banners[index];
   if (!banner) return null;
 
@@ -205,27 +146,24 @@ export function BannerCarousel({
 
   return (
     <section
-      ref={sectionRef}
       className="w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured promotions"
     >
-      <div className="relative overflow-hidden bg-white border-b border-slate-100">
+      <div className="relative overflow-hidden bg-white">
         <div
-          ref={shellRef}
           className={
             isFull
-              ? "relative max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4"
+              ? "relative w-full"
               : "relative max-w-7xl mx-auto lg:grid lg:grid-cols-[2fr_3fr] lg:gap-6 lg:items-center lg:px-4 lg:py-4"
           }
         >
           <div className={isFull ? "relative w-full" : "order-1 lg:order-2 relative w-full"}>
             <div
-              ref={frameRef}
               className={
                 isFull
-                  ? "relative mx-auto aspect-[2/1] w-full overflow-hidden rounded-xl bg-[#fff4e8] sm:rounded-2xl lg:w-[min(100%,calc((100svh-20rem)*2))]"
+                  ? "relative aspect-[2/1] w-full overflow-hidden bg-[#fff4e8]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
@@ -371,7 +309,7 @@ export function BannerCarousel({
       </div>
 
       {banners.length > 1 && (
-        <div ref={dotsRef} className="flex justify-center items-center gap-2 py-3 bg-white" role="tablist" aria-label="Banner slides">
+        <div className="flex justify-center items-center gap-2 py-3 bg-white" role="tablist" aria-label="Banner slides">
           {banners.map((_, i) => (
             <button
               key={i}
