@@ -76,7 +76,13 @@ export const HomeProductCard = memo(function HomeProductCard({
   const details = (
     <div className="p-3 flex h-full flex-col">
       <p className="font-sans text-sm font-semibold leading-5 text-slate-900 line-clamp-2 min-h-[2.75rem] hover:text-nav">
-        {name}
+        {combo && first ? (
+          <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav">
+            {name}
+          </Link>
+        ) : (
+          name
+        )}
       </p>
       {combo && first && second ? (
         <p className="mt-1 text-xs leading-4 text-slate-600 line-clamp-2">
@@ -124,9 +130,14 @@ export const HomeProductCard = memo(function HomeProductCard({
         </div>
         {product ? <WishlistButton product={product} className="!top-2 !right-2 z-20" /> : null}
         {combo && first && second ? (
-          <div className="absolute inset-0 z-[1]">
+          <Link
+            href={`/products/${first.slug}`}
+            prefetch={false}
+            aria-label={name}
+            className="absolute inset-0 z-[1] block"
+          >
             <ComboHalfImage image={first.image || second.image} alt={name} />
-          </div>
+          </Link>
         ) : product ? (
           <Link href={`/products/${product.slug}`} className="absolute inset-0 z-[1] block" prefetch={false}>
             <ProductImageRotator
