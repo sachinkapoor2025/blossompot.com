@@ -81,8 +81,11 @@ function Eyebrow({ text }: { text: string }) {
   );
 }
 
-/** Fill the fullscreen frame. The frame itself is the full viewport width. */
-export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
+/**
+ * The frame matches the Christmas banner (1024×408). That slide fills the
+ * width. Taller slides stay fully visible inside the same frame.
+ */
+export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 
 function SlideImage({
   banner,
@@ -163,7 +166,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative aspect-[2/1] w-full overflow-hidden bg-[#fff4e8]"
+                  ? "relative aspect-[1024/408] w-full max-h-[calc(100svh-18rem)] overflow-hidden bg-white"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
