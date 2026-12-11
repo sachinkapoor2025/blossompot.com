@@ -16,10 +16,16 @@ export function ProductGrid({
   products,
   showSort = true,
   sort = "featured",
+  layout = "standard",
 }: {
   products: Product[];
   showSort?: boolean;
   sort?: ProductSort;
+  /**
+   * `combo` matches the UsaRakhi combo catalog: two columns on a phone,
+   * three from the tablet breakpoint, five on a desktop, with the same gap.
+   */
+  layout?: "standard" | "combo";
 }) {
   const unique = dedupeStorefrontProducts(products);
   const visible = useLocationFilteredProducts(unique);
@@ -38,7 +44,13 @@ export function ProductGrid({
         </Suspense>
       ) : null}
       {visible.emptyBecauseLocation ? <LocationEmptyHint /> : null}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-stretch">
+      <div
+        className={
+          layout === "combo"
+            ? "mt-8 grid grid-cols-2 items-stretch gap-4 md:grid-cols-3 lg:grid-cols-5"
+            : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-stretch"
+        }
+      >
         {pageItems.map((p) => (
           <HomeProductCard key={p.slug} product={p} loadGalleryWhenVisible />
         ))}

@@ -75,7 +75,7 @@ export const HomeProductCard = memo(function HomeProductCard({
   const [first, second] = combo?.components ?? [];
   const details = (
     <div className="p-3 flex h-full flex-col">
-      <p className="font-sans text-sm font-semibold leading-5 text-slate-900 line-clamp-2 min-h-[2.75rem] hover:text-nav">
+      <h3 className="font-sans text-sm font-semibold leading-5 text-slate-900 line-clamp-2 min-h-[2.75rem] hover:text-nav">
         {combo && first ? (
           <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav">
             {name}
@@ -83,7 +83,7 @@ export const HomeProductCard = memo(function HomeProductCard({
         ) : (
           name
         )}
-      </p>
+      </h3>
       {combo && first && second ? (
         <p className="mt-1 text-xs leading-4 text-slate-600 line-clamp-2">
           <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav hover:underline">
