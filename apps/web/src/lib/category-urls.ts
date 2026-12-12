@@ -31,6 +31,7 @@ export const USA_CATEGORY_CANONICAL: Record<string, string> = {
   "flower-bouquets": "/bouquets-to-usa",
   cakes: "/cakes-to-usa",
   "gift-hampers": "/hampers-to-usa",
+  "flower-cake-combos": "/flower-cake-combos-to-usa",
 };
 
 export function categoryHref(slug: string): string {

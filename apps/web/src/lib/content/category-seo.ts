@@ -21,6 +21,12 @@ export const categoryPageSeo: Record<
       "Shop chocolate, red velvet, and celebration cakes on BlossomPot. Choose a cake and check delivery availability for the recipient’s address at checkout.",
     h1: "Cakes",
   },
+  "flower-cake-combos": {
+    title: "Flower & Cake Combos — One Flower with One Cake | BlossomPot",
+    description:
+      "Shop flower and cake combinations. Each combo pairs one flower or bouquet with one celebration cake for delivery.",
+    h1: "Flower & Cake Combos",
+  },
   "birthday-gifts": {
     title: "Shop Birthday Gifts | BlossomPot",
     description:
