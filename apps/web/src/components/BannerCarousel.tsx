@@ -20,9 +20,8 @@ export interface HomeBanner {
    */
   layout?: "split" | "full";
   /**
-   * How the slide image fills the hero frame.
-   * Default `cover` matches existing banners; use `contain` for taller art
-   * that must stay fully visible (no top/bottom crop).
+   * Ignored by the homepage frame. Every slide uses the same cover crop
+   * so a different source ratio cannot change the banner size.
    */
   imageFit?: "cover" | "contain";
 }
@@ -82,11 +81,12 @@ function Eyebrow({ text }: { text: string }) {
   );
 }
 
-function bannerImageClass(banner: HomeBanner): string {
-  return banner.imageFit === "contain"
-    ? "object-contain object-center"
-    : "object-cover object-center";
-}
+/**
+ * The frame is the full viewport width and never taller than the first screen
+ * under the header. Cover keeps the art edge to edge; a short screen crops a
+ * little from the top and bottom instead of leaving white bars on the sides.
+ */
+export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
 
 function SlideImage({
   banner,
@@ -100,8 +100,8 @@ function SlideImage({
       src={banner.src}
       alt={banner.alt}
       fill
-      className={bannerImageClass(banner)}
-      sizes="(max-width: 1280px) 100vw, 1280px"
+      className={HOME_BANNER_IMAGE_CLASS}
+      sizes="100vw"
       quality={75}
       priority={priority}
       fetchPriority={priority ? "high" : "low"}
@@ -155,11 +155,11 @@ export function BannerCarousel({
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured promotions"
     >
-      <div className="relative overflow-hidden bg-white border-b border-slate-100">
+      <div className="relative overflow-hidden bg-white">
         <div
           className={
             isFull
-              ? "relative max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4"
+              ? "relative w-full"
               : "relative max-w-7xl mx-auto lg:grid lg:grid-cols-[2fr_3fr] lg:gap-6 lg:items-center lg:px-4 lg:py-4"
           }
         >
@@ -167,7 +167,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full aspect-[2/1] overflow-hidden rounded-xl sm:rounded-2xl bg-[#fff4e8]"
+                  ? "relative w-full overflow-hidden bg-white h-[min(calc(100vw*408/1024),calc(100svh-17.75rem))]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >

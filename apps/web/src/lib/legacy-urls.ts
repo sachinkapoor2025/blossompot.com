@@ -1,3 +1,5 @@
+import { retiredStaticRedirectRules } from "./retired-not-found-urls";
+
 /**
  * Permanent redirects from retired CMS URL shapes so inbound links are not lost.
  * See also categoryRedirectRules() for category slug migrations.
@@ -39,14 +41,16 @@ export function legacyRedirectRules(): {
   // The live collection is the category page. Country stays on the default shopping country.
   rules.push({
     source: "/overseas-gifts-to-:country",
-    destination: "/categories/overseas-gifts",
+    destination: "/",
     statusCode: 301,
   });
   rules.push({
     source: "/overseas-gifts-to-:country/",
-    destination: "/categories/overseas-gifts",
+    destination: "/",
     statusCode: 301,
   });
+  rules.push({ source: "/overseas", destination: "/", statusCode: 301 });
+  rules.push({ source: "/overseas/", destination: "/", statusCode: 301 });
 
   // Hamper URLs previously appended SKU (e.g. …-tfusrh2026-16) — redirect to name-only slug.
   for (const [from, to] of HAMPER_SKU_SLUG_REDIRECTS) {
@@ -57,7 +61,7 @@ export function legacyRedirectRules(): {
     });
   }
 
-  return rules;
+  return [...rules, ...retiredStaticRedirectRules()];
 }
 
 /** Old slug (name-sku) → new slug (name only). */

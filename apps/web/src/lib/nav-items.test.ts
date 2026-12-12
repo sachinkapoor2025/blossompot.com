@@ -29,9 +29,9 @@ describe("main navigation", () => {
     assert.equal(christmas?.href, "/christmas-gifts");
     assert.equal(newYear?.href, "/new-year-gifts");
     assert.equal(valentines?.href, "/valentines-day-gifts");
-    assert.equal(hampers?.href, "/gift-hampers");
+    assert.equal(hampers?.href, "/hampers-to-usa");
     assert.equal(hampers && "category" in hampers ? hampers.category : undefined, "gift-hampers");
-    assert.equal(flowerCake?.href, "/gift-catalog");
+    assert.equal(flowerCake?.href, "/flower-cake-combos-to-usa");
     assert.ok(labels.indexOf("Christmas") === labels.indexOf("New Year") - 1);
     assert.ok(labels.indexOf("New Year") === labels.indexOf("Valentine's") - 1);
     assert.ok(labels.indexOf("Valentine's") === labels.indexOf("Hampers") - 1);

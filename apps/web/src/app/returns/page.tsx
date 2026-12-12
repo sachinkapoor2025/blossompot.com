@@ -28,7 +28,7 @@ const returnFaqs = [
 export const metadata: Metadata = pageMetadata({
   title: "Returns & Satisfaction Guarantee",
   description:
-    "BlossomPot 48-hour satisfaction guarantee: free replacement or full refund for damaged, wilted, or incorrect flowers, cakes, and hampers with worldwide delivery.",
+    "BlossomPot 48-hour satisfaction guarantee: free replacement or full refund for damaged, wilted, or incorrect flowers, cakes, and hampers with USA delivery.",
   path: "/returns",
 });
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { HomeProductList } from "@/components/HomeProductList";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CollectionPage({ params }: Props) {
   const { slug } = await params;
   const collection = getCollection(slug);
-  if (!collection) notFound();
+  if (!collection) redirectInvalidUrlToHome();
 
   let products: Product[] = [];
   try {

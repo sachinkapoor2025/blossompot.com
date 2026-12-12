@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { countriesMenu } from "@/lib/site";
 import { locationPublicPath } from "@/lib/content/seo-data";
 
-export type CountryFlowerDeliverySlug = (typeof countriesMenu.items)[number]["slug"];
+export type CountryFlowerDeliverySlug = "usa" | "uk" | "canada" | "australia" | "uae";
 
 export type CountryFlowerFaq = { q: string; a: string };
 
@@ -140,7 +140,7 @@ const PAGES: Record<CountryFlowerDeliverySlug, CountryFlowerDeliveryContent> = {
       },
     ],
     relatedHubs: [
-      { label: "USA country hub", href: "/locations/united-states" },
+      { label: "Shop gifts for the USA", href: "/gifts-to-usa" },
       { label: "Delivery locations index", href: "/delivery-locations" },
       { label: "Shipping & delivery", href: "/shipping" },
     ],

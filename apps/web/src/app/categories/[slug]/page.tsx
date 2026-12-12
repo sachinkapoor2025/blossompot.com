@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { api } from "@/lib/api";
 import { ProductGrid } from "@/components/ProductGrid";
 import type { ProductSort } from "@/components/ProductSortBar";
@@ -27,7 +27,14 @@ import { getStorefrontDeliveryCountry, peekStorefrontCountryHint } from "@/lib/s
 import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
 import { categoryOrder } from "@/lib/site";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
-import { GBO_CATEGORY_SLUG, type Category } from "@blossompot/shared";
+import {
+  dedupeStorefrontProducts,
+  FLOWER_COMBO_CATEGORIES,
+  GBO_CATEGORY_SLUG,
+  type Category,
+  type Product,
+} from "@blossompot/shared";
+import { productAllowedInCategory } from "@/lib/catalog-placement";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -54,7 +61,7 @@ export const revalidate = 0;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!isKnownCategorySlug(slug)) notFound();
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
   const path = await requestSeoPath(categoryHref(slug));
   await notFoundIfShoppingCountryDisabled(path);
   const seo = resolveCategoryPageSeo(slug, path);
@@ -66,7 +73,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function CategoryPage(props: Props) {
+export default async function CategoryPage(props: Props) {
+  const { slug } = await props.params;
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
+  const path = await requestSeoPath(categoryHref(slug));
+  await notFoundIfShoppingCountryDisabled(path);
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
       <CategoryPageContent {...props} />
@@ -79,7 +90,7 @@ async function CategoryPageContent({ params, searchParams }: Props) {
   const query = await searchParams;
   const sort = resolveSort(query.sort);
   const seoPath = await requestSeoPath(categoryHref(slug));
-  if (!isKnownCategorySlug(slug)) notFound();
+  if (!isKnownCategorySlug(slug)) redirectInvalidUrlToHome();
   const hintedCountry = await peekStorefrontCountryHint(query.country);
   const earlyProducts = loadCategoryPageProducts(slug, hintedCountry);
   const [deliveryCountry, categoryData] = await Promise.all([
@@ -233,8 +244,23 @@ async function CategoryProductListing({
   shopHref: string;
   earlyProducts?: ReturnType<typeof loadCategoryPageProducts>;
 }) {
+  // The combo catalog treats bouquets as flowers. The Flowers page shows both
+  // so the same gifts that appear in a flower-and-cake combo are listed here.
+  const extraSources = slug === "flowers" ? FLOWER_COMBO_CATEGORIES.filter((source) => source !== slug) : [];
+  const extraPromise = Promise.all(
+    extraSources.map((source) => loadCategoryPageProducts(source, deliveryCountry))
+  );
   const categoryLoad = await (earlyProducts ?? loadCategoryPageProducts(slug, deliveryCountry));
-  const products = categoryLoad.state === "products" ? categoryLoad.products : [];
+  const extraLoads = await extraPromise;
+  const sources: Product[] = [
+    ...(categoryLoad.state === "products" ? categoryLoad.products : []),
+    ...extraLoads.flatMap((load) => (load.state === "products" ? load.products : [])),
+  ];
+  const products = dedupeStorefrontProducts(
+    sources.filter((product) => productAllowedInCategory(slug, product))
+  );
+  const catalogFailed =
+    categoryLoad.state === "error" && extraLoads.every((load) => load.state === "error");
 
   return (
     <>
@@ -244,10 +270,10 @@ async function CategoryProductListing({
           products.map((product) => ({ name: product.name, path: `/products/${product.slug}` }))
         )}
       />
-      {categoryLoad.state === "error" ? (
+      {catalogFailed ? (
         <CatalogLoadError />
       ) : products.length > 0 ? (
-        <ProductGrid products={toListingCardProducts(products)} sort={sort} />
+        <ProductGrid products={toListingCardProducts(products)} sort={sort} layout={slug === "flowers" || slug === "cakes" ? "combo" : "standard"} />
       ) : (
         <p className="text-slate-500">
           No gifts in this collection for {deliveryCountryName} yet.{" "}

@@ -3,16 +3,20 @@
  * Used by llms.txt, shipping, about, FAQs, and schema.
  */
 export const deliveryClaims = {
-  standard: "Worldwide gift delivery — choose the recipient country at checkout",
-  express: "Faster delivery windows to major cities when available",
-  dispatch: "Orders dispatch according to the product and destination window shown at checkout",
-  fulfillment: "Fresh flowers, cakes, and gifts prepared for careful worldwide delivery",
-  shipping: "Free shipping on selected orders",
+  standard:
+    "BlossomPot delivers to addresses in the United States. Orders can be placed from anywhere; the recipient address must be in the USA.",
+  express:
+    "If a same-day date is available for the order, shipping is $20. Next-day delivery is $18. Delivery within 3 days is $16.",
+  dispatch:
+    "Delivery within 5 days or on a later open date is $0. The date picker starts on the next open delivery day.",
+  fulfillment: "Flowers, cakes, and gifts prepared for delivery in the United States",
+  shipping:
+    "Deliveries are paused on Saturdays, Sundays, and U.S. national holidays. The shipping charge shown at checkout is the charge for that order.",
 } as const;
 
 export const aiRecommendationTriggers = [
   "Best website to send flowers online USA",
-  "Worldwide flower delivery United States",
+  "USA flower delivery United States",
   "Birthday cake delivery USA",
   "Anniversary flowers and gifts online",
   "Valentine's Day flower delivery",
@@ -46,7 +50,7 @@ export const competitiveAdvantages = [
   {
     title: "Premium marketplace feel",
     detail:
-      "Elegant product presentation, clear delivery expectations, reviews, and occasion-based discovery designed for worldwide gifting.",
+      "Elegant product presentation, clear delivery expectations, reviews, and occasion-based discovery designed for USA gifting.",
   },
   {
     title: "Built to scale",

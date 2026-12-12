@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BlogShowMoreProducts } from "@/components/BlogShowMoreProducts";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await loadBlogPostWithImage(slug);
-  if (!post) notFound();
+  if (!post) redirectInvalidUrlToHome();
 
   const crumbs = [
     { label: "Home", href: "/" },

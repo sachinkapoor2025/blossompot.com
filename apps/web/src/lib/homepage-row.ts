@@ -1,5 +1,6 @@
 import { isMenuCategoryFillSlug, type Product } from "@blossompot/shared";
 import type { CatalogView } from "./catalog-load-state";
+import { isEasterProduct, isIndianFestivalProduct } from "./catalog-placement";
 import { isRakhiRelatedProduct } from "./rakhi-filter";
 
 type HomepageRowCard = Product & { listingVendorSlug?: string };
@@ -14,7 +15,11 @@ export const HOME_PRODUCT_ROW_LIMIT = 8;
  */
 export function productsForHomeSection(slug: string, products: Product[]): Product[] {
   const withoutRakhi = products.filter(
-    (product) => product.categorySlug !== "rakhi-hampers" && !isRakhiRelatedProduct(product)
+    (product) =>
+      product.categorySlug !== "rakhi-hampers" &&
+      !isRakhiRelatedProduct(product) &&
+      !isIndianFestivalProduct(product) &&
+      !((slug === "flowers" || slug === "flower-bouquets") && isEasterProduct(product))
   );
   return withoutRakhi.filter(
     (product) =>

@@ -100,7 +100,7 @@ export function ContactForm() {
           <p className="text-slate-600 text-sm">
             {applyInlineLinks(
               localizeCopyForCountry(
-                "Worldwide delivery. Timing depends on the recipient country. Choose next-day, within 3 days, or within 5 days at checkout.",
+                "USA delivery. Timing depends on the recipient country. Choose next-day, within 3 days, or within 5 days at checkout.",
                 deliveryIso
               ),
               contactLinks,

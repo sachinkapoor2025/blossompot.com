@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { FlowerCard } from "@/components/flower-guide/FlowerCard";
@@ -52,10 +52,10 @@ export default async function FlowerGuidePage({ params }: Props) {
     "flower-glossary",
     "identify",
   ]);
-  if (reserved.has(slug)) notFound();
+  if (reserved.has(slug)) redirectInvalidUrlToHome();
 
   const guide = getPublishedGuide(slug);
-  if (!guide || !isFlowerGuideIndexable(guide.status)) notFound();
+  if (!guide || !isFlowerGuideIndexable(guide.status)) redirectInvalidUrlToHome();
 
   const related = guide.relatedFlowers
     .map((s) => directoryBySlug(s))
@@ -283,7 +283,7 @@ export default async function FlowerGuidePage({ params }: Props) {
             <h2 className="font-display text-3xl text-primary">{guide.name} delivery</h2>
             <p className="mt-3 text-slate-700 leading-relaxed">
               {linked(
-                "BlossomPot lists delivery destinations we actually publish. US city pages are gift-delivery destinations. Canada, Australia and Europe city pages explain how to send gifts from those cities to a US address — they are not local florist storefronts we do not operate."
+                "BlossomPot delivers flowers and gifts to published USA city and state pages."
               )}
             </p>
             <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm">

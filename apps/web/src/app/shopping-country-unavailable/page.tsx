@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 
 export const dynamic = "force-dynamic";
 
-/** Middleware rewrites a disabled shopping URL here so the response is the app 404. */
+/** Middleware rewrites a disabled shopping URL here after the country check fails. */
 export default function ShoppingCountryUnavailablePage() {
-  notFound();
+  redirectInvalidUrlToHome();
 }

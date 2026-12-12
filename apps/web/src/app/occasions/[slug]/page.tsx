@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { HomeProductList } from "@/components/HomeProductList";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,7 +62,7 @@ function filterOccasionProducts(products: Product[], occasion: OccasionPage): Pr
 export default async function OccasionSlugPage({ params }: Props) {
   const { slug } = await params;
   const occasion = getOccasion(slug);
-  if (!occasion) notFound();
+  if (!occasion) redirectInvalidUrlToHome();
 
   let products: Product[] = [];
   try {

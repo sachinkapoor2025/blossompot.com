@@ -239,8 +239,8 @@ export function Header() {
   };
 
   const navHref = (item: (typeof navItems)[number]) => {
-    if ("category" in item && item.category && cityCountryIso) {
-      return categoryLocationHref(item.category, cityCountryIso);
+    if ("category" in item && item.category) {
+      return categoryLocationHref(item.category, "US");
     }
     return item.href;
   };

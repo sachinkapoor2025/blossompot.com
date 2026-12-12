@@ -6,7 +6,7 @@ import { applyInlineLinks } from "@/lib/inline-links";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: `Terms and conditions for shopping on ${site.name} — flowers, cakes, and gifts with worldwide delivery.`,
+  description: `Terms and conditions for shopping on ${site.name} — flowers, cakes, and gifts with USA delivery.`,
   path: "/terms",
 });
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
         <h2 className="text-xl font-bold text-primary">2. Products &amp; Descriptions</h2>
         <p>
           {applyInlineLinks(
-            "We offer flowers, bouquets, cakes, gift hampers, plants, and other related gifts for delivery worldwide.",
+            "We offer flowers, bouquets, cakes, gift hampers, plants, and other related gifts for delivery across the USA.",
             [],
             linkOpts
           )}
@@ -88,7 +88,7 @@ export default function TermsPage() {
 
         <h2 className="text-xl font-bold text-primary">5. Delivery</h2>
         <p>
-          We offer delivery to eligible addresses worldwide, subject to product availability, destination coverage,
+          We offer delivery to eligible addresses the USA, subject to product availability, destination coverage,
           local regulations, and delivery partner availability.
         </p>
         <p>

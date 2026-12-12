@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { cache, Suspense } from "react";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { ProductPageSkeleton } from "@/components/route-skeletons";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailClient } from "./ProductDetailClient";
-import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, productJsonLd, productPageMetadata, storefrontProductTitle } from "@/lib/seo";
 import { productFaqsForCategory } from "@/lib/content/product-faqs";
 import { resolveImageUrl } from "@/lib/images";
 import { loadProductForCountry, loadProducts, getStaticProductSlugs } from "@/lib/product-loader";
@@ -27,7 +27,6 @@ import {
 import Link from "next/link";
 import { HomeProductList } from "@/components/HomeProductList";
 import { RelatedProducts } from "@/components/RelatedProducts";
-import { exploreMoreLinksForProduct } from "@/lib/explore-more-links";
 import { flowerGuideForProduct } from "@/lib/content/flower-guide/products";
 import { looksLikeHtml } from "@/lib/html-text";
 import { sanitizeProductHtml } from "@/lib/sanitize-product-html";
@@ -78,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return productPageMetadata({
-    title: p.seoTitle ?? p.name,
+    title: storefrontProductTitle(p.name, p.seoTitle),
     seoDescription: p.seoDescription,
     description: p.description,
     path: `/products/${slug}`,
@@ -88,7 +87,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default function ProductPage(props: Props) {
+export default async function ProductPage(props: Props) {
+  const { slug } = await props.params;
+  const hinted = await loadProductForHint(slug);
+  // Hidden and missing products are not storefront pages. A product that loaded
+  // and is visible, including one that cannot be delivered to the current ZIP,
+  // stays on this URL.
+  if (hinted.country && (!hinted.loaded || !isProductStorefrontVisible(hinted.loaded.product))) {
+    redirectInvalidUrlToHome();
+  }
   return (
     <Suspense fallback={<ProductPageSkeleton />}>
       <ProductPageContent {...props} />
@@ -109,9 +116,9 @@ async function ProductPageContent({ params }: Props) {
     );
   }
   const loaded = hinted.loaded;
-  if (!loaded) notFound();
+  if (!loaded) redirectInvalidUrlToHome();
   const product = loaded.product;
-  if (!isProductStorefrontVisible(product)) notFound();
+  if (!isProductStorefrontVisible(product)) redirectInvalidUrlToHome();
 
   const visibleForCountry = productVisibleForDeliveryCountry(product, countryIso);
   if (
@@ -133,7 +140,7 @@ async function ProductPageContent({ params }: Props) {
       <div className="site-container py-10">
         <h1 className="text-2xl font-bold text-primary mb-3">{notice.heading}</h1>
         <p className="text-slate-600 mb-6 max-w-2xl">{notice.body}</p>
-        <Link href="/gift-catalog" className="btn-nav bg-primary inline-flex mb-10">
+        <Link href="/flower-cake-combos-to-usa" className="btn-nav bg-primary inline-flex mb-10">
           Shop gifts for {countryName}
         </Link>
         {available.length > 0 ? (
@@ -154,7 +161,6 @@ async function ProductPageContent({ params }: Props) {
   const flowerGuide = matchedGuide
     ? { name: matchedGuide.name, slug: matchedGuide.slug, glance: matchedGuide.glance }
     : null;
-  const exploreLinks = exploreMoreLinksForProduct(product.slug, product.categorySlug, product.occasion);
   const descriptionHtml = looksLikeHtml(product.description)
     ? linkPageNamesInHtml(sanitizeProductHtml(product.description), `/products/${product.slug}`)
     : null;
@@ -187,7 +193,6 @@ async function ProductPageContent({ params }: Props) {
         deliveryCountryIso={countryIso}
         purchaseAllowed={loaded.deliverable}
         flowerGuide={flowerGuide}
-        exploreLinks={exploreLinks}
         descriptionHtml={descriptionHtml}
       />
     </>

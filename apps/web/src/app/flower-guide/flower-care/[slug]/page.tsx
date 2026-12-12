@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { FlowerGuideShell } from "@/components/flower-guide/FlowerGuideShell";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CareArticlePage({ params }: Props) {
   const { slug } = await params;
   const page = getCareArticle(slug);
-  if (!page) notFound();
+  if (!page) redirectInvalidUrlToHome();
   const path = `/flower-guide/flower-care/${page.slug}`;
 
   return (

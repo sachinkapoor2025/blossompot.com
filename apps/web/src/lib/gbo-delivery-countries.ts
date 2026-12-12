@@ -36,7 +36,8 @@ export function shoppingCountriesFromGlobal(
     seen.add(country.countryCode);
     countries.push(country);
   }
-  return countries;
+  const usa = countries.filter((country) => country.countryCode === SHOPPING_COUNTRY_ISO);
+  return usa.length ? usa : shoppingCountryOptions();
 }
 
 /**

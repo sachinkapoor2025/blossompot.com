@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CatalogLoadError } from "@/components/CatalogLoadError";
 import { ProductGrid } from "@/components/ProductGrid";
@@ -69,7 +69,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   });
 }
 
-export default function SpecialDayPage(props: Props) {
+export default async function SpecialDayPage(props: Props) {
+  const { slug } = await props.params;
+  const stub = getSpecialDay(slug);
+  if (!stub) redirectInvalidUrlToHome();
+  const seoPath = await requestSeoPath(`/${stub.publicSlug}`);
+  await notFoundIfShoppingCountryDisabled(seoPath);
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
       <SpecialDayContent {...props} />
@@ -81,7 +86,7 @@ async function SpecialDayContent({ params, searchParams }: Props) {
   const { slug } = await params;
   const query = await searchParams;
   const stub = getSpecialDay(slug);
-  if (!stub) notFound();
+  if (!stub) redirectInvalidUrlToHome();
 
   const seoPath = await requestSeoPath(`/${stub.publicSlug}`);
   await notFoundIfShoppingCountryDisabled(seoPath);

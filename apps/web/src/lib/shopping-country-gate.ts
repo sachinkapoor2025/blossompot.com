@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { ENABLED_SHOPPING_COUNTRIES_HEADER, shoppingSeoCountryStatus } from "@/lib/location-seo-urls";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import { loadEnabledShoppingCountryCodes } from "@/lib/storefront-country";
 
 async function enabledShoppingCodesForRequest(): Promise<string[] | null> {
@@ -22,8 +22,11 @@ async function enabledShoppingCodesForRequest(): Promise<string[] | null> {
   return loadEnabledShoppingCountryCodes();
 }
 
-/** 404 before any product query when the URL names a disabled or unknown shopping country. */
+/**
+ * Homepage redirect before any product query when the URL names a disabled or
+ * unknown shopping country. Enabled countries and non-shopping paths continue.
+ */
 export async function notFoundIfShoppingCountryDisabled(pathname: string): Promise<void> {
   const enabled = await enabledShoppingCodesForRequest();
-  if (shoppingSeoCountryStatus(pathname, enabled) === "unavailable") notFound();
+  if (shoppingSeoCountryStatus(pathname, enabled) === "unavailable") redirectInvalidUrlToHome();
 }

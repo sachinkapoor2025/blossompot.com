@@ -228,7 +228,7 @@ export const marketingPageInlineLinks: Record<string, readonly { phrase: string;
   ],
   shipping: [
     { phrase: "delivery location page", href: "/delivery-locations" },
-    { phrase: "country guides", href: "/locations" },
+    { phrase: "country guides", href: "/delivery-locations" },
     { phrase: "United States", href: "/flower-delivery-usa" },
   ],
   faq: [

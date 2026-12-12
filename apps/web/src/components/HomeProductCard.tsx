@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@blossompot/shared";
 import { isFastSelling } from "@blossompot/shared";
@@ -11,7 +11,7 @@ import { ProductImageRotator } from "@/components/ProductImageRotator";
 import type { StorefrontCombo } from "@/lib/combos-page";
 import { useCurrency } from "@/lib/currency-context";
 import { resolveImageUrl } from "@/lib/images";
-import { comboHalfImage, fallbackImageElement } from "@/lib/storefront-image";
+import { fallbackImageElement, listingCardImage } from "@/lib/storefront-image";
 import { getDiscountPercent } from "@/lib/pricing";
 import { useOptionalDeliveryLocation } from "@/lib/delivery-location-context";
 
@@ -36,7 +36,7 @@ function ComboHalfImage({ image, alt }: { image: string | null; alt: string }) {
       </div>
     );
   }
-  const sized = comboHalfImage(src);
+  const sized = listingCardImage(src);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -55,7 +55,7 @@ function ComboHalfImage({ image, alt }: { image: string | null; alt: string }) {
   );
 }
 
-export function HomeProductCard({
+export const HomeProductCard = memo(function HomeProductCard({
   showFastSellingBadge = false,
   loadGalleryWhenVisible = false,
   showPurchaseControls = true,
@@ -75,9 +75,15 @@ export function HomeProductCard({
   const [first, second] = combo?.components ?? [];
   const details = (
     <div className="p-3 flex h-full flex-col">
-      <p className="font-sans text-sm font-semibold leading-5 text-slate-900 line-clamp-2 min-h-[2.75rem] hover:text-nav">
-        {name}
-      </p>
+      <h3 className="font-sans text-sm font-semibold leading-5 text-slate-900 line-clamp-2 min-h-[2.75rem] hover:text-nav">
+        {combo && first ? (
+          <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav">
+            {name}
+          </Link>
+        ) : (
+          name
+        )}
+      </h3>
       {combo && first && second ? (
         <p className="mt-1 text-xs leading-4 text-slate-600 line-clamp-2">
           <Link href={`/products/${first.slug}`} prefetch={false} className="hover:text-nav hover:underline">
@@ -124,21 +130,14 @@ export function HomeProductCard({
         </div>
         {product ? <WishlistButton product={product} className="!top-2 !right-2 z-20" /> : null}
         {combo && first && second ? (
-          <div className="absolute inset-0 z-[1] flex">
-            <Link href={`/products/${first.slug}`} className="relative block h-full w-1/2" prefetch={false}>
-              <ComboHalfImage image={first.image} alt={first.name} />
-            </Link>
-            <Link href={`/products/${second.slug}`} className="relative block h-full w-1/2" prefetch={false}>
-              <ComboHalfImage image={second.image} alt={second.name} />
-            </Link>
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/90" aria-hidden />
-            <span
-              className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-base font-semibold leading-none text-slate-700 shadow-sm"
-              aria-hidden
-            >
-              +
-            </span>
-          </div>
+          <Link
+            href={`/products/${first.slug}`}
+            prefetch={false}
+            aria-label={name}
+            className="absolute inset-0 z-[1] block"
+          >
+            <ComboHalfImage image={first.image || second.image} alt={name} />
+          </Link>
         ) : product ? (
           <Link href={`/products/${product.slug}`} className="absolute inset-0 z-[1] block" prefetch={false}>
             <ProductImageRotator
@@ -180,4 +179,4 @@ export function HomeProductCard({
       ) : null}
     </div>
   );
-}
+});

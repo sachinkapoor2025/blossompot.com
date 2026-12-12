@@ -41,11 +41,11 @@ describe("US city nav list", () => {
 
   it("drops UAE city links that would 404 while UAE shopping is disabled", () => {
     const live = shoppingSafeCityMenu(localCityMenu("AE"), "AE", ["US", "AE"]);
-    assert.equal(live.allHref, "/flower-delivery-uae");
-    assert.equal(live.links.length, 3);
+    assert.equal(live.allHref, "/delivery-locations");
+    assert.equal(live.links.length, 0);
 
     const hidden = shoppingSafeCityMenu(localCityMenu("AE"), "AE", ["US"]);
-    assert.equal(hidden.allHref, "/locations");
+    assert.equal(hidden.allHref, "/delivery-locations");
     assert.equal(hidden.links.length, 0);
     assert.equal(hidden.links.some((link) => link.href === "/flower-delivery-uae"), false);
   });

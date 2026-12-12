@@ -165,5 +165,22 @@ describe("sample catalog visibility", () => {
       false
     );
     assert.equal(isProductStorefrontVisible({ slug: "classic-red-rose-bouquet", sku: "BP-ROSES", published: true }), true);
+    assert.equal(
+      isProductStorefrontVisible({
+        slug: "two-dozens-wild-rainbow-roses",
+        tags: ["fnp-usa-import"],
+        published: true,
+      }),
+      false
+    );
+    assert.equal(
+      isProductStorefrontVisible({
+        slug: "luxury-bloom-vase-hamper-not-real",
+        tags: ["tf-usa"],
+        published: true,
+      }),
+      false
+    );
+    assert.equal(isProductStorefrontVisible({ name: "Crystal Skull", sku: "BP-SKULL", published: true }), false);
   });
 });

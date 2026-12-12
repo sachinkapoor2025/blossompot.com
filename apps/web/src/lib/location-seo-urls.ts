@@ -243,34 +243,60 @@ export function flowerDeliveryPathForIso(countryIso: string): string | null {
  * shopping destination. UAE has no separate guide, so that URL stays unavailable.
  */
 const FLOWER_DELIVERY_ORIGIN_GUIDE: Record<string, string> = {
-  GB: "/locations/europe/united-kingdom",
-  CA: "/locations/canada",
-  AU: "/locations/australia",
+  GB: "/flower-delivery-usa",
+  CA: "/flower-delivery-usa",
+  AU: "/flower-delivery-usa",
+  AE: "/flower-delivery-usa",
 };
 
 /**
- * Href to publish for a country flower page.
- * Enabled shopping countries keep `/flower-delivery-*`.
- * Disabled countries use the location guide when one exists.
- * Returns null when the only page would be a 404 (UAE while AE is disabled).
+ * Public flower-delivery link. Delivery is USA-only, so every country resolves to the USA page.
+ * Returns null when the USA page itself is not in the enabled set.
  */
 export function publicFlowerDeliveryHref(
   countryIso: string,
   enabledCodes: readonly string[] | null
 ): string | null {
   const iso = countryIso.trim().toUpperCase();
-  const flower = flowerDeliveryPathForIso(iso);
-  if (!flower) return null;
+  if (!flowerDeliveryPathForIso(iso)) return null;
   const enabled = new Set((enabledCodes ?? []).map((code) => code.trim().toUpperCase()));
-  if (enabled.has(iso)) return flower;
-  return FLOWER_DELIVERY_ORIGIN_GUIDE[iso] ?? null;
+  return enabled.has("US") ? "/flower-delivery-usa" : null;
 }
 
-/** Permanent replacement for a disabled flower-delivery URL, or null when none exists. */
+/** Permanent replacement for a non-USA flower-delivery URL, or null for the USA page. */
 export function disabledFlowerDeliveryRedirect(pathname: string): string | null {
   const iso = FLOWER_DELIVERY_PATH_ISO[normalizePathname(pathname)];
-  if (!iso) return null;
-  return FLOWER_DELIVERY_ORIGIN_GUIDE[iso] ?? null;
+  if (!iso || iso === "US") return null;
+  return FLOWER_DELIVERY_ORIGIN_GUIDE[iso] ?? "/flower-delivery-usa";
+}
+
+/**
+ * One-hop USA destination for international delivery URLs.
+ * USA state and city pages under `/locations/united-states/*` are left for their own gift-page redirects.
+ */
+export function usaOnlyDeliveryRedirect(pathname: string): string | null {
+  const path = normalizePathname(pathname);
+  const flower = disabledFlowerDeliveryRedirect(path);
+  if (flower) return flower;
+
+  if (path === "/locations" || path === "/locations/united-states") return "/flower-delivery-usa";
+  if (path.startsWith("/locations/") && !path.startsWith("/locations/united-states")) {
+    return "/flower-delivery-usa";
+  }
+
+  const shop = parseLocationShopPath(path);
+  if (shop && shop.countryIso !== "US") {
+    return shop.kind === "gifts-catalog"
+      ? giftsCatalogLocationHref("US")
+      : categoryLocationHref(shop.internalSlug, "US");
+  }
+
+  const special = path.match(/^\/([a-z0-9-]+)-to-([a-z0-9-]+)$/);
+  if (special && specialDayIdFromPublicSlug(special[1])) {
+    const iso = isoFromCountrySeoSlug(special[2]);
+    if (iso && iso !== "US") return `/${special[1]}-to-usa`;
+  }
+  return null;
 }
 
 /**
@@ -355,13 +381,13 @@ export function resolveStorefrontCountryIso(input: {
     countryIsoFromPathname(input.pathname, input.searchCountry) ??
     normalizeIso2(input.cookieCountry);
   if (!resolved) return null;
-  return getDeliveryCountry(resolved)?.countryCode ?? SHOPPING_COUNTRY_ISO;
+  return SHOPPING_COUNTRY_ISO;
 }
 
 export function withCountryQuery(href: string, country: string | null | undefined): string {
   const iso = normalizeIso2(country ?? null);
   if (!iso) return href;
-  const shopping = getDeliveryCountry(iso)?.countryCode ?? SHOPPING_COUNTRY_ISO;
+  const shopping = SHOPPING_COUNTRY_ISO;
   const qIndex = href.indexOf("?");
   const path = qIndex >= 0 ? href.slice(0, qIndex) : href;
   const params = new URLSearchParams(qIndex >= 0 ? href.slice(qIndex + 1) : "");
@@ -370,10 +396,13 @@ export function withCountryQuery(href: string, country: string | null | undefine
   return qs ? `${path}?${qs}` : path;
 }
 
-/** Internal rewrite target. Use public category paths so /categories/* 301s do not strip the SEO URL. */
+/**
+ * Internal rewrite target. USA canonical URLs such as `/flowers-to-usa` rewrite here.
+ * `/categories/:slug` is not a next.config redirect for those categories, so this is not a loop.
+ */
 export function locationShopRewritePath(parsed: ParsedLocationShopPath): string {
   if (parsed.kind === "gifts-catalog") return "/products";
-  return categoryHref(parsed.internalSlug);
+  return `/categories/${parsed.internalSlug}`;
 }
 
 export function categoryLocationHref(internalSlug: string, countryIso: string): string {
@@ -507,7 +536,7 @@ export function isLocationUrlExemptPath(pathname: string): boolean {
   if (p === "/locations" || p.startsWith("/locations/")) return true;
   if (p === "/delivery-locations" || p.startsWith("/delivery-locations/")) return true;
   if (p.startsWith("/flower-delivery-")) return true;
-  if (p === "/gift-catalog") return true;
+  if (p === "/gift-catalog" || p === "/flower-cake-combos-to-usa") return true;
   if (p === "/cities" || p.startsWith("/cities/")) return true;
   if (p === "/countries" || p.startsWith("/countries/")) return true;
   const giftsTo = p.match(/^\/gifts-to-([a-z0-9-]+)$/);
@@ -515,30 +544,28 @@ export function isLocationUrlExemptPath(pathname: string): boolean {
   return false;
 }
 
-/** Map the current shop path to the location-aware (or plain) equivalent. */
+/** Map the current shop path to the USA location URL. A missing country stays on the plain path. */
 export function shopPathForLocation(pathname: string, countryIso: string | null): string {
   const p = normalizePathname(pathname);
-  if (FLOWER_DELIVERY_PATH_ISO[p]) {
-    if (!countryIso) return p;
-    return flowerDeliveryPathForIso(countryIso) ?? p;
-  }
+  if (FLOWER_DELIVERY_PATH_ISO[p]) return "/flower-delivery-usa";
   if (isLocationUrlExemptPath(p)) return p;
+  const shoppingIso = countryIso ? "US" : null;
 
   const parsed = parseLocationShopPath(p);
   if (parsed?.kind === "category") {
-    return countryIso ? categoryLocationHref(parsed.internalSlug, countryIso) : categoryHref(parsed.internalSlug);
+    return shoppingIso ? categoryLocationHref(parsed.internalSlug, shoppingIso) : categoryHref(parsed.internalSlug);
   }
   if (parsed?.kind === "gifts-catalog") {
-    return countryIso ? giftsCatalogLocationHref(countryIso) : "/products";
+    return shoppingIso ? giftsCatalogLocationHref(shoppingIso) : "/products";
   }
 
   const internal = internalSlugFromCategoryPath(p);
   if (internal) {
-    return countryIso ? categoryLocationHref(internal, countryIso) : categoryHref(internal);
+    return shoppingIso ? categoryLocationHref(internal, shoppingIso) : categoryHref(internal);
   }
 
   if (p === "/products") {
-    return countryIso ? giftsCatalogLocationHref(countryIso) : "/products";
+    return shoppingIso ? giftsCatalogLocationHref(shoppingIso) : "/products";
   }
 
   return p;

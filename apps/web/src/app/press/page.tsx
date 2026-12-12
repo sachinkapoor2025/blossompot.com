@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/env";
 
 export const metadata: Metadata = pageMetadata({
   title: "Press — BlossomPot Media Kit",
-  description: `Media resources, brand story, and contact information for journalists covering ${site.name} — flowers, cakes, and gifts with worldwide delivery.`,
+  description: `Media resources, brand story, and contact information for journalists covering ${site.name} — flowers, cakes, and gifts with USA delivery.`,
   path: "/press",
 });
 
@@ -31,7 +31,7 @@ export default function PressPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>
-              {applyInlineLinks("Flowers, bouquets, cakes, and gift hampers for worldwide delivery", [], linkOpts)}
+              {applyInlineLinks("Flowers, bouquets, cakes, and gift hampers for USA delivery", [], linkOpts)}
             </li>
             <li>
               {applyInlineLinks("Occasion collections for birthdays, anniversaries, and celebrations", [], linkOpts)}

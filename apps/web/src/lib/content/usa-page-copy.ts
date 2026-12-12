@@ -46,7 +46,7 @@ export const usaFlowers = article("flowers", {
   heading: "Send Flowers to USA",
   intro: [
     "Distance should never stop you from being part of a celebration. With BlossomPot, you can send flowers to USA and surprise your family, friends or partner with a flower bouquet delivery in America that says everything you want to say. Whether it is a birthday, an anniversary, Valentine's Day or a simple \"thinking of you\", explore fresh bouquets, roses and floral gift boxes that can be sent across the United States.",
-    "If you have been looking for an easy way to order flowers online for someone living abroad, BlossomPot keeps the process simple. Choose an arrangement, enter the recipient's complete US address and review the delivery availability at checkout. It is a convenient option for international flower delivery, whether you are ordering from India, the UK, Canada, Australia or any other country.",
+    "If you have been looking for an easy way to order flowers online for someone living abroad, BlossomPot keeps the process simple. Choose an arrangement, enter the recipient's complete US address and review the delivery availability at checkout. It is a convenient option for USA flower delivery, for a recipient address in the United States.",
   ],
   sections: [
     {
@@ -70,7 +70,7 @@ export const usaFlowers = article("flowers", {
     {
       heading: "Send Roses to USA – Red, Pink and White Rose Bouquets",
       paragraphs: [
-        "Roses never go out of style. Whether you want to send roses internationally to a loved one or choose a dozen roses delivered in America, there is a shade for every message.",
+        "Roses never go out of style. Whether you want to send roses in the USA to a loved one or choose a dozen roses delivered in America, there is a shade for every message.",
       ],
       items: points([
         { title: "Red roses", text: "The classic symbol of love, ideal for partners, anniversaries and Valentine's Day." },
@@ -95,9 +95,9 @@ export const usaFlowers = article("flowers", {
       ]),
     },
     {
-      heading: "Send Flowers to USA from India and Other Countries",
+      heading: "Send Flowers across the USA",
       paragraphs: [
-        "Living far away should not mean missing important moments. BlossomPot helps you send flowers internationally and deliver flowers overseas to the people who matter most. This worldwide flower delivery option is helpful for anyone ordering from India, the UK, Canada, Australia and other countries.",
+        "Living far away should not mean missing important moments. BlossomPot helps you send flowers to people across the United States to the people who matter most. Delivery is available to recipient addresses across the United States.",
         "Here is how it works:",
       ],
       items: points([
@@ -137,7 +137,7 @@ export const usaFlowers = article("flowers", {
         { title: "A wide choice", text: "A wide choice of flower bouquets, roses and floral gift boxes to explore." },
         { title: "Gifting options", text: "Gifting options for birthdays, anniversaries, Valentine's Day and everyday surprises." },
         { title: "Pair with other gifts", text: "Flowers that can be paired with cakes, hampers and other gifts." },
-        { title: "Order from anywhere", text: "Convenient online ordering from India and other countries." },
+        { title: "Order from anywhere", text: "Convenient online ordering for a USA address." },
         { title: "Secure online payment", text: "Secure online payment facilities." },
         { title: "Availability for the address", text: "Product and delivery availability shown for the address you enter." },
       ]),
@@ -145,10 +145,10 @@ export const usaFlowers = article("flowers", {
   ],
   faqHeading: "Frequently Asked Questions",
   faqs: [
-    { q: "Can I send flowers to USA from India or another country?", a: "Yes. You can browse BlossomPot from India or any other country, select a bouquet and enter the recipient's complete US address during checkout. Delivery options depend on the product and the address." },
+    { q: "Can I send flowers to a USA address?", a: "Yes. Browse BlossomPot, select a bouquet, and enter the recipient's complete US address during checkout. Delivery options depend on the product and the address." },
     { q: "How do I order flowers online for delivery in America?", a: "Pick your preferred bouquet or arrangement, add it to your cart, enter the recipient's name, address, ZIP code and phone number, and review the delivery details before paying." },
     { q: "What kinds of flowers can I send to the USA?", a: "You can explore rose bouquets, mixed flower bouquets, hand tied bouquets, seasonal flowers and floral gift boxes. The available selection may change, so check each product page." },
-    { q: "Can I send roses internationally for a special occasion?", a: "Yes, you can explore red, pink and white roses and dozen rose bouquets for birthdays, anniversaries and romantic occasions. Check availability for the delivery address when you order." },
+    { q: "Can I send roses in the USA for a special occasion?", a: "Yes, you can explore red, pink and white roses and dozen rose bouquets for birthdays, anniversaries and romantic occasions. Check availability for the delivery address when you order." },
     { q: "Can I send flowers to a particular city like New York, Los Angeles or Chicago?", a: "You can enter the delivery address for cities and states across the United States and check whether your chosen product is available there. Availability may vary by location." },
     { q: "Can I add a cake or a gift along with my flowers?", a: "Yes, you can explore cakes, hampers and other gifting options on BlossomPot and pair them with flowers. Check the product details to see which combinations are available." },
     { q: "Can I include a personal message with my flowers?", a: "Where the option is available, you can add a short message to the order so the recipient knows who the flowers are from." },
@@ -219,9 +219,9 @@ export const usaBouquets = article("bouquets", {
       ]),
     },
     {
-      heading: "Send Flower Bouquets to USA from Worldwide",
+      heading: "Send Flower Bouquets across the USA",
       paragraphs: [
-        "Wherever you are, BlossomPot makes it easy to send a flower bouquet to USA. Customers in India, the UK, Canada, Australia and other countries can browse the collection, select a bouquet and enter the recipient's details at checkout. If you are comparing options for flower bouquet online delivery, review the product page and delivery information for your recipient's address before you place the order.",
+        "BlossomPot delivers flower bouquets to USA addresses. Browse the collection, select a bouquet, and enter the recipient's US address at checkout. Review the product page and delivery information for that address before you place the order.",
       ],
     },
     {
@@ -242,7 +242,7 @@ export const usaBouquets = article("bouquets", {
         { title: "Bouquet styles", text: "Rose, mixed, hand tied and luxury bouquet styles." },
         { title: "Occasions", text: "Options for birthdays, anniversaries, Valentine's Day and more." },
         { title: "Easy pairing", text: "Easy pairing with cakes, hampers and other gifts." },
-        { title: "Order from anywhere", text: "Online ordering from India and other countries." },
+        { title: "Order from anywhere", text: "Online ordering for a USA address." },
         { title: "Secure online payment", text: "Secure online payment facilities." },
         { title: "Availability for the address", text: "Availability and delivery information based on the address you enter." },
       ]),
@@ -250,7 +250,7 @@ export const usaBouquets = article("bouquets", {
   ],
   faqHeading: "Frequently Asked Questions About Flower Bouquets to USA",
   faqs: [
-    { q: "How can I send a flower bouquet to USA from another country?", a: "Select a bouquet on BlossomPot, enter the recipient's complete US address and contact details, and review the delivery information at checkout. You can place the order from India or any other country." },
+    { q: "How can I send a flower bouquet to USA from another country?", a: "Select a bouquet on BlossomPot, enter the recipient's complete US address and contact details, and review the delivery information at checkout. You can place the order for a USA address." },
     { q: "Can I order a bouquet online for someone's birthday?", a: "Yes. Choose a bouquet that suits the birthday person, add a message where the option is available and check the delivery details for their address." },
     { q: "What is the difference between a hand tied bouquet and a luxury bouquet?", a: "A hand tied bouquet is arranged by hand so the stems come together in a natural, gathered look. A luxury bouquet usually features premium blooms and more elaborate styling. Check each product page for exactly what is included." },
     { q: "Can I choose the colour of the roses in my bouquet?", a: "You can explore red, pink, white and other available rose options. The colours on offer depend on the products listed at the time of your order." },
@@ -322,9 +322,9 @@ export const usaCakes = article("cakes", {
       ]),
     },
     {
-      heading: "Send Cakes to USA from India and Other Countries",
+      heading: "Send Cakes across the USA",
       paragraphs: [
-        "Whether you are in India, the UK, Canada or Australia, you can place an order for a loved one in the United States. Browse the cake collection, select your favourite and enter the complete delivery address during checkout. If you want cakes for celebrations in USA, check the delivery details for the recipient's address before confirming the order. The same goes for any other gifts for loved ones in America you add alongside the cake.",
+        "You can place an order for a loved one in the United States. Browse the cake collection, select your favourite and enter the complete delivery address during checkout. If you want cakes for celebrations in USA, check the delivery details for the recipient's address before confirming the order. The same goes for any other gifts for loved ones in America you add alongside the cake.",
       ],
       links: [{ label: "Gifts to USA", href: "/gifts-to-usa" }],
     },
@@ -335,7 +335,7 @@ export const usaCakes = article("cakes", {
         { title: "A choice of flavours", text: "A choice of flavours, from chocolate and red velvet to cheesecake and tiramisu." },
         { title: "Cakes for celebrations", text: "Cakes for birthdays, anniversaries and family celebrations." },
         { title: "Easy pairing", text: "Easy pairing with flowers, chocolates and hampers." },
-        { title: "Order from anywhere", text: "Convenient online ordering from India and other countries." },
+        { title: "Order from anywhere", text: "Convenient online ordering for a USA address." },
         { title: "Secure online payment", text: "Secure online payment facilities." },
         { title: "Availability for the address", text: "Availability and delivery details based on the recipient's address." },
       ]),
@@ -410,7 +410,7 @@ export const usaBirthdayGifts = article("birthday-gifts", {
         { title: "A wide range", text: "A wide range of flowers, cakes, treats, gift boxes and keepsakes." },
         { title: "Ideas for everyone", text: "Ideas for parents, partners, friends, kids and colleagues." },
         { title: "Easy combinations", text: "Easy combinations such as flowers and sweets or cake and chocolates." },
-        { title: "Order from anywhere", text: "Online ordering from India and other countries." },
+        { title: "Order from anywhere", text: "Online ordering for a USA address." },
         { title: "Secure online payment", text: "Secure online payment facilities." },
         { title: "Availability for the address", text: "Delivery availability shown for the address you enter." },
       ]),
@@ -435,7 +435,7 @@ export const usaAnniversaryGifts = article("anniversary-gifts", {
   heading: "Send Anniversary Gifts to USA",
   intro: [
     "An anniversary is a reminder of the love, trust and memories two people have built together. Whether it is your first year or a golden milestone, a thoughtful present makes the day even more meaningful. Even if your partner or parents live far away, BlossomPot helps you send anniversary gifts to USA and show that distance cannot dim your affection.",
-    "Explore a lovely range of anniversary celebration gifts, including romantic anniversary packages, anniversary surprise boxes and anniversary gift bundles. You can also look at flowers, cakes, chocolates, keepsakes and hampers for your spouse, your parents or a couple you care about. Order from India or another country, add a heartfelt message where available and create a celebration they will remember.",
+    "Explore a lovely range of anniversary celebration gifts, including romantic anniversary packages, anniversary surprise boxes and anniversary gift bundles. You can also look at flowers, cakes, chocolates, keepsakes and hampers for your spouse, your parents or a couple you care about. Order for a USA address, add a heartfelt message where available and create a celebration they will remember.",
   ],
   sections: [
     {
@@ -500,7 +500,7 @@ export const usaAnniversaryGifts = article("anniversary-gifts", {
   ],
   faqHeading: "Frequently Asked Questions",
   faqs: [
-    { q: "Can I send anniversary gifts to the USA from another country?", a: "Yes. Browse the BlossomPot collection from India or any other country, choose a gift and enter your recipient's US address at checkout. Delivery options depend on the product and location." },
+    { q: "Can I send anniversary gifts to the USA from another country?", a: "Yes. Browse the BlossomPot collection for a USA address, choose a gift and enter your recipient's US address at checkout. Delivery options depend on the product and location." },
     { q: "What are some romantic anniversary gifts I can send to the USA?", a: "Roses and chocolates, anniversary surprise boxes, cakes and gift hampers are popular for romantic celebrations. Choose something that reflects your partner's taste." },
     { q: "Can I send anniversary gifts to my husband or wife in the USA?", a: "Yes. Explore gift ideas for your husband or wife and place the order using their US delivery address. Check availability at checkout." },
     { q: "Can I send anniversary gifts to my parents in the USA?", a: "Yes. Choose flowers, cakes, chocolates or a hamper, enter your parents' complete US address and review the options at checkout." },
@@ -517,7 +517,7 @@ export const usaValentinesGifts = article("valentines-day-gifts", {
   heading: "Send Valentine's Gifts to USA",
   intro: [
     "Love does not need to stay within borders. With BlossomPot, you can send Valentine's Day gifts to USA and surprise your partner, spouse or someone special with a gesture that feels close, even when you are far apart. Explore roses, chocolates, floral boxes and curated packages created for romantic moments.",
-    "Whether you are looking for valentine surprise boxes, valentine rose gifts or romantic valentine packages, you can order online from India or another country and arrange valentine treats delivery to a US address. Add a heartfelt message where the option is available and let your love travel the distance.",
+    "Whether you are looking for valentine surprise boxes, valentine rose gifts or romantic valentine packages, you can order online for a USA address and arrange valentine treats delivery to a US address. Add a heartfelt message where the option is available and let your love travel the distance.",
   ],
   sections: [
     {
@@ -563,7 +563,7 @@ export const usaValentinesGifts = article("valentines-day-gifts", {
         { title: "Romantic gifts in one place", text: "Roses, chocolates, surprise boxes and floral gift boxes in one place." },
         { title: "Gifts for every relationship", text: "Gifts for her, for him and for couples." },
         { title: "Easy pairing", text: "Easy pairing with cakes, hampers and other gifts." },
-        { title: "Order from anywhere", text: "Online ordering from India and other countries." },
+        { title: "Order from anywhere", text: "Online ordering for a USA address." },
         { title: "Secure online payment", text: "Secure online payment facilities." },
         { title: "Availability for the address", text: "Availability and delivery information based on the address you enter." },
       ]),
@@ -571,7 +571,7 @@ export const usaValentinesGifts = article("valentines-day-gifts", {
   ],
   faqHeading: "Frequently Asked Questions",
   faqs: [
-    { q: "Can I send Valentine's Day gifts to the USA from another country?", a: "Yes. Browse BlossomPot from India or any other country, choose your gift and enter your loved one's US address at checkout. Delivery options depend on the product and location." },
+    { q: "Can I send Valentine's Day gifts to the USA from another country?", a: "Yes. Browse BlossomPot for a USA address, choose your gift and enter your loved one's US address at checkout. Delivery options depend on the product and location." },
     { q: "What are the best Valentine's Day gifts to send to someone far away?", a: "Roses, chocolates, valentine surprise boxes and floral gift boxes are popular choices. Pick something that reflects your partner's personality." },
     { q: "Can I send roses and chocolates together?", a: "You can explore roses, chocolates and combination gifts on BlossomPot. Check each product's details to see which combinations are available." },
     { q: "What should I send for valentine gifts for her or valentine gifts for him?", a: "Roses, chocolates and a floral box are popular for her, while chocolates, a gourmet hamper or a cake suit many people for him. Choose according to their taste." },
@@ -632,9 +632,9 @@ export const usaHampers = article("hampers", {
       ],
     },
     {
-      heading: "Send Gift Hampers to the USA from India and Other Countries",
+      heading: "Send Gift Hampers across the USA",
       paragraphs: [
-        "Distance should never stop you from making someone feel special. Whether you are in India, the UK, Canada, Australia or elsewhere, you can browse BlossomPot, choose a hamper and order hampers online for gifting in the USA. Enter the recipient's complete delivery address and complete your order using an available payment method. If you are also thinking of other presents, there is plenty of online gifting for loved ones across the US to go with it.",
+        "Distance should never stop you from making someone feel special. Browse BlossomPot, choose a hamper, and order hampers for gifting in the USA. Enter the recipient's complete delivery address and complete your order using an available payment method. If you are also thinking of other presents, there is plenty of online gifting for loved ones across the US to go with it.",
       ],
       links: [{ label: "Gifts to USA", href: "/gifts-to-usa" }],
     },
@@ -678,14 +678,14 @@ export const usaHampers = article("hampers", {
   ],
   faqHeading: "Frequently Asked Questions – Gift Hampers to USA",
   faqs: [
-    { q: "Can I send gift hampers to the USA from India?", a: "Yes. You can browse BlossomPot's gift hamper collection from India and place an order for supported delivery destinations in the USA." },
+    { q: "Can I send gift hampers to the USA online?", a: "Yes. You can browse BlossomPot's gift hamper collection online and place an order for supported delivery destinations in the USA." },
     { q: "What types of gift hampers are available?", a: "You can explore chocolate hampers, gourmet baskets, snack hampers, fruit baskets, sweet boxes, dry fruit gift boxes, tea and coffee gift boxes and premium or luxury hampers. Availability may vary." },
     { q: "Can I send birthday hampers to the USA?", a: "Yes. Explore birthday hampers and celebration baskets to surprise friends and family members on their special day." },
     { q: "Are gift hampers a good choice for anniversaries?", a: "Yes. Chocolate hampers, sweet boxes and other thoughtful collections make lovely anniversary surprises." },
     { q: "Can I send corporate gift hampers to the USA?", a: "You can explore gourmet and premium baskets for colleagues, clients and business partners. Check product availability and quantities before ordering." },
     { q: "Can I send dry fruit gift boxes to the USA?", a: "You can explore dry fruit and nut gift options in our online collection. Product availability may vary." },
     { q: "Can I send a care package to a relative in the USA?", a: "Yes. Choose a care package or a snack, tea or coffee basket, enter your relative's address and review the delivery details at checkout." },
-    { q: "Can I order hampers from the UK, Canada or Australia for someone in the USA?", a: "Yes. You can browse BlossomPot from supported countries and place an order for a recipient in the USA, subject to available payment and delivery options." },
+    { q: "Can I order hampers for someone in the USA?", a: "Yes. Browse BlossomPot, choose a hamper, and enter the recipient's USA address at checkout. Delivery options depend on the product and the address." },
     { q: "How can I check gift hamper delivery availability?", a: "Select your product and enter the recipient's US address during checkout to see the available delivery options and estimated dates." },
     { q: "Can I include a personal message with a gift hamper?", a: "Where the gift message option is available, you can add a personal note to make your surprise more meaningful." },
   ],
@@ -784,7 +784,7 @@ export const usaChristmas = article("christmas", {
         "A range of hampers, gift boxes, flowers, cakes and sweets to browse.",
         "Gifts for family, friends, colleagues and clients.",
         "Easy pairing of flowers, cakes and hampers for a bigger surprise.",
-        "Convenient online ordering from India and other countries.",
+        "Convenient online ordering for a USA address.",
         "Secure online payment facilities.",
         "Delivery availability shown for the address you enter.",
       ],
@@ -797,8 +797,8 @@ export const usaChristmas = article("christmas", {
       a: "Popular choices include gift hampers, chocolates and sweets, festive cakes, flowers and gift boxes. Pick something that matches the person's taste and the size of the celebration.",
     },
     {
-      q: "Can I send Christmas gifts to USA from India?",
-      a: "Yes. Browse BlossomPot from India or another country, choose a gift and enter the recipient's US address at checkout. Delivery options depend on the product and the address.",
+      q: "Can I send Christmas gifts to USA online?",
+      a: "Yes. Browse BlossomPot for a USA address, choose a gift and enter the recipient's US address at checkout. Delivery options depend on the product and the address.",
     },
     {
       q: "Can I send a holiday gift to my family in the USA while I am abroad?",
@@ -915,7 +915,7 @@ export const usaNewYear = article("new-year", {
         "Hampers, flowers, cakes, sweets and gift boxes in one place.",
         "Gifts for family, friends, colleagues and clients.",
         "Easy pairing of flowers, cakes and hampers.",
-        "Convenient online ordering from India and other countries.",
+        "Convenient online ordering for a USA address.",
         "Secure online payment facilities.",
         "Delivery availability shown for the address you enter.",
       ],
@@ -928,8 +928,8 @@ export const usaNewYear = article("new-year", {
       a: "Gift hampers, flowers, cakes, chocolates and gift boxes are popular choices. Choose according to the recipient's taste and the kind of celebration they are planning.",
     },
     {
-      q: "Can I send New Year gifts to USA from India?",
-      a: "Yes. Browse BlossomPot from India or another country, select a gift and enter the recipient's US address during checkout. Delivery options depend on the product and address.",
+      q: "Can I send New Year gifts to USA online?",
+      a: "Yes. Browse BlossomPot for a USA address, select a gift and enter the recipient's US address during checkout. Delivery options depend on the product and address.",
     },
     {
       q: "Can I send a New Year cake to someone in the USA?",

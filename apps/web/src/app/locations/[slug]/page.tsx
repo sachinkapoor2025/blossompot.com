@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { redirectInvalidUrlToHome } from "@/lib/redirect-invalid-url";
 import type { Product } from "@blossompot/shared";
 import { CityGeoTemplate, StateGeoTemplate } from "@/components/geo/GeoLocationTemplates";
 import { locationPublicPath } from "@/lib/content/seo-data";
@@ -20,6 +20,7 @@ import { giftsCatalogCountryIso, giftsCatalogLocationHref } from "@/lib/location
 import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
 import { getApprovedDoc } from "@/lib/content/approved-doc-copy";
 import { pageMetadata } from "@/lib/seo";
+import { productAllowedOnCityPage } from "@/lib/catalog-placement";
 import ProductsPage, { generateMetadata as generateProductsMetadata } from "../../products/page";
 
 interface Props {
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) {
+  if (!geo || !assertGeoLocationComplete(geo)) {
     return { title: "Gift Delivery", robots: { index: false, follow: false } };
   }
   const path = locationPublicPath(slug);
@@ -53,10 +54,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: doc?.description || geoPageDescription(geo),
     path,
     absoluteTitle: true,
+    noIndex: !isGeoPublished(geo),
   });
 }
 
-export default function SeoLocationPage(props: Props) {
+export default async function SeoLocationPage(props: Props) {
+  const { slug } = await props.params;
+  const catalogIso = giftsCatalogCountryIso(slug);
+  if (catalogIso && !getGeoLocation(slug)) {
+    await notFoundIfShoppingCountryDisabled(giftsCatalogLocationHref(catalogIso));
+  } else {
+    const geo = getGeoLocation(slug);
+    if (!geo || !assertGeoLocationComplete(geo)) redirectInvalidUrlToHome();
+  }
   return (
     <Suspense fallback={<ListingPageSkeleton />}>
       <SeoLocationContent {...props} />
@@ -73,7 +83,7 @@ async function SeoLocationContent({ params }: Props) {
   }
 
   const geo = getGeoLocation(slug);
-  if (!geo || !assertGeoLocationComplete(geo) || !isGeoPublished(geo)) notFound();
+  if (!geo || !assertGeoLocationComplete(geo)) redirectInvalidUrlToHome();
 
   let products: Product[] = [];
   try {
@@ -85,7 +95,7 @@ async function SeoLocationContent({ params }: Props) {
   } catch {
     products = [];
   }
-  products = mergeProductsForCountry(products, "US");
+  products = mergeProductsForCountry(products, "US").filter((product) => productAllowedOnCityPage(product));
   const cityProducts = toListingCardProducts(shuffleForCity(products, slug).slice(0, 24));
   const path = locationPublicPath(slug);
 

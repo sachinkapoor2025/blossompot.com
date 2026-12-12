@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/env";
-import { internationalPath, publishedInternationalLocations } from "@/lib/content/geo/international";
+import { publishedGeoLocations } from "@/lib/content/geo/locations";
+import { locationPublicPath } from "@/lib/content/seo-data";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -24,11 +25,14 @@ ${body}
 export async function GET() {
   const lastmod = new Date().toISOString().slice(0, 10);
   const locs = [
-    { loc: `${siteUrl}/locations`, lastmod },
-    ...publishedInternationalLocations().map((g) => ({
-      loc: `${siteUrl}${internationalPath(g)}`,
-      lastmod,
-    })),
+    { loc: `${siteUrl}/flower-delivery-usa`, lastmod },
+    { loc: `${siteUrl}/delivery-locations`, lastmod },
+    ...publishedGeoLocations()
+      .filter((geo) => geo.type === "state")
+      .map((geo) => ({
+        loc: `${siteUrl}${locationPublicPath(geo.slug)}`,
+        lastmod,
+      })),
   ];
   return new Response(urlsetXml(locs), {
     headers: {

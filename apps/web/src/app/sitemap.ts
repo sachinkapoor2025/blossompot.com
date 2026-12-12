@@ -4,12 +4,11 @@ import { isProductSearchIndexable, dedupeStorefrontProducts, type Product } from
 import { siteUrl } from "@/lib/env";
 import { categoryHref } from "@/lib/category-urls";
 import { shoppingCountrySitemapPaths } from "@/lib/location-seo-urls";
-import { categoryOrder } from "@/lib/site";
+import { categoryOrder, flowerCakeCombosPath } from "@/lib/site";
 import { listAllBlogPosts } from "@/lib/content/blog-posts";
 import { allCollectionSlugs } from "@/lib/collections";
 import { publishedGeoLocations } from "@/lib/content/geo/locations";
 import { locationPublicPath } from "@/lib/content/seo-data";
-import { internationalPath, publishedInternationalLocations } from "@/lib/content/geo/international";
 import { allOccasionSlugs } from "@/lib/content/occasions";
 import { allGiftGuideSlugs } from "@/lib/content/recipients";
 import { flowerSitemapPaths } from "@/lib/content/flower-guide";
@@ -46,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: `${siteUrl}/gift-catalog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}${flowerCakeCombosPath}`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/products`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/reviews`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
@@ -64,7 +63,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/press`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/editorial-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.45 },
     { url: `${siteUrl}/delivery-locations`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${siteUrl}/locations`, lastModified: now, changeFrequency: "weekly", priority: 0.82 },
     { url: `${siteUrl}/occasions`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/gifts`, lastModified: now, changeFrequency: "weekly", priority: 0.78 },
     { url: `${siteUrl}/become-a-vendor`, lastModified: now, changeFrequency: "monthly", priority: 0.65 },
@@ -82,8 +80,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const enabledShoppingCountries = await enabledShoppingSitemapCountries();
-  const categoryLocationRoutes = shoppingCountrySitemapPaths(enabledShoppingCountries, categoryOrder).map(
+  const enabledShoppingCountries = (await enabledShoppingSitemapCountries()).filter((iso) => iso === "US");
+  const shoppingIsos = enabledShoppingCountries.length > 0 ? enabledShoppingCountries : ["US"];
+  const categoryLocationRoutes = shoppingCountrySitemapPaths(shoppingIsos, categoryOrder).map(
     (path) => ({
       url: `${siteUrl}${path}`,
       lastModified: now,
@@ -101,13 +100,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     }));
-
-  const internationalRoutes = publishedInternationalLocations().map((loc) => ({
-    url: `${siteUrl}${internationalPath(loc)}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: loc.kind === "city" ? 0.72 : 0.8,
-  }));
 
   const occasionRoutes = allOccasionSlugs().map((slug) => ({
     url: `${siteUrl}/occasions/${slug}`,
@@ -166,7 +158,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categoryRoutes,
     ...categoryLocationRoutes,
     ...locationRoutes,
-    ...internationalRoutes,
     ...occasionRoutes,
     ...giftGuideRoutes,
     ...flowerGuideRoutes,

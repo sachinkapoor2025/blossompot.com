@@ -16,6 +16,37 @@ const FLOWER_IN_NAME =
 /** A flower already pictured with a cake is its own gift, not a combo half. */
 const CAKE_IN_NAME = /\b(cupcakes?|cheesecakes?|cakes?|pastries|pastry)\b/i;
 
+/** Festival sweets are not part of the UsaRakhi combo grid. */
+const FESTIVAL_GIFT = /\b(diwali|holi|diyas?|rangoli|kaju|soan|papdi)\b/i;
+
+/** Wine-and-roses bundles stay off the flower half of the combo grid. */
+const WINE_BUNDLE = /\b(champagne|chardonnay|cabernet)\b/i;
+
+/**
+ * The three cards UsaRakhi shows after the photographed gifts.
+ * Prices and photos come from these catalog products.
+ */
+const SHOWCASE_COMBOS = [
+  {
+    slug: "flower-and-cake-combo",
+    name: "Flower & Cake Gift Combo",
+    parts: ["50-red-roses", "anniversary-triple-chocolate-enrobed-brownie-cake"],
+  },
+  {
+    slug: "cake-and-hamper-combo",
+    name: "Cake & Hamper Gift Combo",
+    parts: [
+      "anniversary-triple-chocolate-enrobed-brownie-cake",
+      "pop-fizz-sparkling-rose-wine-and-women-fragrance-gift-hamper",
+    ],
+  },
+  {
+    slug: "flower-and-hamper-combo",
+    name: "Flower & Hamper Gift Combo",
+    parts: ["50-red-roses", "pop-fizz-sparkling-rose-wine-and-women-fragrance-gift-hamper"],
+  },
+] as const;
+
 export type FlowerCakeComboProduct = {
   slug: string;
   name: string;
@@ -80,8 +111,10 @@ export function flowerCakeCombos(products: readonly FlowerCakeComboProduct[]): F
   >();
 
   for (const product of unique.values()) {
+    if (FESTIVAL_GIFT.test(product.name ?? "")) continue;
     const role = comboRole(product);
     if (!role) continue;
+    if (role === "flowers" && WINE_BUNDLE.test(product.name ?? "")) continue;
     const vendor = normalizedFulfillmentVendorSlug(product) || "blossompot";
     const currency = product.currency === "INR" ? "INR" : "USD";
     const key = `${vendor}\0${currency}`;
@@ -105,7 +138,11 @@ export function flowerCakeCombos(products: readonly FlowerCakeComboProduct[]): F
   }
 
   const ordered = [...groups.values()].sort(
-    (a, b) => a.order - b.order || a.vendor.localeCompare(b.vendor) || a.currency.localeCompare(b.currency)
+    (a, b) =>
+      vendorRank(a.vendor) - vendorRank(b.vendor) ||
+      a.order - b.order ||
+      a.vendor.localeCompare(b.vendor) ||
+      a.currency.localeCompare(b.currency)
   );
   const usedSlugs = new Set<string>();
   const combos: FlowerCakeCombo[] = [];
@@ -123,6 +160,84 @@ export function flowerCakeCombos(products: readonly FlowerCakeComboProduct[]): F
   }
 
   return combos;
+}
+
+/** Flower & cake, cake & hamper, and flower & hamper cards from the UsaRakhi combo page. */
+export function featuredGiftCombos(products: readonly FlowerCakeComboProduct[]): FlowerCakeCombo[] {
+  const bySlug = new Map<string, FlowerCakeComboProduct>();
+  for (const product of products) {
+    const slug = product.slug.trim();
+    if (!slug || bySlug.has(slug) || product.published === false) continue;
+    if (!Number.isFinite(product.price) || product.price <= 0) continue;
+    bySlug.set(slug, product);
+  }
+
+  const combos: FlowerCakeCombo[] = [];
+  for (const showcase of SHOWCASE_COMBOS) {
+    const first = bySlug.get(showcase.parts[0]);
+    const second = bySlug.get(showcase.parts[1]);
+    if (!first || !second) continue;
+    const currency = first.currency === "INR" || second.currency === "INR" ? "INR" : "USD";
+    if ((first.currency === "INR") !== (second.currency === "INR") && first.currency && second.currency) continue;
+    const price = sumMoney([first.price, second.price]);
+    const compareAt = sumMoney([
+      first.compareAtPrice ?? first.price,
+      second.compareAtPrice ?? second.price,
+    ]);
+    combos.push({
+      slug: showcase.slug,
+      name: showcase.name,
+      description: "",
+      price,
+      ...(compareAt > price ? { compareAtPrice: compareAt } : {}),
+      currency,
+      components: [componentView(first), componentView(second)],
+      sortOrder: combos.length,
+    });
+  }
+  return combos;
+}
+
+function vendorRank(vendor: string): number {
+  if (vendor === "fnp") return 0;
+  if (vendor === "blossompot") return 1;
+  return 2;
+}
+
+/** Catalog gifts that are already a flower and a cake in one photo, such as "Chocolate Cake And Red Roses". */
+export function isPhotographedFlowerCakeCombo(product: FlowerCakeComboProduct): boolean {
+  if (product.published === false) return false;
+  if (!Number.isFinite(product.price) || product.price <= 0) return false;
+  if (!firstImage(product.images)) return false;
+  const name = product.name ?? "";
+  return FLOWER_IN_NAME.test(name) && CAKE_IN_NAME.test(name);
+}
+
+const PHOTOGRAPHED_COMBO_ORDER = [
+  "chocolate-cake-and-red-roses",
+  "mixed-flowers-bunch-and-chocolate-cake",
+  "mixed-roses-bouquet-n-wine-with-chocolate-cake",
+  "new-york-cheesecake-and-mixed-flowers",
+  "ny-cheesecake-and-red-roses",
+  "red-velvet-cake-with-roses-gift",
+  "salted-caramel-cake-with-vibrant-roses-gift",
+];
+
+/** Ready-made flower-and-cake gifts, each with its own combined photo. */
+export function photographedFlowerCakeProducts<T extends FlowerCakeComboProduct>(products: readonly T[]): T[] {
+  const unique = new Map<string, T>();
+  for (const product of products) {
+    const slug = product.slug.trim();
+    if (!slug || unique.has(slug) || !isPhotographedFlowerCakeCombo(product)) continue;
+    unique.set(slug, product);
+  }
+  return [...unique.values()].sort((a, b) => {
+    const aOrder = PHOTOGRAPHED_COMBO_ORDER.indexOf(a.slug.trim());
+    const bOrder = PHOTOGRAPHED_COMBO_ORDER.indexOf(b.slug.trim());
+    const aRank = aOrder === -1 ? PHOTOGRAPHED_COMBO_ORDER.length : aOrder;
+    const bRank = bOrder === -1 ? PHOTOGRAPHED_COMBO_ORDER.length : bOrder;
+    return aRank - bRank || a.name.localeCompare(b.name) || a.slug.localeCompare(b.slug);
+  });
 }
 
 function comboRole(product: FlowerCakeComboProduct): "flowers" | "cakes" | null {

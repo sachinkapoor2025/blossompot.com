@@ -116,11 +116,11 @@ const usaHome: CountrySeoContent = {
   availability: "approved",
   title: "Send Flowers, Cakes & Gifts to USA | Online Gift Delivery to USA – BlossomPot",
   description:
-    "Send flowers, cakes and gifts to USA with BlossomPot. Order online from India or worldwide for birthday, anniversary and Valentine’s gift delivery across USA.",
+    "Send flowers, cakes and gifts to USA with BlossomPot. Order online for USA delivery for birthday, anniversary and Valentine’s gift delivery across USA.",
   heading: "Send Flowers, Cakes & Gifts to USA – Online Gift Delivery Across the United States",
   intro: [
     "Make every celebration special, no matter how many miles lie between you and your loved ones. With BlossomPot, you can send flowers to USA, order delicious cakes and choose thoughtful gift hampers with convenient gift delivery to USA. Birthday, anniversary, Valentine’s Day or a simple “thinking of you” moment — we help you send the perfect surprise to any supported address in the United States.",
-    "Whether you are ordering from India, the UK, Canada, Australia or anywhere else, BlossomPot makes it easy to send gifts to USA online. Browse the collection, pick your favourite gift, enter the recipient’s ZIP code and check delivery availability in a few simple steps.",
+    "BlossomPot delivers flowers, cakes, and gifts to addresses across the United States. Browse the collection, pick your favourite gift, enter the recipient’s ZIP code and check delivery availability in a few simple steps.",
   ],
   callsToAction: [],
   sections: [
@@ -191,10 +191,10 @@ const usaHome: CountrySeoContent = {
       ],
     },
     {
-      heading: "Send Gifts to USA from India and Worldwide",
+      heading: "Send Gifts across the USA",
       paragraphs: [
-        "Living far from your loved ones does not mean missing their special days. With BlossomPot, you can send gifts to USA from India and other countries through one simple online store. Choose a gift, enter the recipient’s US delivery address and check available delivery dates and charges before you pay.",
-        "Enjoy hassle-free online gift delivery to USA from India, the UK, Canada and Australia — and make birthdays, anniversaries and festivals special for the people who matter most.",
+        "Living far from your loved ones does not mean missing their special days. With BlossomPot, you can send gifts to a USA address through one simple online store. Choose a gift, enter the recipient’s US delivery address and check available delivery dates and charges before you pay.",
+        "Enjoy straightforward online gift delivery across the USA — and make birthdays, anniversaries and festivals special for the people who matter most.",
       ],
     },
     {
