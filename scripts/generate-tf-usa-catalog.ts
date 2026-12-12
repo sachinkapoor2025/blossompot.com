@@ -234,11 +234,17 @@ function parseCakeSheet(rows: string[][], imageFiles: string[]): CatalogProduct[
   return products;
 }
 
+function preservedFlowerCakeCombos(): CatalogProduct[] {
+  if (!existsSync(OUT_TF)) return [];
+  const data = JSON.parse(readFileSync(OUT_TF, "utf8")) as { products?: CatalogProduct[] };
+  return (data.products ?? []).filter((product) => /^TFFC/i.test(String(product.sku ?? "")));
+}
+
 function mergeCatalog(path: string, tfProducts: CatalogProduct[]) {
   const data = JSON.parse(readFileSync(path, "utf8")) as { products: CatalogProduct[]; categories?: unknown };
   const keep = (data.products ?? []).filter((p) => {
     const sku = String(p.sku ?? "");
-    return !/^(TFFF|TFCC|TFWGC|TFBW)/i.test(sku);
+    return !/^(TFFF|TFCC|TFWGC|TFBW|TFFC)/i.test(sku);
   });
   data.products = [...keep, ...tfProducts];
   writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
@@ -269,7 +275,7 @@ function main() {
     imageFiles
   );
 
-  const products = [...flowers, ...hampers, ...cakes];
+  const products = [...flowers, ...hampers, ...cakes, ...preservedFlowerCakeCombos()];
   const missingImages = products.filter((p) => !Array.isArray(p.images) || (p.images as string[]).length === 0);
   writeFileSync(
     OUT_TF,
