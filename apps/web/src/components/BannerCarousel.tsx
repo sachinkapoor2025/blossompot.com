@@ -82,9 +82,8 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * Full-width frame at the artwork ratio (1024×384). Height is capped so the
- * header, banner, and dots stay on the first screen. Contain keeps the whole
- * graphic visible without stretching it.
+ * Full-screen width at the artwork ratio (1024×384). Height stays that ratio
+ * so the whole graphic stays visible, without a taller frame or a side gap.
  */
 export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 
@@ -167,7 +166,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full overflow-hidden bg-white h-[min(calc(100vw*384/1024),calc(100svh-12.5rem))] md:h-[min(calc(100vw*384/1024),calc(100svh-17.75rem))]"
+                  ? "relative w-full overflow-hidden bg-white aspect-[1024/384]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
