@@ -82,9 +82,8 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * The frame is the full viewport width and never taller than the first screen
- * under the header. Cover keeps the art edge to edge; a short screen crops a
- * little from the top and bottom instead of leaving white bars on the sides.
+ * The frame is the full viewport width and fills the first screen under the
+ * header. Cover keeps the art edge to edge.
  */
 export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
 
@@ -150,7 +149,7 @@ export function BannerCarousel({
 
   return (
     <section
-      className="w-full"
+      className="relative w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured promotions"
@@ -167,7 +166,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full overflow-hidden bg-white h-[min(calc(100vw*384/1024),calc(100svh-17.75rem))]"
+                  ? "relative w-full overflow-hidden bg-white h-[calc(100svh-9.25rem)] md:h-[calc(100svh-15.25rem)]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
@@ -313,7 +312,15 @@ export function BannerCarousel({
       </div>
 
       {banners.length > 1 && (
-        <div className="flex justify-center items-center gap-2 py-3 bg-white" role="tablist" aria-label="Banner slides">
+        <div
+          className={
+            isFull
+              ? "absolute inset-x-0 bottom-3 z-20 flex justify-center items-center gap-2"
+              : "flex justify-center items-center gap-2 py-3 bg-white"
+          }
+          role="tablist"
+          aria-label="Banner slides"
+        >
           {banners.map((_, i) => (
             <button
               key={i}
@@ -323,7 +330,13 @@ export function BannerCarousel({
               aria-label={`Slide ${i + 1}`}
               onClick={() => goTo(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === index ? "w-8 bg-nav" : "w-2 bg-slate-300 hover:bg-slate-400"
+                isFull
+                  ? i === index
+                    ? "w-8 bg-white shadow"
+                    : "w-2 bg-white/80 shadow ring-1 ring-black/15 hover:bg-white"
+                  : i === index
+                    ? "w-8 bg-nav"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
               }`}
             />
           ))}
