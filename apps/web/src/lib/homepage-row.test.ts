@@ -84,6 +84,17 @@ describe("homepage row selection", () => {
     }
   });
 
+  it("drops a photographed flower-and-cake gift before taking eight cakes", () => {
+    const combo = product("chocolate-cake-and-red-roses", "cakes", {
+      name: "Chocolate Cake And Red Roses",
+    });
+    const cakes = numbered("cakes", 10);
+    const loaded = [combo, ...cakes];
+    const expected = cakes.slice(0, 8).map((item) => item.slug);
+    assert.deepEqual(slugs(selectHomepageRowProducts("cakes", loaded)), expected);
+    assert.equal(slugs(selectHomepageRowProducts("cakes", loaded)).includes(combo.slug), false);
+  });
+
   it("drops a leading Rakhi hamper before taking eight flowers", () => {
     const hamper = product("rakhi-hamper", "rakhi-hampers", {
       additionalCategorySlugs: ["flowers"],

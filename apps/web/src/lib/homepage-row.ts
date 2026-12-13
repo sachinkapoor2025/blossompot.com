@@ -1,4 +1,4 @@
-import { isMenuCategoryFillSlug, type Product } from "@blossompot/shared";
+import { isMenuCategoryFillSlug, isPhotographedFlowerCakeCombo, type Product } from "@blossompot/shared";
 import type { CatalogView } from "./catalog-load-state";
 import { isEasterProduct, isIndianFestivalProduct } from "./catalog-placement";
 import { isRakhiRelatedProduct } from "./rakhi-filter";
@@ -10,6 +10,7 @@ export const HOME_PRODUCT_ROW_LIMIT = 8;
 /**
  * Homepage section rule, applied before the row is sliced.
  * Rakhi products are removed. Flowers, Bouquets, and Cakes stay on the primary category.
+ * Photographed flower-and-cake gifts are left off those rows; the combo row shows the new pairs.
  * Birthday, Anniversary, Christmas, New Year, Valentine's, and Hampers also keep a product
  * whose additional categories include that page.
  */
@@ -19,7 +20,11 @@ export function productsForHomeSection(slug: string, products: Product[]): Produ
       product.categorySlug !== "rakhi-hampers" &&
       !isRakhiRelatedProduct(product) &&
       !isIndianFestivalProduct(product) &&
-      !((slug === "flowers" || slug === "flower-bouquets") && isEasterProduct(product))
+      !((slug === "flowers" || slug === "flower-bouquets") && isEasterProduct(product)) &&
+      !(
+        (slug === "flowers" || slug === "flower-bouquets" || slug === "cakes") &&
+        (product.categorySlug === "flower-cake-combos" || isPhotographedFlowerCakeCombo(product))
+      )
   );
   return withoutRakhi.filter(
     (product) =>

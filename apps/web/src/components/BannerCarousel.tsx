@@ -82,10 +82,11 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * The frame is the full viewport width and fills the first screen under the
- * header. Cover keeps the art edge to edge.
+ * Full-width frame at the artwork ratio (1024×384). Height is capped so the
+ * header, banner, and dots stay on the first screen. Contain keeps the whole
+ * graphic visible without stretching it.
  */
-export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
+export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 
 function SlideImage({
   banner,
@@ -166,7 +167,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full overflow-hidden bg-white h-[calc(100svh-9.25rem)] md:h-[calc(100svh-15.25rem)]"
+                  ? "relative w-full overflow-hidden bg-white h-[min(calc(100vw*384/1024),calc(100svh-12.5rem))] md:h-[min(calc(100vw*384/1024),calc(100svh-17.75rem))]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
@@ -312,15 +313,7 @@ export function BannerCarousel({
       </div>
 
       {banners.length > 1 && (
-        <div
-          className={
-            isFull
-              ? "absolute inset-x-0 bottom-3 z-20 flex justify-center items-center gap-2"
-              : "flex justify-center items-center gap-2 py-3 bg-white"
-          }
-          role="tablist"
-          aria-label="Banner slides"
-        >
+        <div className="flex justify-center items-center gap-2 py-3 bg-white" role="tablist" aria-label="Banner slides">
           {banners.map((_, i) => (
             <button
               key={i}
@@ -330,13 +323,7 @@ export function BannerCarousel({
               aria-label={`Slide ${i + 1}`}
               onClick={() => goTo(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                isFull
-                  ? i === index
-                    ? "w-8 bg-white shadow"
-                    : "w-2 bg-white/80 shadow ring-1 ring-black/15 hover:bg-white"
-                  : i === index
-                    ? "w-8 bg-nav"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                i === index ? "w-8 bg-nav" : "w-2 bg-slate-300 hover:bg-slate-400"
               }`}
             />
           ))}

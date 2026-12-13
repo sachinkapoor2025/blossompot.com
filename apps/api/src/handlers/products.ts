@@ -23,6 +23,7 @@ import {
   productVisibleForDeliveryCountry,
   dedupeStorefrontProducts,
   isRakhiRelatedProduct,
+  isPhotographedFlowerCakeCombo,
   coalesceProductImages,
   isGboHiddenFromStorefront,
   NO_ENABLED_SHOPPING_COUNTRIES_MESSAGE,
@@ -787,6 +788,12 @@ function readHomeLimit(event: APIGatewayProxyEventV2): number | null {
  */
 function passesHomepageSection(product: Product, category: string): boolean {
   if (product.categorySlug === "rakhi-hampers" || isRakhiRelatedProduct(product)) return false;
+  if (
+    (category === "flowers" || category === "flower-bouquets" || category === "cakes") &&
+    (product.categorySlug === "flower-cake-combos" || isPhotographedFlowerCakeCombo(product))
+  ) {
+    return false;
+  }
   if (product.categorySlug === category) return true;
   return (
     isMenuCategoryFillSlug(category) && (product.additionalCategorySlugs ?? []).includes(category)
