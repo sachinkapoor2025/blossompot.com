@@ -14,10 +14,10 @@ const LOGO = {
     sizes: "280px",
   },
   headerDesktop: {
-    width: 180,
-    height: 128,
-    className: "h-[3.75rem] w-auto max-w-[180px] object-contain object-left",
-    sizes: "180px",
+    width: 240,
+    height: 172,
+    className: "h-[5.25rem] w-auto max-w-[240px] object-contain object-left",
+    sizes: "240px",
   },
   mobile: {
     width: 210,
@@ -28,8 +28,8 @@ const LOGO = {
   headerMobile: {
     width: 140,
     height: 100,
-    className: "h-9 w-auto max-w-[min(28vw,104px)] object-contain object-left",
-    sizes: "104px",
+    className: "h-11 w-auto max-w-[min(32vw,128px)] object-contain object-left",
+    sizes: "128px",
   },
 } as const;
 

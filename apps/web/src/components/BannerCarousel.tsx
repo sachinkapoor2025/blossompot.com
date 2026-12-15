@@ -82,10 +82,10 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * Full-width banner that fills the first screen under the compact header.
- * Cover uses the leftover height so the slide is larger; dots sit on the art.
+ * Full width at the artwork ratio (1024×384). Height is the graphic height so
+ * the whole banner stays visible without stretching the frame taller.
  */
-export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-cover object-center";
+export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 
 function SlideImage({
   banner,
@@ -149,7 +149,7 @@ export function BannerCarousel({
 
   return (
     <section
-      className={isFull ? "relative w-full" : "relative w-full"}
+      className="relative w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured promotions"
@@ -166,7 +166,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full overflow-hidden bg-white h-[calc(100svh-8rem)] md:h-[calc(100svh-10rem)]"
+                  ? "relative w-full overflow-hidden bg-white aspect-[1024/384]"
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
@@ -312,15 +312,7 @@ export function BannerCarousel({
       </div>
 
       {banners.length > 1 && (
-        <div
-          className={
-            isFull
-              ? "absolute inset-x-0 bottom-3 z-20 flex justify-center items-center gap-2"
-              : "flex justify-center items-center gap-2 py-3 bg-white"
-          }
-          role="tablist"
-          aria-label="Banner slides"
-        >
+        <div className="flex justify-center items-center gap-2 py-3 bg-white" role="tablist" aria-label="Banner slides">
           {banners.map((_, i) => (
             <button
               key={i}
@@ -330,13 +322,7 @@ export function BannerCarousel({
               aria-label={`Slide ${i + 1}`}
               onClick={() => goTo(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                isFull
-                  ? i === index
-                    ? "w-8 bg-white shadow"
-                    : "w-2 bg-white/80 shadow ring-1 ring-black/15 hover:bg-white"
-                  : i === index
-                    ? "w-8 bg-nav"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                i === index ? "w-8 bg-nav" : "w-2 bg-slate-300 hover:bg-slate-400"
               }`}
             />
           ))}
