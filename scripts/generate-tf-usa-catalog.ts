@@ -170,7 +170,6 @@ function parseFlowerHamperSheet(
 
     const lines = includeLines(includesRaw);
     const categorySlug = kind === "flowers" ? "flower-bouquets" : "gift-hampers";
-    const additionalCategorySlugs = kind === "flowers" ? ["flowers"] : [];
     const deliveryFee = parseShippingFee(shipRaw);
     const images = copyImages(sku, imagesForSku(sku, imageFiles));
     const { seoTitle, seoDescription } = seoFrom(name, kind === "flowers" ? "Flower bouquet" : "Gourmet hamper");
@@ -182,7 +181,6 @@ function parseFlowerHamperSheet(
       price: round2(sheetPrice + PRICE_MARKUP_USD),
       currency: "USD",
       categorySlug,
-      ...(additionalCategorySlugs.length ? { additionalCategorySlugs } : {}),
       images,
       sku,
       inventory: 50,

@@ -27,13 +27,7 @@ import { getStorefrontDeliveryCountry, peekStorefrontCountryHint } from "@/lib/s
 import { notFoundIfShoppingCountryDisabled } from "@/lib/shopping-country-gate";
 import { categoryOrder } from "@/lib/site";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
-import {
-  dedupeStorefrontProducts,
-  FLOWER_COMBO_CATEGORIES,
-  GBO_CATEGORY_SLUG,
-  type Category,
-  type Product,
-} from "@blossompot/shared";
+import { dedupeStorefrontProducts, GBO_CATEGORY_SLUG, type Category } from "@blossompot/shared";
 import { productAllowedInCategory } from "@/lib/catalog-placement";
 
 interface Props {
@@ -244,23 +238,13 @@ async function CategoryProductListing({
   shopHref: string;
   earlyProducts?: ReturnType<typeof loadCategoryPageProducts>;
 }) {
-  // The combo catalog treats bouquets as flowers. The Flowers page shows both
-  // so the same gifts that appear in a flower-and-cake combo are listed here.
-  const extraSources = slug === "flowers" ? FLOWER_COMBO_CATEGORIES.filter((source) => source !== slug) : [];
-  const extraPromise = Promise.all(
-    extraSources.map((source) => loadCategoryPageProducts(source, deliveryCountry))
-  );
   const categoryLoad = await (earlyProducts ?? loadCategoryPageProducts(slug, deliveryCountry));
-  const extraLoads = await extraPromise;
-  const sources: Product[] = [
-    ...(categoryLoad.state === "products" ? categoryLoad.products : []),
-    ...extraLoads.flatMap((load) => (load.state === "products" ? load.products : [])),
-  ];
   const products = dedupeStorefrontProducts(
-    sources.filter((product) => productAllowedInCategory(slug, product))
+    (categoryLoad.state === "products" ? categoryLoad.products : []).filter((product) =>
+      productAllowedInCategory(slug, product)
+    )
   );
-  const catalogFailed =
-    categoryLoad.state === "error" && extraLoads.every((load) => load.state === "error");
+  const catalogFailed = categoryLoad.state === "error";
 
   return (
     <>

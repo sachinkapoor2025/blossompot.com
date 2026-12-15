@@ -1059,9 +1059,7 @@
       "price": 77.48,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2601/TFFF2601.png"
       ],
@@ -1087,9 +1085,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2602/TFFF2602.jpg"
       ],
@@ -1115,9 +1111,7 @@
       "price": 65.89,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2603/TFFF2603.jpg"
       ],
@@ -1143,9 +1137,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2604/TFFF2604.jpg"
       ],
@@ -1171,9 +1163,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2605/TFFF2605.jpg"
       ],
@@ -1199,9 +1189,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2612/TFFF2612.jpg"
       ],
@@ -1227,9 +1215,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2613/TFFF2613.jpg"
       ],
@@ -1255,9 +1241,7 @@
       "price": 66.94,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2614/TFFF2614.jpg"
       ],
@@ -1283,9 +1267,7 @@
       "price": 83.68,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2615/TFFF2615.jpg"
       ],
@@ -1311,9 +1293,7 @@
       "price": 84.72,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2616/TFFF2616.png"
       ],
@@ -1339,9 +1319,7 @@
       "price": 115.06,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2617/TFFF2617.png"
       ],
@@ -1367,9 +1345,7 @@
       "price": 84.72,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2618/TFFF2618.png"
       ],
@@ -1395,9 +1371,7 @@
       "price": 52.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2619/TFFF2619.png"
       ],
@@ -1423,9 +1397,7 @@
       "price": 75.3,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2620/TFFF2620.png"
       ],
@@ -1451,9 +1423,7 @@
       "price": 85.76,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2621/TFFF2621.png"
       ],
@@ -2881,7 +2851,7 @@
       "description": "Send Happy Birthday Bakery Cake across the USA with BlossomPot.",
       "price": 65.99,
       "currency": "USD",
-      "categorySlug": "gift-hampers",
+      "categorySlug": "cakes",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250929214214/happy-birthday-bakery-cake.jpg"
       ],
@@ -3234,7 +3204,7 @@
       "description": "Send Elegant Rose Indulgence Hamper across the USA with BlossomPot.",
       "price": 82.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260928162709/elegant-rose-indulgence-hamper.jpg"
       ],
@@ -3322,7 +3292,7 @@
       "description": "Send Forever Rose N Necklace Gift Set Red across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/forever-rose-n-necklace-gift-set-red.jpg"
       ],
@@ -5244,7 +5214,7 @@
       "description": "Send Forever Rose and Necklace Gift Set across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154146/forever-rose-and-necklace-gift-set.jpg"
       ],
@@ -5596,7 +5566,7 @@
       "description": "Send Forever Rose and Necklace Gift Set Purple across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/forever-rose-and-necklace-gift-set-purple.jpg"
       ],
@@ -7862,7 +7832,7 @@
       "description": "Send Pop Fizz Sparkling Rose Wine and Women Fragrance Gift Hamper across the USA with BlossomPot.",
       "price": 65.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930144741/pop-fizz-sparkling-rose-wine-and-women-fragrance-gift-hamper.jpg"
       ],
@@ -9932,7 +9902,7 @@
       "description": "Send Milk Cake 340 Gms across the USA with BlossomPot.",
       "price": 42.99,
       "currency": "USD",
-      "categorySlug": "gift-hampers",
+      "categorySlug": "cakes",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170900/milk-cake-340-gms.jpg"
       ],
@@ -10086,7 +10056,7 @@
       "description": "Send Nobu Preserved Rose Red Velvet Gift Box across the USA with BlossomPot.",
       "price": 137.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260530113734/nobu-preserved-rose-red-velvet-gift-box.jpg"
       ],
@@ -10108,7 +10078,7 @@
       "description": "Send Chelsea Preserved Roses Red Velvet Gift Box across the USA with BlossomPot.",
       "price": 155.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154145/chelsea-preserved-roses-red-velvet-gift-box.jpg"
       ],
@@ -10130,7 +10100,7 @@
       "description": "Send Madison Mini Eternal Roses Gift Box across the USA with BlossomPot.",
       "price": 107.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154147/madison-mini-eternal-roses-gift-box.jpg"
       ],
@@ -12355,7 +12325,7 @@
       "description": "Send Easter Special Assorted Cakes And Chocolates Hamper across the USA with BlossomPot.",
       "price": 134.99,
       "currency": "USD",
-      "categorySlug": "cakes",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250529173102/easter-special-assorted-cakes-and-chocolates-hamper.jpg"
       ],
@@ -15194,7 +15164,7 @@
       "description": "Send Liberty Scarlet Eternal Rose Gift Box across the USA with BlossomPot.",
       "price": 64.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154147/liberty-scarlet-eternal-rose-gift-box.jpg"
       ],
