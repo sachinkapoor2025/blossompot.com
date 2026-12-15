@@ -13,6 +13,12 @@ const LOGO = {
     className: "h-[6.25rem] w-auto max-w-[280px] object-contain object-left",
     sizes: "280px",
   },
+  headerDesktop: {
+    width: 180,
+    height: 128,
+    className: "h-[3.75rem] w-auto max-w-[180px] object-contain object-left",
+    sizes: "180px",
+  },
   mobile: {
     width: 210,
     height: 150,
