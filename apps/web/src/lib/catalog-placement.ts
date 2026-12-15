@@ -1,9 +1,14 @@
+import { shouldHideFlowerCakeComboFromCategory } from "@blossompot/shared";
+
 type PlacementProduct = {
   name?: string | null;
   slug?: string | null;
   categorySlug?: string | null;
   tags?: string[] | null;
   additionalCategorySlugs?: string[] | null;
+  price?: number | null;
+  images?: string[] | null;
+  published?: boolean | null;
 };
 
 const INDIAN_FESTIVAL =
@@ -36,9 +41,29 @@ export function productAllowedOnCityPage(product: PlacementProduct): boolean {
   return !isIndianFestivalProduct(product) && !isPersonalizedCatalogProduct(product) && !isEasterProduct(product);
 }
 
-/** Flowers and bouquets should not carry Indian-festival or Easter merchandise. */
+/**
+ * Flowers, bouquets, and cakes list only solo gifts.
+ * Flower-and-cake combos stay on the Flower & Cake Combos page.
+ */
 export function productAllowedInCategory(categorySlug: string, product: PlacementProduct): boolean {
   if (isIndianFestivalProduct(product) && categorySlug !== "personalized-gifts") return false;
   if ((categorySlug === "flowers" || categorySlug === "flower-bouquets") && isEasterProduct(product)) return false;
+  if (
+    product.name &&
+    product.price != null &&
+    shouldHideFlowerCakeComboFromCategory(categorySlug, {
+      slug: product.slug ?? undefined,
+      name: product.name,
+      price: product.price,
+      categorySlug: product.categorySlug ?? "",
+      images: product.images,
+      published: product.published ?? true,
+    })
+  ) {
+    return false;
+  }
+  if ((product.categorySlug ?? "") === "flower-cake-combos" && ["flowers", "flower-bouquets", "cakes"].includes(categorySlug)) {
+    return false;
+  }
   return true;
 }

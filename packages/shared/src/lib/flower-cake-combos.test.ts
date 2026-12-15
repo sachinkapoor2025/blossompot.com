@@ -3,7 +3,9 @@ import { describe, it } from "node:test";
 import {
   featuredGiftCombos,
   flowerCakeCombos,
+  isFlowerCakeComboCatalogProduct,
   photographedFlowerCakeProducts,
+  shouldHideFlowerCakeComboFromCategory,
   type FlowerCakeComboProduct,
 } from "./flower-cake-combos";
 
@@ -195,5 +197,24 @@ describe("flower and cake combos", () => {
     assert.equal(combos.length, 1);
     assert.equal(combos[0]?.components[0]?.name, "First");
     assert.equal(combos[0]?.components[1]?.slug, "cake");
+  });
+
+  it("flags dedicated and photographed combos for solo flower and cake pages", () => {
+    const photographed = item("chocolate-cake-and-red-roses", "cakes", {
+      name: "Chocolate Cake And Red Roses",
+    });
+    const dedicated = item("pink-purple-elegance-with-red-velvet-chocolate-cake", "flower-cake-combos", {
+      name: "Pink & Purple Elegance with Red Velvet Chocolate Cake",
+    });
+    const soloCake = item("grand-vanilla-cake", "cakes", { name: "Grand Vanilla Cake" });
+
+    assert.equal(isFlowerCakeComboCatalogProduct(photographed), true);
+    assert.equal(isFlowerCakeComboCatalogProduct(dedicated), true);
+    assert.equal(isFlowerCakeComboCatalogProduct(soloCake), false);
+
+    assert.equal(shouldHideFlowerCakeComboFromCategory("cakes", photographed), true);
+    assert.equal(shouldHideFlowerCakeComboFromCategory("flowers", dedicated), true);
+    assert.equal(shouldHideFlowerCakeComboFromCategory("cakes", soloCake), false);
+    assert.equal(shouldHideFlowerCakeComboFromCategory("birthday-gifts", photographed), false);
   });
 });

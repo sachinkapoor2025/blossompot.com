@@ -10,7 +10,11 @@ import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 import { pageMetadata } from "@/lib/seo";
 import { flowerCakeCombosPath } from "@/lib/site";
 import { TF_FLOWER_CAKE_COMBO_SLUGS } from "@/lib/tf-flower-cake-combos";
-import { resolveDeliveryCountry, type Product } from "@blossompot/shared";
+import {
+  photographedFlowerCakeProducts,
+  resolveDeliveryCountry,
+  type Product,
+} from "@blossompot/shared";
 
 export const metadata: Metadata = pageMetadata({
   title: "Flower & Cake Combos — One Flower with One Cake | BlossomPot",
@@ -40,17 +44,19 @@ async function GiftCatalogContent({
   const params = await searchParams;
   const deliveryCountry = await getStorefrontDeliveryCountry(params.country);
   const destinationName = resolveDeliveryCountry(deliveryCountry).countryName;
-  const loaded = await loadStorefrontCatalog({ slugs: [...TF_FLOWER_CAKE_COMBO_SLUGS] });
+  const bundledList = getBundledCatalogProducts().filter((product) => product.published !== false);
+  const photographedSlugs = photographedFlowerCakeProducts(bundledList).map((product) => product.slug);
+  const comboSlugs = [...new Set([...TF_FLOWER_CAKE_COMBO_SLUGS, ...photographedSlugs])];
+  const loaded = await loadStorefrontCatalog({ slugs: comboSlugs });
   const live = new Map((loaded.ok ? loaded.products : []).map((product) => [product.slug, product]));
-  const bundled = new Map(
-    getBundledCatalogProducts()
-      .filter((product) => product.published !== false)
-      .map((product) => [product.slug, product])
-  );
+  const bundled = new Map(bundledList.map((product) => [product.slug, product]));
   const products: Product[] = [];
-  for (const slug of TF_FLOWER_CAKE_COMBO_SLUGS) {
+  const seen = new Set<string>();
+  for (const slug of comboSlugs) {
     const product = live.get(slug) ?? bundled.get(slug);
-    if (product && product.published !== false) products.push(product);
+    if (!product || product.published === false || seen.has(product.slug)) continue;
+    seen.add(product.slug);
+    products.push(product);
   }
 
   return (

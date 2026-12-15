@@ -1,4 +1,8 @@
-import { isMenuCategoryFillSlug, isPhotographedFlowerCakeCombo, type Product } from "@blossompot/shared";
+import {
+  isMenuCategoryFillSlug,
+  shouldHideFlowerCakeComboFromCategory,
+  type Product,
+} from "@blossompot/shared";
 import type { CatalogView } from "./catalog-load-state";
 import { isEasterProduct, isIndianFestivalProduct } from "./catalog-placement";
 import { isRakhiRelatedProduct } from "./rakhi-filter";
@@ -21,10 +25,7 @@ export function productsForHomeSection(slug: string, products: Product[]): Produ
       !isRakhiRelatedProduct(product) &&
       !isIndianFestivalProduct(product) &&
       !((slug === "flowers" || slug === "flower-bouquets") && isEasterProduct(product)) &&
-      !(
-        (slug === "flowers" || slug === "flower-bouquets" || slug === "cakes") &&
-        (product.categorySlug === "flower-cake-combos" || isPhotographedFlowerCakeCombo(product))
-      )
+      !shouldHideFlowerCakeComboFromCategory(slug, product)
   );
   return withoutRakhi.filter(
     (product) =>

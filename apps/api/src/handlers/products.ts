@@ -23,7 +23,7 @@ import {
   productVisibleForDeliveryCountry,
   dedupeStorefrontProducts,
   isRakhiRelatedProduct,
-  isPhotographedFlowerCakeCombo,
+  shouldHideFlowerCakeComboFromCategory,
   coalesceProductImages,
   isGboHiddenFromStorefront,
   NO_ENABLED_SHOPPING_COUNTRIES_MESSAGE,
@@ -788,12 +788,7 @@ function readHomeLimit(event: APIGatewayProxyEventV2): number | null {
  */
 function passesHomepageSection(product: Product, category: string): boolean {
   if (product.categorySlug === "rakhi-hampers" || isRakhiRelatedProduct(product)) return false;
-  if (
-    (category === "flowers" || category === "flower-bouquets" || category === "cakes") &&
-    (product.categorySlug === "flower-cake-combos" || isPhotographedFlowerCakeCombo(product))
-  ) {
-    return false;
-  }
+  if (shouldHideFlowerCakeComboFromCategory(category, product)) return false;
   if (product.categorySlug === category) return true;
   return (
     isMenuCategoryFillSlug(category) && (product.additionalCategorySlugs ?? []).includes(category)
@@ -1004,6 +999,10 @@ async function listProductsBody(event: APIGatewayProxyEventV2) {
       isProductStorefrontVisible(p) &&
       !isGboHiddenFromStorefront(p)
   );
+  // Flowers, bouquets, and cakes list only solo gifts; combos use the combo catalog.
+  if (category && !componentSlugs) {
+    items = items.filter((product) => !shouldHideFlowerCakeComboFromCategory(category, product));
+  }
   if (search) {
     items = items.filter(
       (p) =>

@@ -244,8 +244,7 @@ async function CategoryProductListing({
   shopHref: string;
   earlyProducts?: ReturnType<typeof loadCategoryPageProducts>;
 }) {
-  // The combo catalog treats bouquets as flowers. The Flowers page shows both
-  // so the same gifts that appear in a flower-and-cake combo are listed here.
+  // Flowers also lists bouquets. Combo SKUs stay on the Flower & Cake Combos page.
   const extraSources = slug === "flowers" ? FLOWER_COMBO_CATEGORIES.filter((source) => source !== slug) : [];
   const extraPromise = Promise.all(
     extraSources.map((source) => loadCategoryPageProducts(source, deliveryCountry))

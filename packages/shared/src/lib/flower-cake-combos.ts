@@ -204,6 +204,12 @@ function vendorRank(vendor: string): number {
   return 2;
 }
 
+/** Dedicated flower-and-cake SKUs (not a solo flower or cake listing). */
+export const FLOWER_CAKE_COMBO_CATEGORY = "flower-cake-combos";
+
+/** Solo category pages that must not list flower-and-cake combo gifts. */
+export const FLOWER_CAKE_SOLO_CATEGORIES = ["flowers", "flower-bouquets", "cakes"] as const;
+
 /** Catalog gifts that are already a flower and a cake in one photo, such as "Chocolate Cake And Red Roses". */
 export function isPhotographedFlowerCakeCombo(product: FlowerCakeComboProduct): boolean {
   if (product.published === false) return false;
@@ -211,6 +217,35 @@ export function isPhotographedFlowerCakeCombo(product: FlowerCakeComboProduct): 
   if (!firstImage(product.images)) return false;
   const name = product.name ?? "";
   return FLOWER_IN_NAME.test(name) && CAKE_IN_NAME.test(name);
+}
+
+/**
+ * Ready-made flower-and-cake gifts: dedicated combo category or a photographed flower+cake SKU.
+ * Flowers, bouquets, and cakes pages hide these; the combo catalog shows them.
+ */
+export function isFlowerCakeComboCatalogProduct(
+  product: Pick<FlowerCakeComboProduct, "name" | "price" | "categorySlug"> &
+    Partial<Pick<FlowerCakeComboProduct, "slug" | "images" | "published">>
+): boolean {
+  if (product.categorySlug.trim() === FLOWER_CAKE_COMBO_CATEGORY) return true;
+  return isPhotographedFlowerCakeCombo({
+    slug: product.slug?.trim() || "combo",
+    name: product.name,
+    price: product.price,
+    categorySlug: product.categorySlug,
+    images: product.images,
+    published: product.published,
+  });
+}
+
+/** Whether a storefront category page should keep this product off the grid. */
+export function shouldHideFlowerCakeComboFromCategory(
+  categorySlug: string,
+  product: Pick<FlowerCakeComboProduct, "name" | "price" | "categorySlug"> &
+    Partial<Pick<FlowerCakeComboProduct, "slug" | "images" | "published">>
+): boolean {
+  if (!(FLOWER_CAKE_SOLO_CATEGORIES as readonly string[]).includes(categorySlug)) return false;
+  return isFlowerCakeComboCatalogProduct(product);
 }
 
 const PHOTOGRAPHED_COMBO_ORDER = [
