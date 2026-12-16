@@ -20,8 +20,8 @@ export interface HomeBanner {
    */
   layout?: "split" | "full";
   /**
-   * Ignored by the homepage frame. Every slide uses the same cover crop
-   * so a different source ratio cannot change the banner size.
+   * Homepage slides always use contain inside a 1024×384 frame so the
+   * artwork is never cropped. A different source ratio cannot change size.
    */
   imageFit?: "cover" | "contain";
 }
@@ -82,10 +82,14 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * Full width at the artwork ratio (1024×384). Height is shorter than a
- * full-screen frame so the whole graphic stays visible.
+ * Keep the 1024×384 artwork fully visible (`object-contain`). The frame is
+ * full width while that 8:3 height still fits above the fold; on shorter
+ * viewports it scales down uniformly so nothing is cropped.
  */
 export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
+
+export const HOME_BANNER_FRAME_CLASS =
+  "relative mx-auto overflow-hidden bg-white aspect-[1024/384] w-[min(100%,calc(min(16.25rem,100svh-15.75rem)*1024/384))] md:w-[min(100%,calc(min(34rem,100svh-13.75rem)*1024/384))]";
 
 function SlideImage({
   banner,
@@ -166,7 +170,7 @@ export function BannerCarousel({
             <div
               className={
                 isFull
-                  ? "relative w-full overflow-hidden bg-white aspect-[1024/384]"
+                  ? HOME_BANNER_FRAME_CLASS
                   : "relative w-full aspect-[5/2] sm:aspect-[1024/420] overflow-hidden bg-slate-900/5"
               }
             >
