@@ -265,7 +265,7 @@ export function ExitIntentPopup() {
       role="dialog"
       aria-label="Discount of the Day"
     >
-      <div className="relative w-full max-w-[25rem] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
+      <div className="relative w-full max-w-[25rem] max-h-[min(92dvh,36rem)] overflow-y-auto overflow-x-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
         <ConfettiBurst active={celebrating} burstKey={burstKey} />
 
         <div className="relative overflow-hidden bg-gradient-to-br from-primary via-[#9e2d55] to-nav px-5 pt-4 pb-5 text-white">
@@ -354,7 +354,7 @@ export function ExitIntentPopup() {
                   : "Use this code at checkout with the same mobile number."}
               </p>
               <Link
-                href="/products"
+                href="/gifts-to-usa"
                 onClick={close}
                 className="inline-block rounded-lg bg-accent text-white font-semibold text-sm px-5 py-2.5 hover:opacity-90 shadow-sm"
               >
@@ -456,6 +456,7 @@ export function ExitIntentPopup() {
                       setPhoneError("");
                     }}
                     compact
+                    allowedIsos={["US"]}
                     invalid={Boolean(phoneError)}
                     errorId={phoneError ? "daily-deal-phone-error" : undefined}
                     disabled={phase === "spinning"}

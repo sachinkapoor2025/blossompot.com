@@ -96,7 +96,7 @@ function OrderDetailInner({ orderId }: { orderId: string }) {
         <h1 className="text-2xl font-bold text-primary mb-3">Order not found</h1>
         <p className="text-slate-600 mb-6 max-w-sm">{error || "We couldn't find this order."}</p>
         <Link
-          href="/products"
+          href="/gifts-to-usa"
           className="inline-flex rounded-lg bg-primary text-white font-bold px-6 py-3 hover:bg-primary/90 transition"
         >
           Continue shopping

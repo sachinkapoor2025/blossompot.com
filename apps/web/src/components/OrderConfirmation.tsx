@@ -405,7 +405,7 @@ export function OrderConfirmation({ order, paid }: OrderConfirmationProps) {
             </a>
           )}
           <Link
-            href="/products"
+            href="/gifts-to-usa"
             className="inline-flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm uppercase tracking-wide px-8 py-3.5 hover:bg-primary/90 transition shadow-md shadow-primary/20"
           >
             Continue shopping

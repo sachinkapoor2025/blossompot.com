@@ -143,7 +143,7 @@ export default function CartPage() {
         <div className="text-center py-16">
           <h1 className="text-2xl font-bold text-primary mb-4">Your Cart</h1>
           <p className="text-slate-600 mb-4">Your cart is empty.</p>
-          <Link href="/products" className="text-nav font-semibold hover:underline">
+          <Link href="/gifts-to-usa" className="text-nav font-semibold hover:underline">
             Continue shopping →
           </Link>
         </div>

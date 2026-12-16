@@ -108,12 +108,12 @@ describe("shopping country routes", () => {
     assert.equal(promo.includes("same-day"), false);
     assert.equal(promo.includes("/same-day-delivery"), false);
     assert.match(promo, /Send Flowers, Cakes & Gifts to the USA/);
-    assert.match(promo, /href="\/products"/);
+    assert.match(promo, /href="\/gifts-to-usa"/);
     assert.equal(llms.includes("/same-day-delivery"), false);
     assert.equal(llms.includes('href: "/flower-delivery-uk"'), false);
     assert.equal(llms.includes('href: "/flower-delivery-uae"'), false);
     assert.match(llms, /liveFlowerDeliveryLinks/);
-    assert.match(redirects, /source: "\/same-day-delivery", destination: "\/products", statusCode: 301/);
+    assert.match(redirects, /source: "\/same-day-delivery", destination: "\/gifts-to-usa", statusCode: 301/);
   });
 
   it("redirects the invented overseas-gifts country URL to the live category", () => {

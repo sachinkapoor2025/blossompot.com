@@ -29,7 +29,7 @@ const SOCIAL_LINKS: {
   {
     name: "Instagram",
     href: "https://www.instagram.com/blossompot_official/",
-    label: "BlossomPot on Instagram",
+    label: "BlossomPot on Instagram — USA flower and gift delivery",
     className: "rounded-[22%]",
     style: INSTAGRAM_GRADIENT,
     icon: (
@@ -43,7 +43,7 @@ const SOCIAL_LINKS: {
   {
     name: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61594220485535",
-    label: "BlossomPot on Facebook",
+    label: "BlossomPot on Facebook — USA flower and gift delivery",
     className: "rounded-full bg-[#1877F2]",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="#fff" aria-hidden>
@@ -52,20 +52,9 @@ const SOCIAL_LINKS: {
     ),
   },
   {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/blossom-chary-13038b42b/",
-    label: "BlossomPot on LinkedIn",
-    className: "rounded-full bg-[#0A66C2]",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="#fff" aria-hidden>
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-      </svg>
-    ),
-  },
-  {
     name: "X",
     href: "https://x.com/Blossompot10",
-    label: "BlossomPot on X (Twitter)",
+    label: "BlossomPot on X — USA flower and gift delivery",
     className: "rounded-full bg-black",
     icon: (
       <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="#fff" aria-hidden>
@@ -76,7 +65,7 @@ const SOCIAL_LINKS: {
   {
     name: "Pinterest",
     href: "https://in.pinterest.com/blossompot10/_profile/",
-    label: "BlossomPot on Pinterest",
+    label: "BlossomPot on Pinterest — USA flower and gift delivery",
     className: "rounded-full bg-[#E60023]",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="#fff" aria-hidden>
@@ -87,7 +76,7 @@ const SOCIAL_LINKS: {
   {
     name: "YouTube",
     href: "https://www.youtube.com/@blossompot",
-    label: "BlossomPot on YouTube",
+    label: "BlossomPot on YouTube — USA flower and gift delivery",
     className: "rounded-[22%] bg-white",
     icon: (
       <svg className="h-7 w-7" viewBox="0 0 24 24" aria-hidden>
@@ -150,7 +139,7 @@ function ShopLinks() {
         </li>
       ))}
       <li>
-        <ShopLocationLink href="/products" catalog className="font-medium text-primary hover:underline">
+        <ShopLocationLink href="/gifts-to-usa" catalog className="font-medium text-primary hover:underline">
           All Products →
         </ShopLocationLink>
       </li>
@@ -294,6 +283,7 @@ function BrandColumn() {
     <div className="min-w-0">
       <SiteLogoLink size="mobile" className="mb-3" loading="lazy" />
       <FooterCountryBlurb />
+      <SocialFollow />
       <div className="space-y-2 text-sm text-slate-700">
         <p>
           <a href={`mailto:${site.supportEmail}`} className="inline-flex items-center gap-2 hover:text-primary">
@@ -390,7 +380,6 @@ export function Footer() {
           <div className="min-w-0 xl:pl-6">
             <ColumnHeading icon={<PartnersIcon />}>For Partners</ColumnHeading>
             <PartnerLinks />
-            <SocialFollow />
           </div>
         </div>
 
@@ -446,7 +435,6 @@ export function Footer() {
             onToggle={() => toggleSection("partners")}
           >
             <PartnerLinks />
-            <SocialFollow />
           </FooterAccordion>
         </div>
 
@@ -488,8 +476,8 @@ export function Footer() {
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <p>
-              © {new Date().getFullYear()} {site.name}.com. All rights reserved. Thoughtful gifts,
-              beautifully delivered.
+              © {new Date().getFullYear()} {site.name}.com. All rights reserved. Thoughtful gifts
+              delivered across the USA.
             </p>
             <p className="flex flex-wrap gap-x-3 gap-y-1">
               <Link href="/privacy" className="hover:text-primary underline underline-offset-2">
@@ -497,12 +485,6 @@ export function Footer() {
               </Link>
               <Link href="/press" className="hover:text-primary underline underline-offset-2">
                 Press
-              </Link>
-              <Link href="/llms" className="hidden">
-                LLMs.txt
-              </Link>
-              <Link href="/humans" className="hidden">
-                Humans.txt
               </Link>
             </p>
           </div>

@@ -10,7 +10,7 @@ export function BlossomPotPromoBar() {
 
   return (
     <div className="bg-gradient-to-r from-primary via-[#9e2d55] to-nav text-white text-center text-xs sm:text-sm py-1.5 px-3">
-      <Link href="/products" className="hover:underline underline-offset-2">
+      <Link href="/gifts-to-usa" className="hover:underline underline-offset-2">
         Send Flowers, Cakes & Gifts to the USA
       </Link>
     </div>

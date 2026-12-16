@@ -82,8 +82,8 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * Full width at the artwork ratio (1024×384). Height is the graphic height so
- * the whole banner stays visible without stretching the frame taller.
+ * Full width at the artwork ratio (1024×384). Height is shorter than a
+ * full-screen frame so the whole graphic stays visible.
  */
 export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 

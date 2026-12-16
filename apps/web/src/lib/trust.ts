@@ -5,7 +5,7 @@ import { site, whatsappChatUrl, whatsappLinkLabel } from "@/lib/site";
 export const trustFacts = {
   seasonLabel: "Fresh flowers, cakes & gifts for every occasion",
   operator: "Divit Global Ventures (DGV)",
-  fulfillment: "USA delivery — same-day options in select cities where available",
+  fulfillment: "USA delivery — choose a delivery date at checkout",
   support: "WhatsApp & email support before, during, and after delivery",
   catalog: "Curated flowers, cakes, plants, and gift hampers for birthdays, anniversaries & more",
   payments: "Secure checkout via Stripe (USD) and Razorpay (INR)",

@@ -79,6 +79,20 @@ export function DeliveryLocationProvider({ children }: { children: ReactNode }) 
     setChecking(true);
     const blank: DeliveryCheckState = { serviceable: null, vendorSlugs: [], message: null, error: null };
     try {
+      if (!next.postalCode.trim()) {
+        if (id !== selectionRef.current) return { serviceable: true };
+        publishCheck(
+          applyDeliveryCheck(blank, {
+            latest: true,
+            ok: true,
+            serviceable: true,
+            vendorSlugs: [],
+            message: null,
+          })
+        );
+        setStored(next);
+        return { serviceable: true };
+      }
       const data = await api<CheckResponse>("/location/check-serviceability", {
         method: "POST",
         revalidate: false,

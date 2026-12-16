@@ -182,5 +182,13 @@ describe("sample catalog visibility", () => {
       false
     );
     assert.equal(isProductStorefrontVisible({ name: "Crystal Skull", sku: "BP-SKULL", published: true }), false);
+    assert.equal(
+      isProductStorefrontVisible({ slug: "queen-of-hearts-personalised-mug", published: true }),
+      false
+    );
+    assert.equal(
+      isProductStorefrontVisible({ slug: "valentines-special-personalised-gift-set", published: true }),
+      false
+    );
   });
 });

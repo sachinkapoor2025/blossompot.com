@@ -9,7 +9,7 @@ import { fetchEmergencyGifts } from "@/lib/gifting";
 
 const CATS = [
   { id: "", label: "All last-minute" },
-  { id: "flowers", label: "Same-day flowers" },
+  { id: "flowers", label: "Flowers" },
   { id: "cake", label: "Cake" },
   { id: "combo", label: "Gift combos" },
 ];

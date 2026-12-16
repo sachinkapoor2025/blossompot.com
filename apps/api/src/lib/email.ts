@@ -230,10 +230,10 @@ Your exclusive code:
 
 Enter this code at checkout on https://www.blossompot.com/checkout
 
-One spin per mobile number per day. Shop premium gifts with worldwide delivery:
-https://www.blossompot.com/products
+One spin per mobile number per day. Shop premium gifts with USA delivery:
+https://www.blossompot.com/gifts-to-usa
 
-Order early for on-time worldwide delivery.
+Order early for on-time delivery in the United States.
 
 — ${SITE_NAME} Team
 order@blossompot.com`,
@@ -597,10 +597,10 @@ export async function notifyAdminOrderPaid(order: Order): Promise<EmailSendResul
 
 Thank you for your order! Payment has been received.
 
-Order ID: ${order.orderId}
+Order ID: ${displayOrderRef(order)}
 Total: ${totalLabel}
 
-We deliver worldwide. Timing depends on the recipient country and typically takes a few business days after dispatch.
+We deliver to addresses in the United States. Timing follows the delivery date selected at checkout.
 
 Questions? Reply to this email or WhatsApp us.
 
@@ -614,6 +614,7 @@ Questions? Reply to this email or WhatsApp us.
     message: orderPaidWhatsAppMessage({
       name: order.shippingAddress?.name?.split(" ")[0],
       orderId: order.orderId,
+      orderRef: displayOrderRef(order),
       totalLabel,
     }),
   });
@@ -714,7 +715,7 @@ Thank you for your order! Payment has been received.
 Order ID: ${shortId}
 Total: ${total}
 
-We deliver worldwide. Timing depends on the recipient country and typically takes a few business days after dispatch.${footer}`,
+We deliver to addresses in the United States. Timing follows the delivery date selected at checkout.${footer}`,
       };
     case ORDER_STATUS.ACCEPTED:
       return {
@@ -755,7 +756,7 @@ ${trackingLines || "Tracking details will appear on your order page shortly."}
 
 Order total: ${total}
 
-Typical worldwide delivery is a few business days after dispatch (faster to many cities).${footer}`,
+Typical USA delivery follows the date selected at checkout.${footer}`,
       };
     case ORDER_STATUS.IN_TRANSIT:
       return {
@@ -846,7 +847,7 @@ export async function sendPendingPaymentReminderEmail(order: Order): Promise<Ema
   }
 
   const name = order.shippingAddress?.name?.split(" ")[0] ?? "there";
-  const shortId = order.orderId.slice(0, 8).toUpperCase();
+  const shortId = displayOrderRef(order);
   const total = `${order.currency} ${order.total.toFixed(2)}`;
   const count = (order.pendingPaymentReminderCount ?? 0) + 1;
   const orderUrl = `${siteUrl()}/orders/${order.orderId}`;
@@ -890,6 +891,7 @@ ${unsubUrl}`;
     message: pendingPaymentWhatsAppMessage({
       name,
       orderId: order.orderId,
+      orderRef: displayOrderRef(order),
       totalLabel: total,
     }),
   });
@@ -1016,6 +1018,7 @@ export async function notifyCustomerOrderStatusChange(
             : orderStatusWhatsAppMessage({
                 name: order.shippingAddress?.name?.split(" ")[0],
                 orderId: order.orderId,
+                orderRef: displayOrderRef(order),
                 status: order.status,
                 totalLabel: `${order.currency} ${order.total.toFixed(2)}`,
                 carrier: order.carrier,
@@ -1047,14 +1050,14 @@ export async function sendReviewRequestEmail(order: Order): Promise<EmailSendRes
   }
 
   const name = order.shippingAddress?.name?.split(" ")[0] ?? "there";
-  const shortId = order.orderId.slice(0, 8).toUpperCase();
+  const shortId = displayOrderRef(order);
   const reviewUrl = `${siteUrl()}/reviews`;
 
   const text = `Hi ${name},
 
 We hope your gift order #${shortId} arrived safely and made your celebration special!
 
-We're BlossomPot — dedicated to thoughtful worldwide gifting — and your feedback helps others trust us for gift delivery.
+We're BlossomPot — dedicated to thoughtful USA gifting — and your feedback helps others trust us for gift delivery.
 
 Would you take 30 seconds to share your experience?
 ${reviewUrl}
@@ -1081,6 +1084,7 @@ WhatsApp / support: ${notifyAddress()}`;
     message: reviewRequestWhatsAppMessage({
       name,
       orderId: order.orderId,
+      orderRef: displayOrderRef(order),
     }),
   });
 
@@ -1137,7 +1141,7 @@ Valid until: ${expiryLabel}
 → https://www.blossompot.com/cart
 → https://www.blossompot.com/checkout
 
-Order early for on-time worldwide delivery.
+Order early for on-time USA delivery.
 
 — ${SITE_NAME} Team
 order@blossompot.com`;

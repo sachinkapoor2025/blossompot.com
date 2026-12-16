@@ -7,13 +7,12 @@ export type ReviewSource = {
 
 const SITE = "blossompot.com";
 const GOOGLE_SEARCH = `https://www.google.com/search?q=${encodeURIComponent(`${SITE} reviews`)}`;
-const TRUSTPILOT = `https://www.trustpilot.com/review/www.${SITE}`;
 
 function googleMapsOrSearch(): string {
   return process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL?.trim() || GOOGLE_SEARCH;
 }
 
-/** External review platforms by shopper/delivery country. */
+/** External review platforms with a confirmed storefront destination. Do not invent Trustpilot or BBB profiles. */
 const BY_COUNTRY: Record<string, ReviewSource[]> = {
   US: [
     {
@@ -21,12 +20,6 @@ const BY_COUNTRY: Record<string, ReviewSource[]> = {
       name: "Google",
       href: googleMapsOrSearch(),
       blurb: "Read or leave a Google review for BlossomPot gift delivery in the USA.",
-    },
-    {
-      id: "trustpilot",
-      name: "Trustpilot",
-      href: TRUSTPILOT,
-      blurb: "Independent Trustpilot reviews from customers in the United States.",
     },
   ],
 };

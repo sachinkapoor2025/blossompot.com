@@ -15,7 +15,7 @@ import { getStorefrontDeliveryCountry } from "@/lib/storefront-country";
 export const metadata: Metadata = pageMetadata({
   title: "Customer Reviews — Flowers, Cakes & Gifts USA",
   description:
-    "Read customer reviews of BlossomPot flower, cake, and gift delivery across the USA. Find Google, Trustpilot, and local review sites for your country, and share your experience after delivery.",
+    "Read customer reviews of BlossomPot flower, cake, and gift delivery across the USA. Find Google reviews and share your experience after delivery.",
   path: "/reviews",
 });
 
@@ -105,7 +105,7 @@ export default async function ReviewsPage() {
       </section>
 
       <section className="site-container pb-12 text-center text-sm text-slate-500">
-        <Link href="/products" className="text-nav font-semibold hover:underline">
+        <Link href="/gifts-to-usa" className="text-nav font-semibold hover:underline">
           Continue shopping gifts
         </Link>
       </section>

@@ -18,18 +18,6 @@ function optionLabel(country: (typeof COUNTRIES)[number], compact: boolean): str
   return `${country.dial} ${country.name}`;
 }
 
-const COMPACT_OPTIONS = COUNTRIES.map((country) => (
-  <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
-    {optionLabel(country, true)}
-  </option>
-));
-
-const FULL_OPTIONS = COUNTRIES.map((country) => (
-  <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
-    {optionLabel(country, false)}
-  </option>
-));
-
 const DialCodeSelect = memo(function DialCodeSelect({
   countryIso,
   onCountryChange,
@@ -37,6 +25,7 @@ const DialCodeSelect = memo(function DialCodeSelect({
   disabled,
   invalid,
   selectClassName,
+  allowedIsos,
 }: {
   countryIso: string;
   onCountryChange: (iso: string) => void;
@@ -44,14 +33,23 @@ const DialCodeSelect = memo(function DialCodeSelect({
   disabled: boolean;
   invalid: boolean;
   selectClassName: string;
+  allowedIsos?: string[];
 }) {
-  const selected = COUNTRIES.find((c) => c.iso === countryIso);
+  const pool = allowedIsos?.length
+    ? COUNTRIES.filter((country) => allowedIsos.includes(country.iso))
+    : COUNTRIES;
+  const selected = pool.find((c) => c.iso === countryIso) ?? pool[0];
+  const options = pool.map((country) => (
+    <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
+      {pool.length === 1 ? country.dial : optionLabel(country, compact)}
+    </option>
+  ));
   return (
     <select
       value={selected?.iso ?? ""}
       onChange={(e) => onCountryChange(e.target.value)}
       aria-label="Country code"
-      disabled={disabled}
+      disabled={disabled || pool.length <= 1}
       title={selected ? `${selected.dial} ${selected.name}` : "Country code"}
       className={`${
         compact ? "w-[4.75rem]" : "w-[min(100%,11rem)]"
@@ -59,8 +57,8 @@ const DialCodeSelect = memo(function DialCodeSelect({
         invalid ? "!border-red-500" : ""
       } ${selectClassName}`}
     >
-      <option value="">{compact ? "" : "Country code"}</option>
-      {compact ? COMPACT_OPTIONS : FULL_OPTIONS}
+      {pool.length > 1 ? <option value="">{compact ? "" : "Country code"}</option> : null}
+      {options}
     </select>
   );
 });
@@ -75,6 +73,8 @@ interface PhoneInputProps {
   disabled?: boolean;
   /** Show only dial codes (e.g. +91); ISO added when dial is shared (+1 US / +1 CA). */
   compact?: boolean;
+  /** Limit the country-code list (e.g. US-only +1 on the spin-the-wheel popup). */
+  allowedIsos?: string[];
   placeholder?: string;
   className?: string;
   selectClassName?: string;
@@ -92,6 +92,7 @@ export const PhoneInput = memo(function PhoneInput({
   required = false,
   disabled = false,
   compact = false,
+  allowedIsos,
   placeholder = "Phone number",
   className = "",
   selectClassName = "",
@@ -118,6 +119,7 @@ export const PhoneInput = memo(function PhoneInput({
           disabled={disabled}
           invalid={invalid}
           selectClassName={selectClassName}
+          allowedIsos={allowedIsos}
         />
         <input
           type="tel"
