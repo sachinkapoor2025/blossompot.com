@@ -13,7 +13,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata({
   title: "Gifting Blog — Flowers, Cakes & Celebration Ideas",
   description:
-    "Guides and ideas for sending flowers, cakes, and thoughtful gifts across the USA — birthdays, anniversaries, Valentine's Day, and more from BlossomPot.",
+    "Guides and ideas for sending flowers, cakes, and thoughtful gifts across the USA — Christmas, New Year, birthdays, anniversaries, Valentine's Day, and more from BlossomPot.",
   path: "/blog",
 });
 
@@ -24,7 +24,7 @@ export default async function BlogPage() {
       <h1 className="text-3xl font-bold text-primary mb-2">Gifting Guides & Blog</h1>
       <p className="text-slate-600 mb-8">
         {applyInlineLinks(
-          "Ideas and tips for sending flowers, cakes, and thoughtful gifts across the USA — for birthdays, anniversaries, and everyday celebrations.",
+          "Ideas and tips for sending flowers, cakes, and thoughtful gifts across the USA — for Christmas, New Year, birthdays, anniversaries, and everyday celebrations.",
           marketingPageInlineLinks.blog,
           { currentPath: "/blog" }
         )}
