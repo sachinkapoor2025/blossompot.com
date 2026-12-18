@@ -21,7 +21,8 @@ export interface HomeBanner {
   layout?: "split" | "full";
   /**
    * Homepage slides always use contain inside a 1024×384 frame so the
-   * artwork is never cropped. A different source ratio cannot change size.
+   * artwork is never cropped or stretched. A different source ratio cannot
+   * change the frame.
    */
   imageFit?: "cover" | "contain";
 }
@@ -82,14 +83,14 @@ function Eyebrow({ text }: { text: string }) {
 }
 
 /**
- * Keep the 1024×384 artwork fully visible (`object-contain`). The frame is
- * full width while that 8:3 height still fits above the fold; on shorter
- * viewports it scales down uniformly so nothing is cropped.
+ * Full-width 1024×384 artwork (`object-contain`). The height is that ratio
+ * of the width, so the graphic is never cropped or stretched. On a short
+ * screen the width scales down with the space under the header.
  */
 export const HOME_BANNER_IMAGE_CLASS = "h-full w-full object-contain object-center";
 
 export const HOME_BANNER_FRAME_CLASS =
-  "relative mx-auto overflow-hidden bg-white aspect-[1024/384] w-[min(100%,calc(min(16.25rem,100svh-15.75rem)*1024/384))] md:w-[min(100%,calc(min(34rem,100svh-13.75rem)*1024/384))]";
+  "relative mx-auto w-full overflow-hidden bg-white aspect-[1024/384] max-md:w-[min(100%,calc((100svh-15.75rem)*1024/384))] md:w-[min(100%,calc((100svh-13.75rem)*1024/384))]";
 
 function SlideImage({
   banner,
@@ -210,7 +211,7 @@ export function BannerCarousel({
                   <button
                     type="button"
                     onClick={() => goTo(index - 1)}
-                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-primary shadow-md border border-blue-100 hover:bg-nav hover:text-white transition"
+                    className="absolute left-2 sm:left-3 md:left-[4.75rem] top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-primary shadow-md border border-blue-100 hover:bg-nav hover:text-white transition"
                     aria-label="Previous slide"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
@@ -220,7 +221,7 @@ export function BannerCarousel({
                   <button
                     type="button"
                     onClick={() => goTo(index + 1)}
-                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-primary shadow-md border border-blue-100 hover:bg-nav hover:text-white transition"
+                    className="absolute right-2 sm:right-3 md:right-[4.75rem] top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-primary shadow-md border border-blue-100 hover:bg-nav hover:text-white transition"
                     aria-label="Next slide"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
