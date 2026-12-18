@@ -1,10 +1,17 @@
+import { isPhotographedFlowerCakeCombo } from "@blossompot/shared";
+
 type PlacementProduct = {
   name?: string | null;
   slug?: string | null;
   categorySlug?: string | null;
   tags?: string[] | null;
   additionalCategorySlugs?: string[] | null;
+  price?: number;
+  images?: readonly string[] | null;
+  published?: boolean;
 };
+
+const PRIMARY_SHOP_PAGES = new Set(["flowers", "flower-bouquets", "cakes", "gift-hampers"]);
 
 const INDIAN_FESTIVAL =
   /\b(diwali|holi|diya|diyas|rangoli|navratri|dussehra|ganesh|ganpati|durga|karwa|onam|pongal|baisakhi|lohri|rakhi)\b/i;
@@ -36,9 +43,23 @@ export function productAllowedOnCityPage(product: PlacementProduct): boolean {
   return !isIndianFestivalProduct(product) && !isPersonalizedCatalogProduct(product) && !isEasterProduct(product);
 }
 
-/** Flowers and bouquets should not carry Indian-festival or Easter merchandise. */
+/**
+ * Flowers, Bouquets, Cakes, and Hampers list only that primary category.
+ * Flower-and-cake photographed gifts stay off Cakes; they belong on Combos.
+ */
 export function productAllowedInCategory(categorySlug: string, product: PlacementProduct): boolean {
   if (isIndianFestivalProduct(product) && categorySlug !== "personalized-gifts") return false;
   if ((categorySlug === "flowers" || categorySlug === "flower-bouquets") && isEasterProduct(product)) return false;
+  if (PRIMARY_SHOP_PAGES.has(categorySlug) && (product.categorySlug ?? "") !== categorySlug) return false;
+  if (categorySlug === "cakes" && isPhotographedFlowerCakeCombo({
+    slug: product.slug ?? "",
+    name: product.name ?? "",
+    price: product.price ?? 0,
+    categorySlug: product.categorySlug ?? "",
+    images: product.images,
+    published: product.published,
+  })) {
+    return false;
+  }
   return true;
 }

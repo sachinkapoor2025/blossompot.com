@@ -87,7 +87,7 @@ async function CombosPageContent({ searchParams }: Props) {
       ) : (
         <p className="text-slate-500">
           No combos are currently available for {deliveryCountryName}.{" "}
-          <Link href="/products" className="text-nav hover:underline">
+          <Link href="/gifts-to-usa" className="text-nav hover:underline">
             Browse all gifts
           </Link>
         </p>

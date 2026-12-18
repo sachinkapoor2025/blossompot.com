@@ -1,3 +1,5 @@
+import { holidayBlogPosts } from "./holiday-blog-posts";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -1774,6 +1776,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  ...holidayBlogPosts,
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

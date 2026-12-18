@@ -167,11 +167,9 @@ export function scoreGiftProduct(
     }
   }
 
-  if (context.emergency && (product.sameDayAvailable || product.categorySlug?.includes("same-day"))) {
-    score += 22;
-    reasons.push("Available for last-minute delivery");
-  } else if (context.emergency) {
-    score -= 6;
+  if (context.emergency) {
+    score += 4;
+    reasons.push("Ready for the next available USA delivery date");
   }
 
   const rating = product.ratingAggregate?.ratingValue ?? product.ratingAggregate?.average ?? 0;

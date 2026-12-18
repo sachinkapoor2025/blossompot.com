@@ -296,8 +296,8 @@ export function Header() {
       </div>
 
       {/* Desktop top bar */}
-      <div className="site-container hidden md:grid py-2.5 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6">
-        <SiteLogoLink size="desktop" loading="eager" />
+      <div className="site-container hidden md:grid py-2 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6">
+        <SiteLogoLink size="headerDesktop" loading="eager" />
 
         <div className="w-full max-w-2xl mx-auto">
           <SearchBar />

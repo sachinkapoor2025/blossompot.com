@@ -77,7 +77,7 @@ export default function CheckoutPage() {
 }
 
 const SHORT_MESSAGE_ERROR =
-  "Please write a short message, it will be printed on the shipping label";
+  "Please write a short message, it will be printed on the shipping label.";
 
 function CheckoutPageInner() {
   const router = useRouter();
@@ -787,7 +787,7 @@ function CheckoutPageInner() {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
         <p className="text-slate-600 mb-4">Your cart is empty.</p>
-        <Link href="/products" className="text-nav font-semibold hover:underline">
+        <Link href="/gifts-to-usa" className="text-nav font-semibold hover:underline">
           Continue shopping →
         </Link>
       </div>

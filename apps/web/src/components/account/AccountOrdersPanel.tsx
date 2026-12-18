@@ -34,7 +34,7 @@ export function AccountOrdersPanel({
     return (
       <div className="py-8 text-center">
         <p className="text-slate-600 mb-4">You have not placed any orders yet.</p>
-        <Link href="/products" className="text-nav font-semibold hover:underline">
+        <Link href="/gifts-to-usa" className="text-nav font-semibold hover:underline">
           Start shopping →
         </Link>
       </div>

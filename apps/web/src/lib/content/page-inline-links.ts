@@ -75,8 +75,7 @@ export const storefrontPageNameLinks = [
   { phrase: "New Year's", href: categoryHref("new-year") },
   { phrase: "New Year’s", href: categoryHref("new-year") },
   { phrase: "New Year", href: categoryHref("new-year") },
-  { phrase: "same-day delivery", href: categoryHref("same-day-gifts") },
-  { phrase: "same day delivery", href: categoryHref("same-day-gifts") },
+  { phrase: "USA delivery", href: "/shipping" },
   { phrase: "personalized gifts", href: categoryHref("personalized-gifts") },
   { phrase: "personalised gifts", href: categoryHref("personalized-gifts") },
   { phrase: "celebration gifts", href: categoryHref("celebration-gifts") },
@@ -592,5 +591,55 @@ export const blogPageInlineLinks: Record<string, readonly { phrase: string; href
     { phrase: "hampers", href: categoryHref("gift-hampers") },
     { phrase: "flowers", href: categoryHref("flowers") },
     { phrase: "cakes", href: categoryHref("cakes") },
+  ],
+  "christmas-flowers-to-usa": [
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "bouquets to USA", href: "/bouquets-to-usa" },
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+  ],
+  "christmas-cakes-to-usa": [
+    { phrase: "flower and cake combos to USA", href: "/flower-cake-combos-to-usa" },
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+    { phrase: "Christmas cake to USA", href: "/cakes-to-usa" },
+  ],
+  "christmas-gift-baskets-to-usa": [
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+    { phrase: "corporate gift", href: "/corporate-gifting" },
+  ],
+  "christmas-gift-delivery-usa-dates-and-fees": [
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+    { phrase: "flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "shipping and delivery to USA", href: "/shipping" },
+  ],
+  "christmas-gifts-for-parents-and-grandparents-in-usa": [
+    { phrase: "gifts to USA", href: "/gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "Christmas gifts to USA", href: "/christmas-gifts-to-usa" },
+  ],
+  "new-year-flowers-to-usa": [
+    { phrase: "send flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "bouquets to USA", href: "/bouquets-to-usa" },
+    { phrase: "New Year gifts to USA", href: "/new-year-gifts-to-usa" },
+  ],
+  "new-year-cakes-to-usa-party-desserts": [
+    { phrase: "send cake to USA", href: "/cakes-to-usa" },
+    { phrase: "flower and cake combos to USA", href: "/flower-cake-combos-to-usa" },
+    { phrase: "New Year gifts to USA", href: "/new-year-gifts-to-usa" },
+  ],
+  "new-year-gifts-to-usa-by-budget": [
+    { phrase: "New Year gifts to USA", href: "/new-year-gifts-to-usa" },
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "gifts to USA", href: "/gifts-to-usa" },
+  ],
+  "new-year-gifts-for-couples-in-usa": [
+    { phrase: "anniversary gifts to USA", href: "/anniversary-gifts-to-usa" },
+    { phrase: "flowers to USA", href: "/flowers-to-usa" },
+    { phrase: "red roses", href: "/bouquets-to-usa" },
+  ],
+  "new-year-party-host-gifts-usa": [
+    { phrase: "gift hampers to USA", href: "/hampers-to-usa" },
+    { phrase: "New Year gifts to USA", href: "/new-year-gifts-to-usa" },
+    { phrase: "cake pops", href: "/cakes-to-usa" },
   ],
 };

@@ -30,7 +30,7 @@ export function FastSellingSection({ products, limit = 10 }: FastSellingSectionP
               <li>Popular picks — order before they sell out</li>
             </ul>
           </div>
-          <Link href="/products" className="text-nav font-semibold text-sm hover:underline shrink-0">
+          <Link href="/gifts-to-usa" className="text-nav font-semibold text-sm hover:underline shrink-0">
             Shop all →
           </Link>
         </div>

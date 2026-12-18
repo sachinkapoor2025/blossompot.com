@@ -1059,9 +1059,7 @@
       "price": 77.48,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2601/TFFF2601.png"
       ],
@@ -1087,9 +1085,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2602/TFFF2602.jpg"
       ],
@@ -1115,9 +1111,7 @@
       "price": 65.89,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2603/TFFF2603.jpg"
       ],
@@ -1143,9 +1137,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2604/TFFF2604.jpg"
       ],
@@ -1171,9 +1163,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2605/TFFF2605.jpg"
       ],
@@ -1199,9 +1189,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2612/TFFF2612.jpg"
       ],
@@ -1227,9 +1215,7 @@
       "price": 75.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2613/TFFF2613.jpg"
       ],
@@ -1255,9 +1241,7 @@
       "price": 66.94,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2614/TFFF2614.jpg"
       ],
@@ -1283,9 +1267,7 @@
       "price": 83.68,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2615/TFFF2615.jpg"
       ],
@@ -1311,9 +1293,7 @@
       "price": 84.72,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2616/TFFF2616.png"
       ],
@@ -1339,9 +1319,7 @@
       "price": 115.06,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2617/TFFF2617.png"
       ],
@@ -1367,9 +1345,7 @@
       "price": 84.72,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2618/TFFF2618.png"
       ],
@@ -1395,9 +1371,7 @@
       "price": 52.31,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2619/TFFF2619.png"
       ],
@@ -1423,9 +1397,7 @@
       "price": 75.3,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2620/TFFF2620.png"
       ],
@@ -1451,9 +1423,7 @@
       "price": 85.76,
       "currency": "USD",
       "categorySlug": "flower-bouquets",
-      "additionalCategorySlugs": [
-        "flowers"
-      ],
+
       "images": [
         "/uploads/tf-usa/TFFF2621/TFFF2621.png"
       ],
@@ -2881,7 +2851,7 @@
       "description": "Send Happy Birthday Bakery Cake across the USA with BlossomPot.",
       "price": 65.99,
       "currency": "USD",
-      "categorySlug": "gift-hampers",
+      "categorySlug": "cakes",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250929214214/happy-birthday-bakery-cake.jpg"
       ],
@@ -3234,7 +3204,7 @@
       "description": "Send Elegant Rose Indulgence Hamper across the USA with BlossomPot.",
       "price": 82.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260928162709/elegant-rose-indulgence-hamper.jpg"
       ],
@@ -3322,7 +3292,7 @@
       "description": "Send Forever Rose N Necklace Gift Set Red across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/forever-rose-n-necklace-gift-set-red.jpg"
       ],
@@ -5244,7 +5214,7 @@
       "description": "Send Forever Rose and Necklace Gift Set across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154146/forever-rose-and-necklace-gift-set.jpg"
       ],
@@ -5596,7 +5566,7 @@
       "description": "Send Forever Rose and Necklace Gift Set Purple across the USA with BlossomPot.",
       "price": 74.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v300/forever-rose-and-necklace-gift-set-purple.jpg"
       ],
@@ -7862,7 +7832,7 @@
       "description": "Send Pop Fizz Sparkling Rose Wine and Women Fragrance Gift Hamper across the USA with BlossomPot.",
       "price": 65.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260930144741/pop-fizz-sparkling-rose-wine-and-women-fragrance-gift-hamper.jpg"
       ],
@@ -9932,7 +9902,7 @@
       "description": "Send Milk Cake 340 Gms across the USA with BlossomPot.",
       "price": 42.99,
       "currency": "USD",
-      "categorySlug": "gift-hampers",
+      "categorySlug": "cakes",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260921170900/milk-cake-340-gms.jpg"
       ],
@@ -10086,7 +10056,7 @@
       "description": "Send Nobu Preserved Rose Red Velvet Gift Box across the USA with BlossomPot.",
       "price": 137.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260530113734/nobu-preserved-rose-red-velvet-gift-box.jpg"
       ],
@@ -10108,7 +10078,7 @@
       "description": "Send Chelsea Preserved Roses Red Velvet Gift Box across the USA with BlossomPot.",
       "price": 155.49,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154145/chelsea-preserved-roses-red-velvet-gift-box.jpg"
       ],
@@ -10130,7 +10100,7 @@
       "description": "Send Madison Mini Eternal Roses Gift Box across the USA with BlossomPot.",
       "price": 107.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154147/madison-mini-eternal-roses-gift-box.jpg"
       ],
@@ -12355,7 +12325,7 @@
       "description": "Send Easter Special Assorted Cakes And Chocolates Hamper across the USA with BlossomPot.",
       "price": 134.99,
       "currency": "USD",
-      "categorySlug": "cakes",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20250529173102/easter-special-assorted-cakes-and-chocolates-hamper.jpg"
       ],
@@ -15194,7 +15164,7 @@
       "description": "Send Liberty Scarlet Eternal Rose Gift Box across the USA with BlossomPot.",
       "price": 64.99,
       "currency": "USD",
-      "categorySlug": "flower-bouquets",
+      "categorySlug": "gift-hampers",
       "images": [
         "https://static-assets-prod.fnp.com/images/pr/usa/m/v20260526154147/liberty-scarlet-eternal-rose-gift-box.jpg"
       ],
@@ -16597,6 +16567,1605 @@
       "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
       "seoTitle": "Love Bloom & Chocolate with New York Cheesecake | USA Delivery | BlossomPot",
       "seoDescription": "Send Love Bloom & Chocolate with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-purple-elegance-with-cookies-and-cream-cheesecake",
+      "name": "Pink & Purple Elegance with Cookies and Cream Cheesecake",
+      "description": "<p>Pink &amp; Purple Elegance (TFFF2614)</p><ul><li>â€¢ Purple Roses</li><li>â€¢ Pink Spray Roses</li><li>â€¢ Pink Waxflowers</li><li>â€¢ Seasonal Floral Greenery</li><li>â€¢ Glass Vase</li><li>â€¢ Complimentary Card Message</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 177.18,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2701/TFFC2701.jpeg"
+      ],
+      "sku": "TFFC2701",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink & Purple Elegance with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink & Purple Elegance with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-purple-elegance-with-new-york-cheesecake",
+      "name": "Pink & Purple Elegance with New York Cheesecake",
+      "description": "<p>Pink &amp; Purple Elegance (TFFF2614)</p><ul><li>â€¢ Purple Roses</li><li>â€¢ Pink Spray Roses</li><li>â€¢ Pink Waxflowers</li><li>â€¢ Seasonal Floral Greenery</li><li>â€¢ Glass Vase</li><li>â€¢ Complimentary Card Message</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 178.63,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2702/TFFC2702.jpeg"
+      ],
+      "sku": "TFFC2702",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink & Purple Elegance with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink & Purple Elegance with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-purple-elegance-with-carrot-cake",
+      "name": "Pink & Purple Elegance with Carrot Cake",
+      "description": "<p>Pink &amp; Purple Elegance (TFFF2614)</p><ul><li>â€¢ Purple Roses</li><li>â€¢ Pink Spray Roses</li><li>â€¢ Pink Waxflowers</li><li>â€¢ Seasonal Floral Greenery</li><li>â€¢ Glass Vase</li><li>â€¢ Complimentary Card Message</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 180.08,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2703/TFFC2703.jpeg"
+      ],
+      "sku": "TFFC2703",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink & Purple Elegance with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink & Purple Elegance with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "color-splash-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Color Splash Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Color Splash Bouquet (TFFF2619)</p><ul><li>â€¢ 15 Stems Alstroemeria</li><li>â€¢ Assorted Colors</li><li>â€¢ Vase (Optional)</li><li>â€¢ Card Message</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 180.31,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2704/TFFC2704.jpeg"
+      ],
+      "sku": "TFFC2704",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Color Splash Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Color Splash Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sunset-harvest-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Sunset Harvest Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Sunset Harvest Bouquet (TFFF2620)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 180.89,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2705/TFFC2705.jpeg"
+      ],
+      "sku": "TFFC2705",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sunset Harvest Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sunset Harvest Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "color-splash-bouquet-with-new-york-cheesecake",
+      "name": "Color Splash Bouquet with New York Cheesecake",
+      "description": "<p>Color Splash Bouquet (TFFF2619)</p><ul><li>â€¢ 15 Stems Alstroemeria</li><li>â€¢ Assorted Colors</li><li>â€¢ Vase (Optional)</li><li>â€¢ Card Message</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 181.76,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2724/TFFC2724.jpeg"
+      ],
+      "sku": "TFFC2724",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Color Splash Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Color Splash Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sunset-harvest-bouquet-with-new-york-cheesecake",
+      "name": "Sunset Harvest Bouquet with New York Cheesecake",
+      "description": "<p>Sunset Harvest Bouquet (TFFF2620)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 182.34,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2722/TFFC2722.jpeg"
+      ],
+      "sku": "TFFC2722",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sunset Harvest Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sunset Harvest Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "color-splash-bouquet-with-carrot-cake",
+      "name": "Color Splash Bouquet with Carrot Cake",
+      "description": "<p>Color Splash Bouquet (TFFF2619)</p><ul><li>â€¢ 15 Stems Alstroemeria</li><li>â€¢ Assorted Colors</li><li>â€¢ Vase (Optional)</li><li>â€¢ Card Message</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 183.21,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2737/TFFC2737.jpeg"
+      ],
+      "sku": "TFFC2737",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Color Splash Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Color Splash Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sunset-harvest-bouquet-with-carrot-cake",
+      "name": "Sunset Harvest Bouquet with Carrot Cake",
+      "description": "<p>Sunset Harvest Bouquet (TFFF2620)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 183.79,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2747/TFFC2747.jpeg"
+      ],
+      "sku": "TFFC2747",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sunset Harvest Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sunset Harvest Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-bloom-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Blush & Bloom Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Blush &amp; Bloom Bouquet (TFFF2603)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 184.89,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2707/TFFC2707.jpeg"
+      ],
+      "sku": "TFFC2707",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Bloom Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Bloom Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-bloom-bouquet-with-new-york-cheesecake",
+      "name": "Blush & Bloom Bouquet with New York Cheesecake",
+      "description": "<p>Blush &amp; Bloom Bouquet (TFFF2603)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 186.34,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2742/TFFC2742.jpeg"
+      ],
+      "sku": "TFFC2742",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Bloom Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Bloom Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-bloom-bouquet-with-carrot-cake",
+      "name": "Blush & Bloom Bouquet with Carrot Cake",
+      "description": "<p>Blush &amp; Bloom Bouquet (TFFF2603)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 187.79,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2727/TFFC2727.jpeg"
+      ],
+      "sku": "TFFC2727",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Bloom Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Bloom Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-daisy-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Blush & Daisy Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Blush &amp; Daisy Bouquet (TFFF2604)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 189.36,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2710/TFFC2710.jpeg"
+      ],
+      "sku": "TFFC2710",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Daisy Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Daisy Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "luxury-bloom-vase-hamper-not-real-with-cookies-and-cream-cheesecake",
+      "name": "Luxury Bloom Vase Hamper (Not Real) with Cookies and Cream Cheesecake",
+      "description": "<p>Luxury Bloom Vase Hamper (Not Real) (TFFF2601)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 189.94,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2711/TFFC2711.jpeg"
+      ],
+      "sku": "TFFC2711",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Luxury Bloom Vase Hamper (Not Real) with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Luxury Bloom Vase Hamper (Not Real) with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sweet-moments-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Sweet Moments Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Sweet Moments Bouquet (TFFF2602)</p><ul><li>â€¢ Light Orange Roses</li><li>â€¢ Orange Spray Roses</li><li>â€¢ Hot Pink Carnations</li><li>â€¢ Matsumoto Asters</li><li>â€¢ Clear Glass Vase</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 190.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2712/TFFC2712.jpeg"
+      ],
+      "sku": "TFFC2712",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sweet Moments Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sweet Moments Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-daisy-bouquet-with-new-york-cheesecake",
+      "name": "Blush & Daisy Bouquet with New York Cheesecake",
+      "description": "<p>Blush &amp; Daisy Bouquet (TFFF2604)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 190.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2739/TFFC2739.jpeg"
+      ],
+      "sku": "TFFC2739",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Daisy Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Daisy Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-love-bouquet-with-cookies-and-cream-cheesecake",
+      "name": "Pink Love Bouquet with Cookies and Cream Cheesecake",
+      "description": "<p>Pink Love Bouquet (TFFF2605)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 190.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2713/TFFC2713.jpeg"
+      ],
+      "sku": "TFFC2713",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Love Bouquet with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Love Bouquet with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "summer-sunshine-with-cookies-and-cream-cheesecake",
+      "name": "Summer Sunshine with Cookies and Cream Cheesecake",
+      "description": "<p>Summer Sunshine (TFFF2612)</p><ul><li>â€¢ Sunflowers</li><li>â€¢ Yellow Lilies</li><li>â€¢ Orange Roses</li><li>â€¢ Alstroemeria</li><li>â€¢ Monte Casino</li><li>â€¢ Green Poms</li><li>â€¢ Clear Glass Vase</li><li>â€¢ Card Message</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 190.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2714/TFFC2714.jpeg"
+      ],
+      "sku": "TFFC2714",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Summer Sunshine with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Summer Sunshine with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "love-in-full-bloom-with-cookies-and-cream-cheesecake",
+      "name": "Love in Full Bloom with Cookies and Cream Cheesecake",
+      "description": "<p>Love in Full Bloom (TFFF2613)</p><ul><li>Pink Asiatic Lilies</li><li>â€¢ Pink and Red Roses</li><li>â€¢ Purple Waxflowers</li><li>â€¢ Alstroemeria</li><li>â€¢ Glass Vase</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 190.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2715/TFFC2715.jpeg"
+      ],
+      "sku": "TFFC2715",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Love in Full Bloom with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Love in Full Bloom with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "luxury-bloom-vase-hamper-not-real-with-new-york-cheesecake",
+      "name": "Luxury Bloom Vase Hamper (Not Real) with New York Cheesecake",
+      "description": "<p>Luxury Bloom Vase Hamper (Not Real) (TFFF2601)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 191.39,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2744/TFFC2744.jpeg"
+      ],
+      "sku": "TFFC2744",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Luxury Bloom Vase Hamper (Not Real) with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Luxury Bloom Vase Hamper (Not Real) with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sweet-moments-bouquet-with-new-york-cheesecake",
+      "name": "Sweet Moments Bouquet with New York Cheesecake",
+      "description": "<p>Sweet Moments Bouquet (TFFF2602)</p><ul><li>â€¢ Light Orange Roses</li><li>â€¢ Orange Spray Roses</li><li>â€¢ Hot Pink Carnations</li><li>â€¢ Matsumoto Asters</li><li>â€¢ Clear Glass Vase</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2729/TFFC2729.jpeg"
+      ],
+      "sku": "TFFC2729",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sweet Moments Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sweet Moments Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "blush-daisy-bouquet-with-carrot-cake",
+      "name": "Blush & Daisy Bouquet with Carrot Cake",
+      "description": "<p>Blush &amp; Daisy Bouquet (TFFF2604)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2748/TFFC2748.jpeg"
+      ],
+      "sku": "TFFC2748",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Blush & Daisy Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Blush & Daisy Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-love-bouquet-with-new-york-cheesecake",
+      "name": "Pink Love Bouquet with New York Cheesecake",
+      "description": "<p>Pink Love Bouquet (TFFF2605)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2721/TFFC2721.jpeg"
+      ],
+      "sku": "TFFC2721",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Love Bouquet with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Love Bouquet with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "summer-sunshine-with-new-york-cheesecake",
+      "name": "Summer Sunshine with New York Cheesecake",
+      "description": "<p>Summer Sunshine (TFFF2612)</p><ul><li>â€¢ Sunflowers</li><li>â€¢ Yellow Lilies</li><li>â€¢ Orange Roses</li><li>â€¢ Alstroemeria</li><li>â€¢ Monte Casino</li><li>â€¢ Green Poms</li><li>â€¢ Clear Glass Vase</li><li>â€¢ Card Message</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2745/TFFC2745.jpeg"
+      ],
+      "sku": "TFFC2745",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Summer Sunshine with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Summer Sunshine with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "love-in-full-bloom-with-new-york-cheesecake",
+      "name": "Love in Full Bloom with New York Cheesecake",
+      "description": "<p>Love in Full Bloom (TFFF2613)</p><ul><li>Pink Asiatic Lilies</li><li>â€¢ Pink and Red Roses</li><li>â€¢ Purple Waxflowers</li><li>â€¢ Alstroemeria</li><li>â€¢ Glass Vase</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2753/TFFC2753.jpeg"
+      ],
+      "sku": "TFFC2753",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Love in Full Bloom with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Love in Full Bloom with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "luxury-bloom-vase-hamper-not-real-with-carrot-cake",
+      "name": "Luxury Bloom Vase Hamper (Not Real) with Carrot Cake",
+      "description": "<p>Luxury Bloom Vase Hamper (Not Real) (TFFF2601)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.84,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2732/TFFC2732.jpeg"
+      ],
+      "sku": "TFFC2732",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Luxury Bloom Vase Hamper (Not Real) with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Luxury Bloom Vase Hamper (Not Real) with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "regal-petals-with-cookies-and-cream-cheesecake",
+      "name": "Regal Petals with Cookies and Cream Cheesecake",
+      "description": "<p>Regal Petals (TFFF2615)</p><ul><li>â€¢ Red Roses</li><li>â€¢ Purple Statice</li><li>â€¢ Blue Iris</li><li>â€¢ Clear Glass Vase</li></ul><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 192.84,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2716/TFFC2716.jpeg"
+      ],
+      "sku": "TFFC2716",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Regal Petals with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Regal Petals with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "sweet-moments-bouquet-with-carrot-cake",
+      "name": "Sweet Moments Bouquet with Carrot Cake",
+      "description": "<p>Sweet Moments Bouquet (TFFF2602)</p><ul><li>â€¢ Light Orange Roses</li><li>â€¢ Orange Spray Roses</li><li>â€¢ Hot Pink Carnations</li><li>â€¢ Matsumoto Asters</li><li>â€¢ Clear Glass Vase</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 193.71,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2723/TFFC2723.jpeg"
+      ],
+      "sku": "TFFC2723",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Sweet Moments Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Sweet Moments Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-love-bouquet-with-carrot-cake",
+      "name": "Pink Love Bouquet with Carrot Cake",
+      "description": "<p>Pink Love Bouquet (TFFF2605)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 193.71,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2738/TFFC2738.jpeg"
+      ],
+      "sku": "TFFC2738",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Love Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Love Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "summer-sunshine-with-carrot-cake",
+      "name": "Summer Sunshine with Carrot Cake",
+      "description": "<p>Summer Sunshine (TFFF2612)</p><ul><li>â€¢ Sunflowers</li><li>â€¢ Yellow Lilies</li><li>â€¢ Orange Roses</li><li>â€¢ Alstroemeria</li><li>â€¢ Monte Casino</li><li>â€¢ Green Poms</li><li>â€¢ Clear Glass Vase</li><li>â€¢ Card Message</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 193.71,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2754/TFFC2754.jpeg"
+      ],
+      "sku": "TFFC2754",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Summer Sunshine with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Summer Sunshine with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "love-in-full-bloom-with-carrot-cake",
+      "name": "Love in Full Bloom with Carrot Cake",
+      "description": "<p>Love in Full Bloom (TFFF2613)</p><ul><li>Pink Asiatic Lilies</li><li>â€¢ Pink and Red Roses</li><li>â€¢ Purple Waxflowers</li><li>â€¢ Alstroemeria</li><li>â€¢ Glass Vase</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 193.71,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2734/TFFC2734.jpeg"
+      ],
+      "sku": "TFFC2734",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Love in Full Bloom with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Love in Full Bloom with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-pearl-blooms-with-cookies-and-cream-cheesecake",
+      "name": "Pink Pearl Blooms with Cookies and Cream Cheesecake",
+      "description": "<p>Pink Pearl Blooms (TFFF2616)</p><p>Cookies and Cream Cheesecake (TFBW26-3)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 193.81,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2717/TFFC2717.jpeg"
+      ],
+      "sku": "TFFC2717",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Pearl Blooms with Cookies and Cream Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Pearl Blooms with Cookies and Cream Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "regal-petals-with-new-york-cheesecake",
+      "name": "Regal Petals with New York Cheesecake",
+      "description": "<p>Regal Petals (TFFF2615)</p><ul><li>â€¢ Red Roses</li><li>â€¢ Purple Statice</li><li>â€¢ Blue Iris</li><li>â€¢ Clear Glass Vase</li></ul><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 194.29,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2733/TFFC2733.jpeg"
+      ],
+      "sku": "TFFC2733",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Regal Petals with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Regal Petals with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-pearl-blooms-with-new-york-cheesecake",
+      "name": "Pink Pearl Blooms with New York Cheesecake",
+      "description": "<p>Pink Pearl Blooms (TFFF2616)</p><p>New York Cheesecake (TFBW26-2)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 195.26,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2740/TFFC2740.jpeg"
+      ],
+      "sku": "TFFC2740",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Pearl Blooms with New York Cheesecake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Pearl Blooms with New York Cheesecake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "regal-petals-with-carrot-cake",
+      "name": "Regal Petals with Carrot Cake",
+      "description": "<p>Regal Petals (TFFF2615)</p><ul><li>â€¢ Red Roses</li><li>â€¢ Purple Statice</li><li>â€¢ Blue Iris</li><li>â€¢ Clear Glass Vase</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 195.74,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2725/TFFC2725.jpeg"
+      ],
+      "sku": "TFFC2725",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Regal Petals with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Regal Petals with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "pink-pearl-blooms-with-carrot-cake",
+      "name": "Pink Pearl Blooms with Carrot Cake",
+      "description": "<p>Pink Pearl Blooms (TFFF2616)</p><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 196.71,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2728/TFFC2728.jpeg"
+      ],
+      "sku": "TFFC2728",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Pink Pearl Blooms with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Pink Pearl Blooms with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "golden-sunset-blooms-with-carrot-cake",
+      "name": "Golden Sunset Blooms with Carrot Cake",
+      "description": "<p>Golden Sunset Blooms (TFFF2618)</p><ul><li>â€¢ Yellow Asiatic Lilies</li><li>â€¢ Orange Roses (Deluxe &amp; Premium Sizes)</li><li>â€¢ Orange Carnations (Regular Size)</li><li>â€¢ Yellow Button Poms</li><li>â€¢ Bronze Cushion Poms</li><li>â€¢ Red Hypericum</li><li>â€¢ Solidago</li><li>â€¢ Basket</li><li>â€¢ Personalized Card Message</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 205.09,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2741/TFFC2741.jpeg"
+      ],
+      "sku": "TFFC2741",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Golden Sunset Blooms with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Golden Sunset Blooms with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "bright-smile-bouquet-with-carrot-cake",
+      "name": "Bright Smile Bouquet with Carrot Cake",
+      "description": "<p>Bright Smile Bouquet (TFFF2621)</p><ul><li>Yellow Roses</li><li>Yellow Daisies</li><li>White Daisies</li><li>Smiley Face Mug</li><li>Personal Card Message</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 207.83,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2752/TFFC2752.jpeg"
+      ],
+      "sku": "TFFC2752",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Bright Smile Bouquet with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Bright Smile Bouquet with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
+    },
+    {
+      "slug": "love-bloom-chocolate-with-carrot-cake",
+      "name": "Love Bloom & Chocolate with Carrot Cake",
+      "description": "<p>Love Bloom &amp; Chocolate (TFFF2617)</p><ul><li>Long Stem Red Roses</li><li>â€¢ Box of Chocolates</li><li>â€¢ Plush Teddy Bear</li></ul><p>Carrot Cake (TFBW26-4)</p><ul><li>Size: 7-inch diameter</li><li>Contains: Milk, wheat, soy, and eggs</li></ul>",
+      "price": 236.99,
+      "currency": "USD",
+      "categorySlug": "flower-cake-combos",
+      "images": [
+        "/uploads/tf-usa/TFFC2743/TFFC2743.jpeg"
+      ],
+      "sku": "TFFC2743",
+      "inventory": 50,
+      "tags": [
+        "tf-usa",
+        "fixed-price",
+        "flower-cake-combos"
+      ],
+      "couponExcluded": true,
+      "published": true,
+      "shippingOptions": [
+        {
+          "label": "Next Day",
+          "price": 22.99
+        },
+        {
+          "label": "2nd Day",
+          "price": 15.99
+        },
+        {
+          "label": "Saturday Next Day",
+          "price": 27.99
+        },
+        {
+          "label": "Saturday 2nd Day",
+          "price": 17.99
+        }
+      ],
+      "shippingNote": "Shipping cost:\nNext Day: $22.99\n2nd Day: $15.99\nSaturday Next Day: $27.99\nSaturday 2nd Day: $17.99",
+      "seoTitle": "Love Bloom & Chocolate with Carrot Cake | USA Delivery | BlossomPot",
+      "seoDescription": "Send Love Bloom & Chocolate with Carrot Cake across the USA. Flower and cake combo with the sheet photo, price, and shipping shown on the product page."
     }
   ],
   "generatedAt": "2026-08-14T06:43:25.000Z",

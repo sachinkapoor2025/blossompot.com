@@ -91,7 +91,7 @@ export default function AboutPage() {
         </p>
         <p>
           {applyInlineLinks(
-            "Availability and delivery times may vary according to product, destination, time of order and local availability. Same day delivery may be available in select cities for orders placed before the applicable local cut-off time.",
+            "Availability and delivery times may vary according to product, destination, time of order and local availability. Choose a delivery date at checkout; today's date is not available.",
             [],
             linkOpts
           )}

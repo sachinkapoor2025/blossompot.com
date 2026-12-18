@@ -1,6 +1,9 @@
 import Link from "next/link";
+import type { Product } from "@blossompot/shared";
 import { categoryHref } from "@/lib/category-urls";
-import { loadHomeCategoryProducts, loadHomepageSections } from "@/lib/product-loader";
+import { getBundledCatalogProducts } from "@/lib/catalog-fallback";
+import { loadHomeCategoryProducts, loadHomepageSections, loadStorefrontCatalog } from "@/lib/product-loader";
+import { TF_NEW_FLOWER_CAKE_COMBO_SLUGS } from "@/lib/tf-flower-cake-combos";
 import { CatalogLoadError } from "@/components/CatalogLoadError";
 import { HomeCategoryProductScroller } from "@/components/HomeCategoryProductScroller";
 import {
@@ -15,6 +18,7 @@ export const HOME_PRODUCT_SECTIONS = [
   { slug: "flowers", title: "Flowers to USA" },
   { slug: "flower-bouquets", title: "Bouquets to USA" },
   { slug: "cakes", title: "Cakes to USA" },
+  { slug: "flower-cake-combos", title: "Flower & Cake Combos to USA" },
   { slug: "gift-hampers", title: "Gift Hampers to USA" },
 ] as const;
 
@@ -49,6 +53,27 @@ export async function HomeCategoryProductRow({
 }) {
   const headingId = `home-category-${slug}`;
   const showMoreHref = categoryHref(slug);
+  if (slug === "flower-cake-combos") {
+    const products = await loadNewFlowerCakeCombos();
+    const cards = toHomepageRowCards(products.slice(0, HOME_PRODUCT_ROW_LIMIT));
+    return (
+      <section aria-labelledby={headingId}>
+        <h2 id={headingId} className="mb-4 text-2xl font-bold text-primary">
+          {title}
+        </h2>
+        {cards.length === 0 ? (
+          <p className="text-sm text-slate-600">
+            No gifts in this category for this delivery country.{" "}
+            <Link href={showMoreHref} className="font-semibold text-nav hover:underline">
+              Show more
+            </Link>
+          </p>
+        ) : (
+          <HomeCategoryProductScroller title={title} products={cards} showMoreHref={showMoreHref} />
+        )}
+      </section>
+    );
+  }
   const fromBatch = await loadHomepageSections(country, slug);
   const loaded =
     fromBatch && fromBatch.state !== "error" ? fromBatch : await loadHomeCategoryProducts(slug, country);
@@ -73,4 +98,22 @@ export async function HomeCategoryProductRow({
       )}
     </section>
   );
+}
+
+/** New low-price flower and cake combos. Live catalog first, then the bundled list. */
+async function loadNewFlowerCakeCombos(): Promise<Product[]> {
+  const slugs = [...TF_NEW_FLOWER_CAKE_COMBO_SLUGS];
+  const loaded = await loadStorefrontCatalog({ slugs });
+  const live = new Map((loaded.ok ? loaded.products : []).map((product) => [product.slug, product]));
+  const bundled = new Map(
+    getBundledCatalogProducts()
+      .filter((product) => product.published !== false)
+      .map((product) => [product.slug, product])
+  );
+  const products: Product[] = [];
+  for (const slug of slugs) {
+    const product = live.get(slug) ?? bundled.get(slug);
+    if (product && product.published !== false) products.push(product);
+  }
+  return products;
 }

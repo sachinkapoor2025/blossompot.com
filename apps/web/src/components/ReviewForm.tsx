@@ -63,7 +63,7 @@ export function ReviewForm() {
           Your review was sent to the BlossomPot owner for approval. We will contact you for permission before displaying
           it on the website.
         </p>
-        <Link href="/products" className="inline-block mt-4 text-sm font-semibold text-nav hover:underline">
+        <Link href="/gifts-to-usa" className="inline-block mt-4 text-sm font-semibold text-nav hover:underline">
           Continue shopping →
         </Link>
       </div>

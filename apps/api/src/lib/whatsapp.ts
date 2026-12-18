@@ -103,28 +103,30 @@ Checkout: ${SITE_URL()}/checkout
 export function orderPaidWhatsAppMessage(input: {
   name?: string;
   orderId: string;
+  orderRef?: string;
   totalLabel: string;
 }): string {
   const hi = input.name ? `Hi ${input.name}` : "Hi";
-  const shortId = input.orderId.slice(0, 8).toUpperCase();
+  const shortId = input.orderRef?.trim() || input.orderId.slice(0, 8).toUpperCase();
   return `${hi}! Payment received for your ${SITE} order #${shortId}.
 
 Total: ${input.totalLabel}
 Track: ${SITE_URL()}/orders/${input.orderId}
 
-We deliver worldwide. Timing depends on the recipient country and typically takes a few business days after dispatch.`;
+We deliver to addresses in the United States. Timing follows the delivery date selected at checkout.`;
 }
 
 export function orderStatusWhatsAppMessage(input: {
   name?: string;
   orderId: string;
+  orderRef?: string;
   status: string;
   totalLabel?: string;
   carrier?: string;
   trackingNumber?: string;
 }): string | null {
   const hi = input.name ? `Hi ${input.name}` : "Hi";
-  const shortId = input.orderId.slice(0, 8).toUpperCase();
+  const shortId = input.orderRef?.trim() || input.orderId.slice(0, 8).toUpperCase();
   const orderUrl = `${SITE_URL()}/orders/${input.orderId}`;
   const total = input.totalLabel ? `\nTotal: ${input.totalLabel}` : "";
 
@@ -133,6 +135,7 @@ export function orderStatusWhatsAppMessage(input: {
       return orderPaidWhatsAppMessage({
         name: input.name,
         orderId: input.orderId,
+        orderRef: input.orderRef,
         totalLabel: input.totalLabel ?? "",
       });
     case "accepted":
@@ -176,10 +179,11 @@ ${SITE_URL()}/reviews`;
 export function pendingPaymentWhatsAppMessage(input: {
   name?: string;
   orderId: string;
+  orderRef?: string;
   totalLabel: string;
 }): string {
   const hi = input.name ? `Hi ${input.name}` : "Hi";
-  const shortId = input.orderId.slice(0, 8).toUpperCase();
+  const shortId = input.orderRef?.trim() || input.orderId.slice(0, 8).toUpperCase();
   return `${hi}! Friendly reminder — your ${SITE} order #${shortId} is still waiting for payment.
 
 Total: ${input.totalLabel}
@@ -191,9 +195,10 @@ Complete payment so we can pack and ship your gift.`;
 export function reviewRequestWhatsAppMessage(input: {
   name?: string;
   orderId: string;
+  orderRef?: string;
 }): string {
   const hi = input.name ? `Hi ${input.name}` : "Hi";
-  const shortId = input.orderId.slice(0, 8).toUpperCase();
+  const shortId = input.orderRef?.trim() || input.orderId.slice(0, 8).toUpperCase();
   return `${hi}! We hope order #${shortId} arrived safely. Would you share a quick review?
 
 ${SITE_URL()}/reviews
