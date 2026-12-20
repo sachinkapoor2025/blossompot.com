@@ -26,6 +26,7 @@ const DialCodeSelect = memo(function DialCodeSelect({
   invalid,
   selectClassName,
   allowedIsos,
+  pinnedIsos,
 }: {
   countryIso: string;
   onCountryChange: (iso: string) => void;
@@ -34,16 +35,19 @@ const DialCodeSelect = memo(function DialCodeSelect({
   invalid: boolean;
   selectClassName: string;
   allowedIsos?: string[];
+  pinnedIsos?: string[];
 }) {
+  const ordered = pinnedIsos?.length ? orderedCountryDialCodes(pinnedIsos) : COUNTRIES;
   const pool = allowedIsos?.length
-    ? COUNTRIES.filter((country) => allowedIsos.includes(country.iso))
-    : COUNTRIES;
+    ? ordered.filter((country) => allowedIsos.includes(country.iso))
+    : ordered;
   const selected = pool.find((c) => c.iso === countryIso) ?? pool[0];
   const options = pool.map((country) => (
     <option key={country.iso} value={country.iso} title={`${country.dial} ${country.name}`}>
       {pool.length === 1 ? country.dial : optionLabel(country, compact)}
     </option>
   ));
+  const showPlaceholder = pool.length > 1 && !pinnedIsos?.length;
   return (
     <select
       value={selected?.iso ?? ""}
@@ -57,7 +61,7 @@ const DialCodeSelect = memo(function DialCodeSelect({
         invalid ? "!border-red-500" : ""
       } ${selectClassName}`}
     >
-      {pool.length > 1 ? <option value="">{compact ? "" : "Country code"}</option> : null}
+      {showPlaceholder ? <option value="">{compact ? "" : "Country code"}</option> : null}
       {options}
     </select>
   );
@@ -73,8 +77,10 @@ interface PhoneInputProps {
   disabled?: boolean;
   /** Show only dial codes (e.g. +91); ISO added when dial is shared (+1 US / +1 CA). */
   compact?: boolean;
-  /** Limit the country-code list (e.g. US-only +1 on the spin-the-wheel popup). */
+  /** Limit the country-code list. */
   allowedIsos?: string[];
+  /** Pin these ISO codes at the top of the dial list (welcome popup uses IN, then US). */
+  pinnedIsos?: string[];
   placeholder?: string;
   className?: string;
   selectClassName?: string;
@@ -93,6 +99,7 @@ export const PhoneInput = memo(function PhoneInput({
   disabled = false,
   compact = false,
   allowedIsos,
+  pinnedIsos,
   placeholder = "Phone number",
   className = "",
   selectClassName = "",
@@ -120,6 +127,7 @@ export const PhoneInput = memo(function PhoneInput({
           invalid={invalid}
           selectClassName={selectClassName}
           allowedIsos={allowedIsos}
+          pinnedIsos={pinnedIsos}
         />
         <input
           type="tel"

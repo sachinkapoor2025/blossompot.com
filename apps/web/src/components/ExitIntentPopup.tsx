@@ -16,7 +16,7 @@ import { getOrCreateSessionId } from "@/lib/session";
 import { api } from "@/lib/api";
 import { saveWelcomeCoupon, formatCouponExpiry } from "@/lib/welcome-coupon";
 import { trackSessionHeartbeat } from "@/lib/track";
-import { DEFAULT_COUNTRY_ISO } from "@/lib/country-codes";
+import { DEFAULT_COUNTRY_ISO, WELCOME_POPUP_PINNED_ISOS } from "@/lib/country-codes";
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 import { PhoneInput } from "@/components/PhoneInput";
 import { phoneCountryErrorMessage, validatePhoneForCountry } from "@/lib/phone-country";
@@ -456,7 +456,7 @@ export function ExitIntentPopup() {
                       setPhoneError("");
                     }}
                     compact
-                    allowedIsos={["US"]}
+                    pinnedIsos={[...WELCOME_POPUP_PINNED_ISOS]}
                     invalid={Boolean(phoneError)}
                     errorId={phoneError ? "daily-deal-phone-error" : undefined}
                     disabled={phase === "spinning"}
