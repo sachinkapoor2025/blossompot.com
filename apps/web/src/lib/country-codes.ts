@@ -200,10 +200,18 @@ const ALL: CountryDialCode[] = [
 
 const PINNED = ["US", "GB", "AE", "CA", "AU"] as const;
 
-export function orderedCountryDialCodes(): CountryDialCode[] {
+/** Welcome-popup dial list: India and the United States first, matching UsaRakhi. */
+export const WELCOME_POPUP_PINNED_ISOS = ["IN", "US"] as const;
+
+export function orderedCountryDialCodes(
+  pinnedIsos: readonly string[] = PINNED
+): CountryDialCode[] {
   const byIso = new Map(ALL.map((c) => [c.iso, c]));
-  const pinned = PINNED.map((iso) => byIso.get(iso)).filter(Boolean) as CountryDialCode[];
-  const rest = ALL.filter((c) => !PINNED.includes(c.iso as (typeof PINNED)[number])).sort((a, b) =>
+  const pinnedSet = new Set(pinnedIsos);
+  const pinned = pinnedIsos
+    .map((iso) => byIso.get(iso))
+    .filter((country): country is CountryDialCode => Boolean(country));
+  const rest = ALL.filter((c) => !pinnedSet.has(c.iso)).sort((a, b) =>
     a.name.localeCompare(b.name)
   );
   return [...pinned, ...rest];
