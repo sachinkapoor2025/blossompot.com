@@ -48,7 +48,6 @@ export * from "./schemas/load-test";
 export * from "./lib/currency-display";
 export * from "./lib/competitive-pricing";
 export * from "./lib/vendor-pricing";
-export * from "./lib/vendor-price-list";
 export * from "./lib/image-url";
 export * from "./lib/email-images";
 export * from "./lib/product-images";

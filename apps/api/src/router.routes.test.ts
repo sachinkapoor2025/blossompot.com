@@ -56,12 +56,6 @@ describe("storefront and admin routes", () => {
     assert.equal(staged.statusCode, 403);
   });
 
-  it("keeps vendor price lists on the admin API", async () => {
-    const listed = resultOf(await route(event("GET", "/admin/vendor-price-lists")));
-    assert.equal(listed.statusCode, 403);
-    assert.equal(listed.body.error, "Forbidden");
-  });
-
   it("still reports an unknown path as missing", async () => {
     const missing = resultOf(await route(event("GET", "/not-a-route")));
     assert.equal(missing.statusCode, 404);
