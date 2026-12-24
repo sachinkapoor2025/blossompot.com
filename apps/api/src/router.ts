@@ -36,6 +36,7 @@ import * as paymentReconciliation from "./handlers/payment-reconciliation";
 import * as vendorManagement from "./handlers/vendor-management";
 import * as marketplaceVendors from "./handlers/marketplace-vendors";
 import * as catalogVendors from "./handlers/catalog-vendors";
+import * as vendorPriceLists from "./handlers/vendor-price-lists";
 import * as catalogCountries from "./handlers/catalog-countries";
 import * as serviceability from "./handlers/serviceability";
 import * as reviews from "./handlers/reviews";
@@ -190,6 +191,7 @@ const routes: Route[] = [
   },
   // Catalog vendor registry (BlossomPot, Orange County, GBO, FNP). Not marketplace applicants.
   { method: "GET", pattern: /^\/admin\/catalog-vendors$/, handler: catalogVendors.listCatalogVendorsAdmin },
+  { method: "GET", pattern: /^\/admin\/vendor-price-lists$/, handler: vendorPriceLists.listVendorPriceListsAdmin },
   { method: "POST", pattern: /^\/admin\/catalog-vendors$/, handler: catalogVendors.createCatalogVendorAdmin },
   { method: "POST", pattern: /^\/admin\/catalog-vendors\/reorder$/, handler: catalogVendors.reorderCatalogVendorsAdmin },
   { method: "GET", pattern: /^\/admin\/catalog-countries$/, handler: catalogCountries.listCatalogCountriesAdmin },

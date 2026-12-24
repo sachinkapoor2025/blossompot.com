@@ -169,6 +169,7 @@ When admin (or Orange County vendor tracking) changes order status (accepted, pr
 | POST | `/marketplace/vendors/orders/{orderId}/action` | Vendor: accept/reject/preparing/ready/out_for_delivery/delivered |
 | POST | `/marketplace/vendors/pricing/preview` | Vendor/admin: server-side margin/fee breakdown |
 | GET | `/admin/catalog-vendors` | Admin: catalog vendor registry, including vendors added later. Built-in rows fall back to code defaults. Product counts are derived from `PRODUCT#` rows. UI: `/admin/vendors`. |
+| GET | `/admin/vendor-price-lists` | Admin: one product price list per vendor, read from the current `PRODUCT#` rows. Each row keeps that vendor's own price. UI: `/admin/vendor-price-lists`. |
 | POST | `/admin/catalog-vendors` | Admin: create a catalog vendor. Slug must be unique. Storage is DynamoDB. Does not create products. |
 | GET | `/admin/catalog-vendors/{vendorSlug}` | Admin: one catalog vendor, including derived product count. UI: `/admin/vendors/{vendorSlug}`. |
 | PUT | `/admin/catalog-vendors/{vendorSlug}` | Admin: update name, status, delivery countries, method, source, and default inventory. Does not change the slug or existing product inventory. |

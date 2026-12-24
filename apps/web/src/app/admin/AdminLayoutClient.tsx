@@ -60,6 +60,7 @@ const navItems: NavItem[] = [
     href: "/admin/vendor-management",
     children: [
       { href: "/admin/vendors", label: "Vendors" },
+      { href: "/admin/vendor-price-lists", label: "Vendor price lists" },
       { href: "/admin/countries", label: "Countries" },
       { href: "/admin/marketplace-vendors", label: "Marketplace vendors" },
       { href: "/admin/service-areas", label: "Service areas" },
@@ -167,7 +168,9 @@ function NavButtons({
       } else if (
         pathActive(pathname, item.href) ||
         (item.id === "vendor" &&
-          (pathname.startsWith("/admin/countries") || pathname.startsWith("/admin/vendors")))
+          (pathname.startsWith("/admin/countries") ||
+            pathname.startsWith("/admin/vendors") ||
+            pathname.startsWith("/admin/vendor-price-lists")))
       ) {
         open[item.id] = true;
       }
@@ -195,7 +198,9 @@ function NavButtons({
         if (
           item.type === "group" &&
           item.id === "vendor" &&
-          (pathname.startsWith("/admin/countries") || pathname.startsWith("/admin/vendors"))
+          (pathname.startsWith("/admin/countries") ||
+            pathname.startsWith("/admin/vendors") ||
+            pathname.startsWith("/admin/vendor-price-lists"))
         ) {
           next[item.id] = true;
         }
@@ -242,7 +247,9 @@ function NavButtons({
           pathActive(pathname, item.href) ||
           (item.id === "analytics" && pathname.startsWith("/admin/product-sales")) ||
           (item.id === "vendor" &&
-            (pathname.startsWith("/admin/countries") || pathname.startsWith("/admin/vendors")));
+            (pathname.startsWith("/admin/countries") ||
+            pathname.startsWith("/admin/vendors") ||
+            pathname.startsWith("/admin/vendor-price-lists")));
         const children =
           item.id === "vendor" && !showSuper
             ? item.children.filter((c) => !c.href.includes("tab=expense"))
