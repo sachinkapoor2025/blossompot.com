@@ -15,6 +15,7 @@ type PriceListResponse = {
 };
 
 const REFRESH_MS = 15_000;
+const PAGE_SIZE = 25;
 
 export default function AdminVendorPriceListsPage() {
   const { token } = useAuth();
@@ -24,6 +25,7 @@ export default function AdminVendorPriceListsPage() {
   const [productName, setProductName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [pages, setPages] = useState<Record<string, number>>({});
 
   const load = useCallback(async () => {
     if (!token) return;
@@ -69,8 +71,12 @@ export default function AdminVendorPriceListsPage() {
     [vendors, vendorName, productName]
   );
 
+  useEffect(() => {
+    setPages({});
+  }, [vendorName, productName]);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 px-4 py-4 sm:px-6">
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Vendor price lists</h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -110,7 +116,12 @@ export default function AdminVendorPriceListsPage() {
         <p className="text-sm text-slate-500">No vendors or products match these filters.</p>
       ) : null}
 
-      {visible.map((vendor) => (
+      {visible.map((vendor) => {
+        const totalPages = Math.max(1, Math.ceil(vendor.products.length / PAGE_SIZE));
+        const page = Math.min(pages[vendor.vendorSlug] ?? 1, totalPages);
+        const start = (page - 1) * PAGE_SIZE;
+        const rows = vendor.products.slice(start, start + PAGE_SIZE);
+        return (
         <section key={vendor.vendorSlug} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
             <h2 className="text-lg font-semibold text-slate-900">{vendor.vendorName}</h2>
@@ -121,7 +132,22 @@ export default function AdminVendorPriceListsPage() {
           {vendor.products.length === 0 ? (
             <p className="px-4 py-4 text-sm text-slate-500">No products for this vendor.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            <div className="divide-y divide-slate-100 md:hidden">
+              {rows.map((product) => (
+                <article key={`${vendor.vendorSlug}-${product.slug}`} className="space-y-1 px-4 py-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="font-medium text-slate-900">{product.productName}</p>
+                    <p className="shrink-0 font-medium">
+                      {product.price == null ? "—" : formatMoney(product.price, product.currency)}
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-500">{product.vendorName}</p>
+                  <p className="text-sm text-slate-600">{product.productDetails}</p>
+                </article>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
               <table className="min-w-full text-left text-sm">
                 <thead className="bg-white text-xs uppercase tracking-wide text-slate-500">
                   <tr>
@@ -132,7 +158,7 @@ export default function AdminVendorPriceListsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {vendor.products.map((product) => (
+                  {rows.map((product) => (
                     <tr key={`${vendor.vendorSlug}-${product.slug}`} className="border-t border-slate-100 align-top">
                       <td className="px-4 py-3 whitespace-nowrap">{product.vendorName}</td>
                       <td className="px-4 py-3 font-medium text-slate-900">{product.productName}</td>
@@ -145,9 +171,34 @@ export default function AdminVendorPriceListsPage() {
                 </tbody>
               </table>
             </div>
+            {totalPages > 1 ? (
+              <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm">
+                <button
+                  type="button"
+                  className="rounded-lg border px-3 py-1 disabled:opacity-50"
+                  disabled={page <= 1}
+                  onClick={() => setPages((current) => ({ ...current, [vendor.vendorSlug]: page - 1 }))}
+                >
+                  Previous
+                </button>
+                <span>
+                  Page {page} of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="rounded-lg border px-3 py-1 disabled:opacity-50"
+                  disabled={page >= totalPages}
+                  onClick={() => setPages((current) => ({ ...current, [vendor.vendorSlug]: page + 1 }))}
+                >
+                  Next
+                </button>
+              </div>
+            ) : null}
+            </>
           )}
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

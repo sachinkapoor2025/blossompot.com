@@ -72,6 +72,19 @@ describe("vendor price lists", () => {
     );
   });
 
+  it("shows product details as plain text", () => {
+    const lists = buildVendorPriceLists(vendors, [
+      {
+        slug: "bp-bloom",
+        name: "Blush Bouquet",
+        description: "<p>Blush &amp; Bloom</p><ul><li>Pink roses</li></ul>",
+        price: 66,
+        vendorSlug: "blossompot",
+      },
+    ]);
+    assert.equal(lists[0]?.products[0]?.productDetails, "Blush & Bloom Pink roses");
+  });
+
   it("uses the updated price from the same vendor row", () => {
     const before = buildVendorPriceLists(vendors, [
       { slug: "bp-rose", name: "Red Rose Bouquet", price: 49, vendorSlug: "blossompot" },

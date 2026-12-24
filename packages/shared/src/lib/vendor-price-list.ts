@@ -45,6 +45,26 @@ function clean(value: string | null | undefined): string {
   return (value ?? "").replace(/\s+/g, " ").trim();
 }
 
+/** Catalog descriptions are stored as HTML. The price list shows the readable text only. */
+function plainText(value: string | null | undefined): string {
+  return clean(
+    (value ?? "")
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<\/(p|li|div|h[1-6]|ul|ol)>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/â€¢/g, "•")
+      .replace(/â€™/g, "'")
+      .replace(/â€œ|â€/g, '"')
+      .replace(/â€“|â€”/g, "-")
+  );
+}
+
 function money(amount: number, currency: "USD" | "INR"): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
 }
@@ -68,7 +88,7 @@ export function vendorProductDetails(
 ): string {
   const currency = productCurrency(product.currency);
   const parts: string[] = [];
-  const summary = clean(product.shortDescription) || clean(product.description);
+  const summary = plainText(product.shortDescription) || plainText(product.description);
   if (summary) parts.push(summary.length > 220 ? `${summary.slice(0, 217)}...` : summary);
   const category = clean(product.categorySlug);
   if (category) parts.push(`Category: ${category}`);
