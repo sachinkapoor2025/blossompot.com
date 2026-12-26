@@ -22,6 +22,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { DAILY_DEAL_TIMER_BOOT_SCRIPT } from "@/lib/daily-deal-popup";
 import { site } from "@/lib/site";
 import { getSiteVerification } from "@/lib/analytics-config";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import {
   organizationJsonLd,
   webSiteJsonLd,
@@ -118,7 +119,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const googleReviews = await getGoogleReviews();
+  const showReviewsLink = googleReviews.source === "google" && googleReviews.reviews.length > 0;
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head>
@@ -154,7 +157,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <BlossomPotPromoBar />
             <HeaderShell />
             <main className="flex-1">{children}</main>
-            <FooterShell />
+            <FooterShell showReviewsLink={showReviewsLink} />
             <CurrencySwitcher />
             <Suspense fallback={null}>
               <ClientDeferredWidgets />

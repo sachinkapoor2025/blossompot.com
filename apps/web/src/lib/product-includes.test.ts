@@ -46,7 +46,7 @@ describe("getProductIncludes", () => {
         "1 Designer Rakhi",
         "Small packet of Roli",
         "Small packet of Chawal (Rice)",
-        "Ships from our California warehouse",
+        "Prepared for delivery in the USA",
         "No delays due to global affairs",
         "Best quality at the most competitive rates",
       ]
@@ -66,7 +66,7 @@ describe("getProductIncludes", () => {
         "Small packet of Roli",
         "Small packet of Chawal (Rice)",
         "3 Ferrero Rocher Chocolates",
-        "Ships from our California warehouse",
+        "Prepared for delivery in the USA",
         "No delays due to global affairs",
         "Best quality at the most competitive rates",
       ]
@@ -114,7 +114,7 @@ describe("getProductIncludes", () => {
       "100 g almonds",
       "Small Roli box",
       "Small Chawal box",
-      "Ships from our California warehouse",
+      "Prepared for delivery in the USA",
       "No delays due to global affairs",
       "Best quality at the most competitive rates",
     ]);
@@ -135,7 +135,7 @@ describe("getProductIncludes", () => {
       "Roli",
       "Chawal",
       "Designer tikka set",
-      "Ships from our California warehouse",
+      "Prepared for delivery in the USA",
       "No delays due to global affairs",
       "Best quality at the most competitive rates",
     ]);
@@ -156,13 +156,13 @@ describe("getProductIncludes", () => {
       "3pc Ferrero chocolates",
       "Complimentary Roli",
       "Complimentary Chawal (Rice)",
-      "Ships from our California warehouse",
+      "Prepared for delivery in the USA",
       "No delays due to global affairs",
       "Best quality at the most competitive rates",
     ]);
   });
 
-  it("returns partner includes for GBO gifts (no California warehouse)", () => {
+  it("returns partner includes for GBO gifts (no warehouse claim)", () => {
     assert.deepEqual(
       getProductIncludes({
         name: "Cheerful Plush Tan Bear",

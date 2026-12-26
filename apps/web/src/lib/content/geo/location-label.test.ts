@@ -37,6 +37,6 @@ describe("geo page titles", () => {
     const title = geoPageTitle(city);
     assert.equal(title, "Send Flowers, Cakes & Gifts to Los Angeles, CA | BlossomPot");
     assert.doesNotMatch(title, /same-day/i);
-    assert.match(geoPageDescription(city), /select ZIPs/i);
+    assert.match(geoPageDescription(city), /Same-day delivery is not available/);
   });
 });

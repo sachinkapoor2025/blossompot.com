@@ -121,6 +121,16 @@ export function deliveryDateShippingUsd(tier: DeliveryDateShippingTier): number 
   }
 }
 
+/** Storefront delivery wording. Fees stay the checkout constants above. */
+export function usaScheduledDeliveryPolicyCopy(): string {
+  return (
+    `Choose a delivery date at checkout for a United States address. Same-day delivery is not available. ` +
+    `Saturday and Sunday are closed. The next open delivery day is $${NEXT_DAY_SHIPPING_USD}, ` +
+    `delivery within 3 days is $${WITHIN_3_DAYS_SHIPPING_USD}, and delivery within 5 days or a later open date is $${WITHIN_5_DAYS_SHIPPING_USD}. ` +
+    `The delivery charge and earliest open date are shown on the product page, cart, and checkout before you pay.`
+  );
+}
+
 export function deliveryDateShippingLabel(tier: DeliveryDateShippingTier): string {
   switch (tier) {
     case "next_day":

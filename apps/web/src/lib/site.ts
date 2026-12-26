@@ -1,3 +1,4 @@
+import { usaScheduledDeliveryPolicyCopy } from "@blossompot/shared";
 import { categoryHref } from "./category-urls";
 import { editorialCdnUrl } from "./editorial-cdn";
 
@@ -36,6 +37,11 @@ if (
   );
 }
 
+/** Optional US callback number. Shown only when NEXT_PUBLIC_US_SUPPORT_PHONE is set. */
+const US_SUPPORT_PHONE = process.env.NEXT_PUBLIC_US_SUPPORT_PHONE?.trim() || "";
+/** Optional verified business address. Shown only when NEXT_PUBLIC_BUSINESS_ADDRESS is set. */
+const BUSINESS_ADDRESS = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS?.trim() || "";
+
 export const site = {
   name: "BlossomPot",
   domain: "blossompot.com",
@@ -48,6 +54,8 @@ export const site = {
   phone: SUPPORT_PHONE_DISPLAY,
   whatsapp: SUPPORT_PHONE_DIGITS,
   whatsappDisplay: SUPPORT_PHONE_DISPLAY,
+  usPhone: US_SUPPORT_PHONE,
+  businessAddress: BUSINESS_ADDRESS,
   whatsappGroupInviteUrl: "",
   logoSrc: "/logo.png",
   /** Square B+flowerpot mark for favicons / app icons (no wordmark, no taglines). */
@@ -83,9 +91,8 @@ export const navItems = [
   { label: "Cakes", href: categoryHref("cakes"), category: "cakes" },
   { label: "Birthday", href: categoryHref("birthday-gifts"), category: "birthday-gifts" },
   { label: "Anniversary", href: categoryHref("anniversary-gifts"), category: "anniversary-gifts" },
-  { label: "Christmas", href: categoryHref("christmas"), category: "christmas" },
   { label: "New Year", href: categoryHref("new-year"), category: "new-year" },
-  { label: "Valentine's", href: categoryHref("valentines-day-gifts"), category: "valentines-day-gifts" },
+  { label: "Valentine's", href: "/valentines-day", category: "valentines-day-gifts" },
   { label: "Hampers", href: categoryHref("gift-hampers"), category: "gift-hampers" },
   { label: "Flower & Cake Combo", href: flowerCakeCombosPath },
 ] as const;
@@ -136,44 +143,53 @@ export const countriesMenu = {
   items: [{ label: "Flower Delivery in USA", href: "/flower-delivery-usa", slug: "usa" as const }],
 } as const;
 
-export const homeBanners = [
-  {
-    src: "/banners/home-banner-merry-christmas.jpg",
-    alt: "BlossomPot Merry Christmas — spread love and happiness with beautiful gifts delivered across the USA",
-    href: categoryHref("christmas"),
-    layout: "full" as const,
-    eyebrow: "BLOSSOMPOT",
-    title: "Merry",
-    titleAccent: "Christmas",
-    description: "Spread love and happiness with beautiful gifts.",
-    cta: "Shop Christmas Gifts",
-    pill: "Flowers · Cakes · Gifts",
-  },
-  {
-    src: "/banners/home-banner-happy-new-year.jpg",
-    alt: "BlossomPot Happy New Year — new dreams, new celebrations, and new happiness, delivered across the USA",
-    href: categoryHref("new-year"),
-    layout: "full" as const,
-    eyebrow: "BLOSSOMPOT",
-    title: "Happy",
-    titleAccent: "New Year",
-    description: "New dreams, new celebrations, new happiness.",
-    cta: "Shop New Year Gifts",
-    pill: "Flowers · Cakes · Gifts",
-  },
-  {
-    src: "/banners/home-banner-valentines-day.jpg",
-    alt: "BlossomPot Valentine's Day — flowers, cakes, gifts, and more, delivered across the USA",
-    href: categoryHref("valentines-day-gifts"),
-    layout: "full" as const,
-    eyebrow: "BLOSSOMPOT",
-    title: "Valentine's",
-    titleAccent: "Day",
-    description: "Flowers, cakes, gifts, and more.",
-    cta: "Shop Valentine's Gifts",
-    pill: "Flowers · Cakes · Gifts",
-  },
-] as const;
+const newYearBanner = {
+  src: "/banners/home-banner-happy-new-year.jpg",
+  alt: "BlossomPot Happy New Year — new dreams, new celebrations, and new happiness, delivered across the USA",
+  href: categoryHref("new-year"),
+  layout: "full" as const,
+  eyebrow: "BLOSSOMPOT",
+  title: "Happy",
+  titleAccent: "New Year",
+  description: "New dreams, new celebrations, new happiness.",
+  cta: "Shop New Year Gifts",
+  pill: "Flowers · Cakes · Gifts",
+};
+
+const valentinesBanner = {
+  src: "/banners/home-banner-valentines-day.jpg",
+  alt: "BlossomPot Valentine's Day — flowers, cakes, gifts, and more, delivered across the USA",
+  href: "/valentines-day",
+  layout: "full" as const,
+  eyebrow: "BLOSSOMPOT",
+  title: "Valentine's",
+  titleAccent: "Day",
+  description: "Flowers, cakes, gifts, and more.",
+  cta: "Shop Valentine's Gifts",
+  pill: "Flowers · Cakes · Gifts",
+};
+
+/**
+ * Homepage banners. Edit the objects above to change artwork or copy.
+ * New Year stays through 7 January 2027. Valentine's Day is prepared to appear
+ * from 1 January 2027 through 14 February 2027. Christmas is not shown.
+ */
+export function activeHomeBanners(now = new Date()): Array<typeof newYearBanner | typeof valentinesBanner> {
+  const day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const banners: Array<typeof newYearBanner | typeof valentinesBanner> = [];
+  if (day <= "2027-01-07") banners.push(newYearBanner);
+  if (day >= "2027-01-01" && day <= "2027-02-14") banners.push(valentinesBanner);
+  if (banners.length === 0) banners.push(valentinesBanner);
+  return banners;
+}
+
+/** @deprecated Use activeHomeBanners() so seasonal slides follow the calendar. */
+export const homeBanners = [newYearBanner, valentinesBanner] as const;
 
 export const homeCategoryOrder = [
   "flowers",
@@ -270,7 +286,7 @@ export const faqs = [
   },
   {
     q: "How long does delivery take?",
-    a: "Shipping follows the delivery date chosen at checkout for a United States address. Next-day delivery is $18, delivery within 3 days is $16, and delivery within 5 days or later is $0. Today's date is not available. Deliveries are paused on Saturdays, Sundays, and U.S. national holidays.",
+    a: usaScheduledDeliveryPolicyCopy(),
   },
   {
     q: "Can I add a gift message?",
@@ -290,7 +306,7 @@ export const faqs = [
   },
   {
     q: "What is BlossomPot's delivery charge?",
-    a: "Shipping costs depend on the product, the delivery place and the delivery method you choose. Any delivery fees that apply will be shown at checkout before you place your order.",
+    a: usaScheduledDeliveryPolicyCopy(),
   },
   {
     q: "Can I choose a delivery date for my gift?",

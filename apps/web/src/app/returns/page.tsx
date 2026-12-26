@@ -139,7 +139,7 @@ export default function ReturnsPage() {
 
         <h2 className="text-xl font-bold text-primary">Delivery Issues &amp; Delays</h2>
         <p>
-          Most orders follow the delivery window shown at checkout (often 5–7 business days after dispatch).
+          Most orders follow the delivery date chosen at checkout. Same-day delivery is not available, and Saturday and Sunday are closed.
           If your gift hasn&apos;t arrived within that time:
         </p>
         <ul className="list-disc pl-5 space-y-2">

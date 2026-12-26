@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${siteUrl}${flowerCakeCombosPath}`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/products`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}/valentines-day`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/reviews`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/about/team`, lastModified: now, changeFrequency: "monthly", priority: 0.55 },

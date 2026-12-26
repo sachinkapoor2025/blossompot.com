@@ -21,6 +21,8 @@ export function ContactForm() {
   const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY_ISO);
   const [phoneLocal, setPhoneLocal] = useState("");
   const [message, setMessage] = useState("");
+  const [callbackRequested, setCallbackRequested] = useState(false);
+  const [callbackWindow, setCallbackWindow] = useState("anytime");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
@@ -48,7 +50,12 @@ export function ContactForm() {
           phone,
           page: "/contact",
           source: "contact",
-          metadata: { message, countryIso },
+          metadata: {
+            message,
+            countryIso,
+            callbackRequested: callbackRequested ? "yes" : "no",
+            callbackWindow: callbackRequested ? callbackWindow : "",
+          },
         }),
       });
 
@@ -59,6 +66,8 @@ export function ContactForm() {
       setCountryIso(DEFAULT_COUNTRY_ISO);
       setPhoneLocal("");
       setMessage("");
+      setCallbackRequested(false);
+      setCallbackWindow("anytime");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send message");
     } finally {
@@ -77,6 +86,11 @@ export function ContactForm() {
       <p className="text-slate-600 mb-8">
         Have questions about your {applyInlineLinks("order or delivery", contactLinks, linkOpts)} to {deliveryName}? Our team is here to help before, during, and after checkout.
       </p>
+      {site.businessAddress ? (
+        <p className="mb-6 text-sm text-slate-700">
+          Business address: {site.businessAddress}
+        </p>
+      ) : null}
       <div className="grid md:grid-cols-3 gap-6 mb-10">
         <div className="border border-slate-200 rounded-xl p-6">
           <h2 className="font-bold text-primary mb-2">Email</h2>
@@ -84,6 +98,14 @@ export function ContactForm() {
             {site.supportEmail}
           </a>
         </div>
+        {site.usPhone ? (
+          <div className="border border-slate-200 rounded-xl p-6">
+            <h2 className="font-bold text-primary mb-2">US phone</h2>
+            <a href={`tel:${site.usPhone.replace(/[^\d+]/g, "")}`} className="text-nav hover:underline">
+              {site.usPhone}
+            </a>
+          </div>
+        ) : null}
         <div className="border border-slate-200 rounded-xl p-6">
           <h2 className="font-bold text-primary mb-2">WhatsApp</h2>
           <a
@@ -150,6 +172,30 @@ export function ContactForm() {
             required
             placeholder="98765 43210"
           />
+          <label className="flex items-start gap-2 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              checked={callbackRequested}
+              onChange={(e) => setCallbackRequested(e.target.checked)}
+              className="mt-1"
+            />
+            <span>Please call me back. A US phone number is welcome.</span>
+          </label>
+          {callbackRequested ? (
+            <div>
+              <label className="block text-sm font-medium mb-1">Best time to call</label>
+              <select
+                value={callbackWindow}
+                onChange={(e) => setCallbackWindow(e.target.value)}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2"
+              >
+                <option value="anytime">Anytime</option>
+                <option value="morning-et">Morning, US Eastern</option>
+                <option value="afternoon-et">Afternoon, US Eastern</option>
+                <option value="evening-et">Evening, US Eastern</option>
+              </select>
+            </div>
+          ) : null}
           <div>
             <label className="block text-sm font-medium mb-1">Message</label>
             <textarea

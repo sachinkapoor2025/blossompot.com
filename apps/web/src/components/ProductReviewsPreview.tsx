@@ -58,11 +58,7 @@ export function ProductReviewsPreview({
       <div className="space-y-3">
         <p className="text-sm text-slate-600">No customer reviews for this product yet.</p>
         <p className="text-xs text-slate-500">
-          After delivery you can{" "}
-          <Link href="/reviews" className="text-nav font-semibold hover:underline">
-            share a review
-          </Link>
-          . We do not show placeholder quotes on product pages.
+          We do not show placeholder quotes on product pages.
         </p>
       </div>
     );

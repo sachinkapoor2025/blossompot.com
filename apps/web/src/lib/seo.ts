@@ -192,21 +192,20 @@ export function onlineStoreJsonLd() {
   };
 }
 
-/** California fulfillment warehouse — differentiator for "ships from USA". */
+/** USA fulfillment note. No warehouse address is published until one is verified. */
 export function californiaWarehouseJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Store",
-    "@id": `${siteUrl}/#california-warehouse`,
-    name: `${site.name} California Fulfillment`,
+    "@id": `${siteUrl}/#usa-fulfillment`,
+    name: `${site.name} USA Fulfillment`,
     description:
-      "BlossomPot California warehouse supporting careful USA gift fulfillment for flowers, cakes, and curated gifts.",
+      "BlossomPot USA gift fulfillment for flowers, cakes, and curated gifts.",
     url: siteUrl,
     image: canonical(site.logoSrc),
     parentOrganization: { "@id": `${siteUrl}/#organization` },
     address: {
       "@type": "PostalAddress",
-      addressRegion: "CA",
       addressCountry: "US",
     },
     areaServed: { "@type": "Country", name: "United States" },

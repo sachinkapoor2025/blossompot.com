@@ -1,3 +1,4 @@
+import { usaScheduledDeliveryPolicyCopy } from "@blossompot/shared";
 import { faqs } from "./site";
 
 export type FaqItem = { q: string; a: string };
@@ -7,7 +8,7 @@ export type FaqItem = { q: string; a: string };
  */
 export function faqsForCountry(_countryIso: string | null | undefined): FaqItem[] {
   const timing =
-    "Shipping follows the delivery date chosen at checkout for a United States address. Next-day delivery is $18, delivery within 3 days is $16, and delivery within 5 days or later is $0. Today's date is not available. Deliveries are paused on Saturdays, Sundays, and U.S. national holidays.";
+    usaScheduledDeliveryPolicyCopy();
   const where =
     "BlossomPot delivers to addresses in the United States. You can order from anywhere. Enter the US recipient address at checkout to see the delivery date and shipping charge for that order.";
 

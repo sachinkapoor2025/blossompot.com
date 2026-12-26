@@ -1,5 +1,6 @@
 /** PDP FAQ sets by product category — visible copy must match FAQPage schema. */
 
+import { usaScheduledDeliveryPolicyCopy } from "@blossompot/shared";
 import { deliveryDestinationName } from "../location-seo-urls";
 
 export type ProductFaq = { q: string; a: string };
@@ -21,6 +22,12 @@ const DELIVERY_FAQ_ARTICLE = new Set(["USA", "UAE", "UK"]);
 export function deliveryWindowFaq(destinationName: string): ProductFaq {
   const destination = destinationName.trim() || deliveryDestinationName(null);
   const place = DELIVERY_FAQ_ARTICLE.has(destination) ? `the ${destination}` : destination;
+  if (destination === "USA") {
+    return {
+      q: `How long does delivery take in ${place}?`,
+      a: usaScheduledDeliveryPolicyCopy(),
+    };
+  }
   return {
     q: `How long does delivery take in ${place}?`,
     a: `Most gifts ship with an estimated 5–7 business day ${destination} window after dispatch. See the product page and checkout for the delivery estimate on your order.`,

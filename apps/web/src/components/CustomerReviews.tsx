@@ -59,10 +59,8 @@ export function CustomerReviews({ data }: CustomerReviewsProps) {
               placeholder quotes.
             </p>
           </div>
-          <p className="text-center">
-            <Link href="/reviews" className="text-sm font-semibold text-nav hover:underline">
-              Read reviews or share yours →
-            </Link>
+          <p className="text-center text-sm text-slate-600">
+            Reviews will be linked here when genuine customer reviews are available.
           </p>
           <div className="mx-auto mt-8 max-w-3xl">
             <CountryReviewSources compact omitIds={["trustpilot", "bbb"]} />

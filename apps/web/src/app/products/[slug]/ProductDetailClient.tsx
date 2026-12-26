@@ -30,6 +30,8 @@ import {
 import { ProductCareAccordions } from "@/components/ProductCareAccordions";
 import { LearnAboutFlower } from "@/components/flower-guide/LearnAboutFlower";
 import { ScheduleDeliveryPicker } from "@/components/ScheduleDeliveryPicker";
+import { ProductDeliverySummary } from "@/components/ProductDeliverySummary";
+import { ProductTrustNearCart } from "@/components/ProductTrustNearCart";
 import type { Product } from "@blossompot/shared";
 import { FastSellingBanner } from "@/components/FastSellingBadge";
 import { plainDescriptionBlocks, shortPlainDescription } from "@/lib/html-text";
@@ -317,6 +319,7 @@ export function ProductDetailClient({
             </p>
           )}
 
+          <ProductDeliverySummary className="mb-2" />
           <ScheduleDeliveryPicker className="mb-4" />
 
           {!purchaseAllowed ? (
@@ -338,7 +341,10 @@ export function ProductDetailClient({
               {format(19, "USD")} shipping · Partner fulfillment
             </p>
           ) : (
-            <TrustBadges variant="compact" className="mb-5" />
+            <>
+              <TrustBadges variant="compact" className="mb-3" />
+              <ProductTrustNearCart className="mb-5" />
+            </>
           )}
 
           <ProductCareAccordions product={product} />
