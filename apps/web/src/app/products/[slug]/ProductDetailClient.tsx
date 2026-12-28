@@ -39,8 +39,9 @@ import { FastSellingBanner } from "@/components/FastSellingBadge";
 import { plainDescriptionBlocks, shortPlainDescription } from "@/lib/html-text";
 import { applyInlineLinks } from "@/lib/inline-links";
 import { getProductIncludes } from "@/lib/product-includes";
-import { fulfillmentVendorSlug, isGboVendor, parseGboSlug, VENDOR_GBO } from "@blossompot/shared";
+import { isGboVendor, parseGboSlug } from "@blossompot/shared";
 import { useDeliveryLocation } from "@/lib/delivery-location-context";
+import { productPageLocationAllowsPurchase } from "@/lib/product-location-deliverable";
 
 type Tab = "description" | "reviews" | "faq";
 
@@ -136,15 +137,18 @@ export function ProductDetailClient({
   );
   const { cart, itemCount } = useCart();
   const { format, formatDisplay, convert, displayCurrency, usdInrRate } = useCurrency();
-  const locationSet = Boolean(delivery.location);
-  const vendorKey = product.internationalDelivery
-    ? VENDOR_GBO
-    : fulfillmentVendorSlug(product);
-  const locationDeliverable =
-    !locationSet ||
-    delivery.checking ||
-    delivery.vendorSlugs.includes(vendorKey);
+  const locationDeliverable = productPageLocationAllowsPurchase({
+    locationSet: Boolean(delivery.location),
+    checking: delivery.checking,
+    postalCode: delivery.location?.postalCode,
+    countryCode: delivery.location?.countryCode,
+    vendorSlugs: delivery.vendorSlugs,
+    serviceable: delivery.serviceable,
+    checkError: delivery.checkError,
+    product,
+  });
   const deliverable = purchaseAllowed && locationDeliverable;
+  const outOfStock = product.inventory <= 0;
   const [tab, setTab] = useState<Tab>("description");
   const [productUrl, setProductUrl] = useState("");
   const [galleryImages, setGalleryImages] = useState(product.images ?? []);
@@ -386,10 +390,11 @@ export function ProductDetailClient({
                   <AddToCartControl
                     productSlug={product.slug}
                     disabled={
-                      product.inventory <= 0 ||
+                      outOfStock ||
                       !deliverable ||
                       (isFlashComboProduct(product.slug) && !isFlashComboSaleActive())
                     }
+                    outOfStock={outOfStock}
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}
@@ -424,10 +429,11 @@ export function ProductDetailClient({
                   <AddToCartControl
                     productSlug={product.slug}
                     disabled={
-                      product.inventory <= 0 ||
+                      outOfStock ||
                       !deliverable ||
                       (isFlashComboProduct(product.slug) && !isFlashComboSaleActive())
                     }
+                    outOfStock={outOfStock}
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}
