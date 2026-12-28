@@ -12,6 +12,7 @@ import {
   ORDER_STATUS_TRANSITIONS,
   convertCartItemsToCurrency,
   cartSubtotal,
+  cartTax,
   couponEligibleSubtotal,
   buildOrderShipments,
   applyTrialPayableDiscount,
@@ -381,7 +382,7 @@ export async function checkout(event: APIGatewayProxyEventV2) {
 
   const shipping = built.shippingTotal;
   const orderShipments = built.shipments;
-  const tax = 0;
+  const tax = cartTax(orderItems, checkoutCurrency);
 
   let discount = 0;
   let couponCode: string | undefined;

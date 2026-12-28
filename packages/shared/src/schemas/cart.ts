@@ -25,6 +25,8 @@ export const cartItemSchema = z.object({
    */
   vendorCost: z.number().nonnegative().optional(),
   sku: z.string().optional(),
+  /** Copied from product.taxPercent. Tax applies to `price` only, not add-ons or shipping. */
+  taxPercent: z.number().min(0).max(100).optional(),
   /** Copied from product — flash / fixed deals are not coupon-eligible. */
   couponExcluded: z.boolean().optional(),
   /** Optional BlossomPot dry-fruit / chocolate extras on this line. */

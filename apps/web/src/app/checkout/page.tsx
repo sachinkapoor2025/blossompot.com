@@ -56,6 +56,7 @@ import {
   type ShippingAddress,
 } from "@blossompot/shared";
 import { resolveImageUrl } from "@/lib/images";
+import { displayCartTax } from "@/lib/pricing";
 import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { isListedShoppingCountry, useGboDeliveryCountries } from "@/lib/gbo-delivery-countries";
 
@@ -819,9 +820,12 @@ function CheckoutPageInner() {
     usdInrRate,
   });
   const shippingCharge = isRetry ? retryOrder!.shipping : deliveryShipping.totalCharge;
+  const taxCharge = isRetry
+    ? retryOrder!.tax ?? 0
+    : displayCartTax(checkoutItems, convert, displayCurrency);
   const orderTotal = isRetry
     ? retryOrder!.total
-    : Math.max(0, displaySubtotal - discount + shippingCharge);
+    : Math.max(0, displaySubtotal - discount + shippingCharge + taxCharge);
   const showSplitDelivery = !isRetry && deliveryUnits.length > 1;
   const shippingDetailLine =
     isRetry || deliveryShipping.tier === "later" ? null : deliveryShipping.label;
@@ -1024,6 +1028,12 @@ function CheckoutPageInner() {
                     : "FREE"}
                 </span>
               </div>
+              {taxCharge > 0 && (
+                <div className="flex justify-between gap-4">
+                  <span className="text-slate-700">Tax</span>
+                  <span className="font-medium text-slate-900">{formatDisplay(taxCharge)}</span>
+                </div>
+              )}
               <div className="flex justify-between gap-4 pt-2 border-t border-slate-200">
                 <span className="font-bold text-slate-900">Total</span>
                 <span className="font-bold text-nav text-base">
@@ -1037,7 +1047,7 @@ function CheckoutPageInner() {
                 email={address.email}
                 phone={address.phone}
                 subtotal={couponEligibleDisplaySubtotal}
-                payableBeforeDiscount={displaySubtotal + shippingCharge}
+                payableBeforeDiscount={displaySubtotal + shippingCharge + taxCharge}
                 currency={displayCurrency}
                 usdInrRate={usdInrRate}
                 formatMoney={format}

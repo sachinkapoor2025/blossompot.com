@@ -26,6 +26,8 @@ import {
   resolveCatalogShippingFee,
   applicableCatalogLineShippingCharge,
   quoteAddressShipmentShipping,
+  cartTax,
+  productTaxPercent,
 } from "@blossompot/shared";
 import { ProductCareAccordions } from "@/components/ProductCareAccordions";
 import { LearnAboutFlower } from "@/components/flower-guide/LearnAboutFlower";
@@ -185,6 +187,14 @@ export function ProductDetailClient({
           productShippingLine
         );
   const displayTotal = price;
+  const taxPercent = productTaxPercent(product.taxPercent);
+  const taxInclusivePrice =
+    taxPercent > 0
+      ? (() => {
+          const unit = convert(product.price, product.currency);
+          return format(unit + cartTax([{ price: unit, quantity: 1, taxPercent }], displayCurrency), displayCurrency);
+        })()
+      : null;
   const comparePrice =
     product.compareAtPrice && product.compareAtPrice > product.price
       ? format(product.compareAtPrice, product.currency)
@@ -244,6 +254,11 @@ export function ProductDetailClient({
             <span className="text-2xl sm:text-3xl font-bold text-primary">{displayTotal}</span>
             {discount !== null && (
               <span className="text-sm font-semibold text-green-600">{discount}% OFF</span>
+            )}
+            {taxInclusivePrice && (
+              <span className="basis-full text-sm text-slate-600">
+                + {taxPercent}% tax at checkout ({taxInclusivePrice} including tax)
+              </span>
             )}
           </div>
 

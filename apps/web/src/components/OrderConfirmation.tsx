@@ -185,6 +185,12 @@ export function OrderConfirmation({ order, paid }: OrderConfirmationProps) {
                 {order.shipping > 0 ? formatMoney(order.shipping, order.currency) : "FREE"}
               </span>
             </div>
+            {order.tax > 0 && (
+              <div className="flex justify-between text-slate-600">
+                <span>Tax</span>
+                <span className="font-medium text-slate-900">{formatMoney(order.tax, order.currency)}</span>
+              </div>
+            )}
             <div className="flex justify-between pt-2 border-t border-slate-100 text-base">
               <span className="font-bold text-slate-900">{paid ? "Total paid" : "Order total"}</span>
               <span className="font-bold text-nav text-lg">{formatMoney(order.total, order.currency)}</span>
