@@ -239,6 +239,7 @@ export function Header() {
   };
 
   const navHref = (item: (typeof navItems)[number]) => {
+    if (item.href === "/valentines-day") return item.href;
     if ("category" in item && item.category) {
       return categoryLocationHref(item.category, "US");
     }

@@ -10,7 +10,7 @@ describe("faqsForCountry", () => {
     assert.match(timing.a, /United States address/);
     assert.match(timing.a, /\$18/);
     assert.match(timing.a, /\$16/);
-    assert.doesNotMatch(timing.a, /same-day/i);
+    assert.match(timing.a, /Same-day delivery is not available/);
     assert.doesNotMatch(timing.a, /worldwide/i);
   });
 
@@ -19,7 +19,7 @@ describe("faqsForCountry", () => {
     const timing = us.find((item) => item.q === "How long does delivery take?");
     assert.ok(timing);
     assert.match(timing.a, /United States address/);
-    assert.doesNotMatch(timing.a, /same-day/i);
+    assert.match(timing.a, /Same-day delivery is not available/);
     assert.doesNotMatch(timing.a, /worldwide/i);
   });
 });

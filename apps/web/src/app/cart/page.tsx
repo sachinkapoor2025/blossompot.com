@@ -15,6 +15,7 @@ import { resolveImageUrl } from "@/lib/images";
 import { OptimizedPhoto } from "@/components/OptimizedPhoto";
 import { cartLineUnitTotal, type CartItem } from "@blossompot/shared";
 import type { DisplayCurrency } from "@/lib/currency-context";
+import { displayCartTax } from "@/lib/pricing";
 
 function TrashIcon() {
   return (
@@ -135,7 +136,8 @@ export default function CartPage() {
     usdInrRate,
   });
   const shippingCharge = deliveryShipping.totalCharge;
-  const estimatedTotal = total + shippingCharge;
+  const taxCharge = displayCartTax(items, convert, displayCurrency);
+  const estimatedTotal = total + shippingCharge + taxCharge;
 
   return (
     <div className="site-container py-8 sm:py-10">
@@ -259,6 +261,12 @@ export default function CartPage() {
                   {shippingCharge > 0 ? formatDisplay(shippingCharge) : "FREE"}
                 </span>
               </div>
+              {taxCharge > 0 && (
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-slate-700">Tax</span>
+                  <span className="font-medium text-slate-900">{formatDisplay(taxCharge)}</span>
+                </div>
+              )}
               {itemCount > 1 && (
                 <p className="text-xs text-slate-500">
                   At checkout you can ship each gift to a different address. Shipping follows the

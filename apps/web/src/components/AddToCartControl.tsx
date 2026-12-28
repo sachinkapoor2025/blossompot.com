@@ -58,6 +58,8 @@ const detailPillBtnClass =
 interface AddToCartControlProps {
   productSlug: string;
   disabled?: boolean;
+  /** When set, the button says Out of Stock only if this product has no inventory. */
+  outOfStock?: boolean;
   className?: string;
   fullWidth?: boolean;
   variant?: "default" | "detail";
@@ -75,6 +77,7 @@ interface AddToCartControlProps {
 export function AddToCartControl({
   productSlug,
   disabled,
+  outOfStock,
   className = "",
   fullWidth = true,
   variant = "default",
@@ -161,7 +164,8 @@ export function AddToCartControl({
   };
 
   const isDetail = variant === "detail";
-  const addLabel = disabled ? "Out of Stock" : busy ? "Adding..." : isDetail ? "Add to cart" : "Add to cart";
+  const showOutOfStock = outOfStock ?? Boolean(disabled);
+  const addLabel = showOutOfStock ? "Out of Stock" : busy ? "Adding..." : isDetail ? "Add to cart" : "Add to cart";
 
   if (actions.add) {
     return (

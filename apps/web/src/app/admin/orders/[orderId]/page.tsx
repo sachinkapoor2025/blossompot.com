@@ -582,6 +582,12 @@ export default function AdminOrderDetailPage() {
                 <span>Shipping</span>
                 <span>{formatMoney(order.shipping, order.currency)}</span>
               </div>
+              {order.tax > 0 && (
+                <div className="flex justify-between text-slate-500">
+                  <span>Tax</span>
+                  <span>{formatMoney(order.tax, order.currency)}</span>
+                </div>
+              )}
               <div className="flex justify-between font-bold text-base">
                 <span>Total ({order.currency})</span>
                 <span>{formatMoney(order.total, order.currency)}</span>

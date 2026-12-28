@@ -29,6 +29,7 @@ type CatalogProduct = {
   description: string;
   price: number;
   compareAtPrice?: number;
+  taxPercent?: number;
   currency: "USD" | "INR";
   categorySlug: string;
   additionalCategorySlugs?: string[];
@@ -136,6 +137,7 @@ export function catalogProductToDbItem(bundled: CatalogProduct, ts: string) {
     description: bundled.description,
     price: bundled.price,
     compareAtPrice: bundled.compareAtPrice,
+    ...(bundled.taxPercent ? { taxPercent: bundled.taxPercent } : {}),
     currency: bundled.currency ?? "USD",
     categorySlug,
     additionalCategorySlugs: bundled.additionalCategorySlugs,

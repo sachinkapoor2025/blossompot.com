@@ -8,6 +8,7 @@ import {
   applyCompetitivePriceReduction,
   cartLineOptionsSignature,
   cartLineUnitTotal,
+  productTaxPercent,
   productHasCatalogShipping,
   resolveCatalogShippingFee,
   resolveCatalogShippingLabel,
@@ -42,7 +43,7 @@ import { ensureOrangeCountyProductInDb, getBundledOrangeCountyProduct } from "..
 import { ensureProductInDb } from "../lib/ensure-product";
 import {
   isStoredProductUnpublished,
-  slugsMarkedUnpublished,
+  readCartProductState,
   unpublishedProductMessage,
 } from "../lib/product-publication";
 
@@ -132,12 +133,23 @@ export async function getCartHandler(event: APIGatewayProxyEventV2) {
     return unauthorized("Session or auth required");
   }
   const raw = loaded.cart;
-  const items = (raw.items ?? []).map((item) => ({
-    ...item,
-    image: item.image ? resolveProductImageUrl(item.image) : item.image,
-  }));
+  const productState = await readCartProductState((raw.items ?? []).map((item) => item.productSlug));
+  let taxChanged = false;
+  const items = (raw.items ?? []).map((item) => {
+    const next: CartItem = {
+      ...item,
+      image: item.image ? resolveProductImageUrl(item.image) : item.image,
+    };
+    const taxPercent = productState.taxPercentBySlug.get(item.productSlug);
+    if (taxPercent !== undefined && taxPercent !== productTaxPercent(item.taxPercent)) {
+      taxChanged = true;
+      if (taxPercent > 0) next.taxPercent = taxPercent;
+      else delete next.taxPercent;
+    }
+    return next;
+  });
   // Persist backfilled lineIds so subsequent updates work.
-  if ((raw.items ?? []).some((i) => !i.lineId)) {
+  if (taxChanged || (raw.items ?? []).some((i) => !i.lineId)) {
     await saveCart(loaded.userKey, { ...raw, items }, getSessionId(event));
   }
   const country = event.queryStringParameters?.country ?? event.queryStringParameters?.countryCode;
@@ -184,16 +196,15 @@ export async function getCartHandler(event: APIGatewayProxyEventV2) {
       };
     });
     return ok({
-      cart: { items: await flagUnpublishedCartItems(flagged), updatedAt: raw.updatedAt ?? now() },
+      cart: { items: flagUnpublishedCartItems(flagged, productState.unpublished), updatedAt: raw.updatedAt ?? now() },
       locationRevalidated: true,
     });
   }
-  return ok({ cart: { items: await flagUnpublishedCartItems(items), updatedAt: raw.updatedAt ?? now() } });
+  return ok({ cart: { items: flagUnpublishedCartItems(items, productState.unpublished), updatedAt: raw.updatedAt ?? now() } });
 }
 
 /** Marks lines the catalog has unpublished. Quantities and other lines stay as stored. */
-async function flagUnpublishedCartItems(items: CartItem[]): Promise<CartItem[]> {
-  const hidden = await slugsMarkedUnpublished(items.map((item) => item.productSlug));
+function flagUnpublishedCartItems(items: CartItem[], hidden: Set<string>): CartItem[] {
   if (hidden.size === 0) return items;
   return items.map((item) =>
     hidden.has(item.productSlug)
@@ -296,6 +307,7 @@ export async function addToCart(event: APIGatewayProxyEventV2) {
     slug: string;
     name: string;
     price: number;
+    taxPercent?: number;
     currency: "USD" | "INR";
     images?: string[];
     inventory: number;
@@ -389,6 +401,7 @@ export async function addToCart(event: APIGatewayProxyEventV2) {
       : {}),
     ...(product.sku ? { sku: product.sku } : {}),
     ...(couponExcluded ? { couponExcluded: true } : {}),
+    ...(productTaxPercent(product.taxPercent) > 0 ? { taxPercent: product.taxPercent } : {}),
     ...(addons.length ? { addons } : {}),
     ...(catalogShippingFee != null ? { shippingFee: catalogShippingFee } : {}),
     ...(shippingOptionLabel ? { shippingOptionLabel } : {}),
@@ -399,6 +412,8 @@ export async function addToCart(event: APIGatewayProxyEventV2) {
     if (newQty > product.inventory) return badRequest("Insufficient inventory");
     cart.items[existingIdx].quantity = newQty;
     cart.items[existingIdx].price = item.price;
+    if (item.taxPercent) cart.items[existingIdx].taxPercent = item.taxPercent;
+    else delete cart.items[existingIdx].taxPercent;
     if (addons.length) cart.items[existingIdx].addons = addons;
     else delete cart.items[existingIdx].addons;
     if (!cart.items[existingIdx].lineId) cart.items[existingIdx].lineId = uuidv4();

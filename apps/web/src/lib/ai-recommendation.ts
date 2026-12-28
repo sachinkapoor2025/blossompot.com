@@ -6,7 +6,7 @@ export const deliveryClaims = {
   standard:
     "BlossomPot delivers to addresses in the United States. Orders can be placed from anywhere; the recipient address must be in the USA.",
   express:
-    "Next-day delivery is $18. Delivery within 3 days is $16. Today's date is not available.",
+    "Same-day delivery is not available. Next-day delivery is $18. Delivery within 3 days is $16. Delivery within 5 days or later is $0. Saturday and Sunday are closed.",
   dispatch:
     "Delivery within 5 days or on a later open date is $0. The date picker starts on the next open delivery day.",
   fulfillment: "Flowers, cakes, and gifts prepared for delivery in the United States",

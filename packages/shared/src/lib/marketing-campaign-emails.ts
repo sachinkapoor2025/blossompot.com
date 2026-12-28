@@ -506,7 +506,7 @@ export const SHOP_MORE_SAVE_MORE_EMAIL_CONFIG = {
   offerSubhead: "Shop More, Save More",
   offerThreshold: "Cart Value Above $10.99 / ₹1,046",
   offerBody:
-    "Celebrate celebration with premium flowers and gifts, combos, and hampers — delivered across America from our California warehouse. Add more to your cart and unlock festive savings.",
+    "Celebrate celebration with premium flowers and gifts, combos, and hampers — delivered across America. Add more to your cart and unlock festive savings.",
   ctaText: "Shop Now",
   ctaHref: SITE_SHORT,
   categoriesHeading: "Shop by Category",
@@ -716,7 +716,7 @@ export const RAKHI_HAMPERS_USA_EMAIL_CONFIG = {
     },
   ] satisfies CampaignCard[],
   benefitsHeading: "Why Sisters Choose BlossomPot Hampers",
-  benefitsSubheading: "Premium gift hampers with reliable USA delivery — from our California warehouse.",
+  benefitsSubheading: "Premium gift hampers with reliable USA delivery.",
   benefits: [
     { icon: "🚚", title: "Fast USA Delivery", description: "5–7 business days to all 50 states." },
     { icon: "✨", title: "Premium Quality", description: "Designer rakhis, sweets & dry fruits." },

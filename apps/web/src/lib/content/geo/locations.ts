@@ -41,6 +41,19 @@ type RawLocation = {
   lng?: number;
 };
 
+/** Remove unverified same-day and California warehouse claims from geo copy. */
+function sanitizeGeoDeliveryCopy(text: string): string {
+  return text
+    .replace(/same[- ]day gift delivery/gi, "scheduled gift delivery")
+    .replace(/same[- ]day flower delivery/gi, "scheduled flower delivery")
+    .replace(/same[- ]day eligible addresses/gi, "addresses that can receive a scheduled delivery")
+    .replace(/same[- ]day/gi, "scheduled")
+    .replace(/same day/gi, "scheduled")
+    .replace(/from our California warehouse network/gi, "for USA delivery")
+    .replace(/California warehouse network/gi, "USA delivery network")
+    .replace(/California warehouse/gi, "USA fulfillment");
+}
+
 function normalize(raw: RawLocation): GeoLocation {
   const abbr = (raw.stateAbbr ?? "").trim();
   if (!abbr) {
@@ -48,8 +61,8 @@ function normalize(raw: RawLocation): GeoLocation {
   }
   const deliveryWindow =
     raw.type === "state"
-      ? `Standard USA shipping, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`
-      : `Standard USA shipping to ${raw.name}, typically 5–7 business days (order before ${raw.cutoffTimeLocal} local for next dispatch)`;
+      ? "USA delivery follows the open weekday chosen at checkout. Same-day delivery is not available. Saturday and Sunday are closed."
+      : `USA delivery to ${raw.name} follows the open weekday chosen at checkout. Same-day delivery is not available. Saturday and Sunday are closed.`;
   return {
     type: raw.type,
     slug: raw.slug,
@@ -62,8 +75,11 @@ function normalize(raw: RawLocation): GeoLocation {
     nearbyAreas: raw.nearbyAreas ?? [],
     nearbySlugs: raw.nearbySlugs,
     zipPrefixes: raw.zipPrefixes ?? [],
-    localFaqs: raw.localFaqs ?? [],
-    introParagraph: raw.introParagraph ?? "",
+    localFaqs: (raw.localFaqs ?? []).map((faq) => ({
+      q: sanitizeGeoDeliveryCopy(faq.q),
+      a: sanitizeGeoDeliveryCopy(faq.a),
+    })),
+    introParagraph: sanitizeGeoDeliveryCopy(raw.introParagraph ?? ""),
     region: raw.type,
     majorCities: raw.majorCities,
     cityPageSlugs: raw.cityPageSlugs,

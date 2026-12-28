@@ -26,17 +26,22 @@ import {
   resolveCatalogShippingFee,
   applicableCatalogLineShippingCharge,
   quoteAddressShipmentShipping,
+  cartTax,
+  productTaxPercent,
 } from "@blossompot/shared";
 import { ProductCareAccordions } from "@/components/ProductCareAccordions";
 import { LearnAboutFlower } from "@/components/flower-guide/LearnAboutFlower";
 import { ScheduleDeliveryPicker } from "@/components/ScheduleDeliveryPicker";
+import { ProductDeliverySummary } from "@/components/ProductDeliverySummary";
+import { ProductTrustNearCart } from "@/components/ProductTrustNearCart";
 import type { Product } from "@blossompot/shared";
 import { FastSellingBanner } from "@/components/FastSellingBadge";
 import { plainDescriptionBlocks, shortPlainDescription } from "@/lib/html-text";
 import { applyInlineLinks } from "@/lib/inline-links";
 import { getProductIncludes } from "@/lib/product-includes";
-import { fulfillmentVendorSlug, isGboVendor, parseGboSlug, VENDOR_GBO } from "@blossompot/shared";
+import { isGboVendor, parseGboSlug } from "@blossompot/shared";
 import { useDeliveryLocation } from "@/lib/delivery-location-context";
+import { productPageLocationAllowsPurchase } from "@/lib/product-location-deliverable";
 
 type Tab = "description" | "reviews" | "faq";
 
@@ -132,15 +137,18 @@ export function ProductDetailClient({
   );
   const { cart, itemCount } = useCart();
   const { format, formatDisplay, convert, displayCurrency, usdInrRate } = useCurrency();
-  const locationSet = Boolean(delivery.location);
-  const vendorKey = product.internationalDelivery
-    ? VENDOR_GBO
-    : fulfillmentVendorSlug(product);
-  const locationDeliverable =
-    !locationSet ||
-    delivery.checking ||
-    delivery.vendorSlugs.includes(vendorKey);
+  const locationDeliverable = productPageLocationAllowsPurchase({
+    locationSet: Boolean(delivery.location),
+    checking: delivery.checking,
+    postalCode: delivery.location?.postalCode,
+    countryCode: delivery.location?.countryCode,
+    vendorSlugs: delivery.vendorSlugs,
+    serviceable: delivery.serviceable,
+    checkError: delivery.checkError,
+    product,
+  });
   const deliverable = purchaseAllowed && locationDeliverable;
+  const outOfStock = product.inventory <= 0;
   const [tab, setTab] = useState<Tab>("description");
   const [productUrl, setProductUrl] = useState("");
   const [galleryImages, setGalleryImages] = useState(product.images ?? []);
@@ -183,6 +191,14 @@ export function ProductDetailClient({
           productShippingLine
         );
   const displayTotal = price;
+  const taxPercent = productTaxPercent(product.taxPercent);
+  const taxInclusivePrice =
+    taxPercent > 0
+      ? (() => {
+          const unit = convert(product.price, product.currency);
+          return format(unit + cartTax([{ price: unit, quantity: 1, taxPercent }], displayCurrency), displayCurrency);
+        })()
+      : null;
   const comparePrice =
     product.compareAtPrice && product.compareAtPrice > product.price
       ? format(product.compareAtPrice, product.currency)
@@ -242,6 +258,11 @@ export function ProductDetailClient({
             <span className="text-2xl sm:text-3xl font-bold text-primary">{displayTotal}</span>
             {discount !== null && (
               <span className="text-sm font-semibold text-green-600">{discount}% OFF</span>
+            )}
+            {taxInclusivePrice && (
+              <span className="basis-full text-sm text-slate-600">
+                + {taxPercent}% tax at checkout ({taxInclusivePrice} including tax)
+              </span>
             )}
           </div>
 
@@ -317,6 +338,7 @@ export function ProductDetailClient({
             </p>
           )}
 
+          <ProductDeliverySummary className="mb-2" />
           <ScheduleDeliveryPicker className="mb-4" />
 
           {!purchaseAllowed ? (
@@ -338,7 +360,10 @@ export function ProductDetailClient({
               {format(19, "USD")} shipping · Partner fulfillment
             </p>
           ) : (
-            <TrustBadges variant="compact" className="mb-5" />
+            <>
+              <TrustBadges variant="compact" className="mb-3" />
+              <ProductTrustNearCart className="mb-5" />
+            </>
           )}
 
           <ProductCareAccordions product={product} />
@@ -365,10 +390,11 @@ export function ProductDetailClient({
                   <AddToCartControl
                     productSlug={product.slug}
                     disabled={
-                      product.inventory <= 0 ||
+                      outOfStock ||
                       !deliverable ||
                       (isFlashComboProduct(product.slug) && !isFlashComboSaleActive())
                     }
+                    outOfStock={outOfStock}
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}
@@ -403,10 +429,11 @@ export function ProductDetailClient({
                   <AddToCartControl
                     productSlug={product.slug}
                     disabled={
-                      product.inventory <= 0 ||
+                      outOfStock ||
                       !deliverable ||
                       (isFlashComboProduct(product.slug) && !isFlashComboSaleActive())
                     }
+                    outOfStock={outOfStock}
                     fullWidth
                     variant="detail"
                     shippingOptionLabel={shippingOptionLabel}

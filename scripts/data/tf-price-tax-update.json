@@ -1,0 +1,177 @@
+{
+  "batchId": "tf-prices-tax-2026-12-27",
+  "source": "TF_Bouquet___Gourmet_Hamper___Cakes_updated (1).xlsx",
+  "products": [
+    {
+      "sku": "TFFF2601",
+      "slug": "luxury-bloom-vase-hamper-not-real",
+      "name": "Luxury Bloom Vase Hamper (Not Real)",
+      "price": 62.39,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2602",
+      "slug": "sweet-moments-bouquet",
+      "name": "Sweet Moments Bouquet",
+      "price": 63.1,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2603",
+      "slug": "blush-bloom-bouquet",
+      "name": "Blush & Bloom Bouquet",
+      "price": 58.21,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2604",
+      "slug": "blush-daisy-bouquet",
+      "name": "Blush & Daisy Bouquet",
+      "price": 61.9,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2605",
+      "slug": "pink-love-bouquet",
+      "name": "Pink Love Bouquet",
+      "price": 63.1,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2612",
+      "slug": "summer-sunshine",
+      "name": "Summer Sunshine",
+      "price": 63.11,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2613",
+      "slug": "love-in-full-bloom",
+      "name": "Love in Full Bloom",
+      "price": 63.11,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2614",
+      "slug": "pink-purple-elegance",
+      "name": "Pink & Purple Elegance",
+      "price": 51.83,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2615",
+      "slug": "regal-petals",
+      "name": "Regal Petals",
+      "price": 64.79,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2616",
+      "slug": "pink-pearl-blooms",
+      "name": "Pink Pearl Blooms",
+      "price": 65.59,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2617",
+      "slug": "love-bloom-chocolate",
+      "name": "Love Bloom & Chocolate",
+      "price": 98.93,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2618",
+      "slug": "golden-sunset-blooms",
+      "name": "Golden Sunset Blooms",
+      "price": 72.53,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2619",
+      "slug": "color-splash-bouquet",
+      "name": "Color Splash Bouquet",
+      "price": 54.42,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2620",
+      "slug": "sunset-harvest-bouquet",
+      "name": "Sunset Harvest Bouquet",
+      "price": 54.9,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFFF2621",
+      "slug": "bright-smile-bouquet",
+      "name": "Bright Smile Bouquet",
+      "price": 74.8,
+      "taxPercent": 8
+    },
+    {
+      "sku": "TFCC2608",
+      "slug": "festive-flavors-collection",
+      "name": "Festive Flavors Collection",
+      "price": 93.6
+    },
+    {
+      "sku": "TFCC2609",
+      "slug": "festive-flavors-gold",
+      "name": "Festive Flavors & Gold",
+      "price": 80.98
+    },
+    {
+      "sku": "TFWGC2616",
+      "slug": "happy-candy-box",
+      "name": "Happy Candy Box",
+      "price": 80.99
+    },
+    {
+      "sku": "TFWGC2617",
+      "slug": "the-ultimate-chocolate-treat",
+      "name": "The Ultimate Chocolate Treat",
+      "price": 93.59
+    },
+    {
+      "sku": "TFWGC2619",
+      "slug": "gourmet-bliss-gift-basket",
+      "name": "Gourmet Bliss Gift Basket",
+      "price": 80.92
+    },
+    {
+      "sku": "TFBW26-2",
+      "slug": "new-york-cheesecake",
+      "name": "New York Cheesecake",
+      "price": 96
+    },
+    {
+      "sku": "TFBW26-3",
+      "slug": "cookies-and-cream-cheesecake",
+      "name": "Cookies and Cream Cheesecake",
+      "price": 94.8
+    },
+    {
+      "sku": "TFBW26-4",
+      "slug": "carrot-cake",
+      "name": "Carrot Cake",
+      "price": 97.2
+    },
+    {
+      "sku": "TFBW26-5",
+      "slug": "tiramisu-classico-cake",
+      "name": "Tiramisu Classico Cake",
+      "price": 102
+    },
+    {
+      "sku": "TFBW26-6",
+      "slug": "red-velvet-chocolate-cake",
+      "name": "Red Velvet Chocolate Cake",
+      "price": 99.6
+    },
+    {
+      "sku": "TFBW26-7",
+      "slug": "triple-chocolate-enrobed-brownie-cake",
+      "name": "Triple Chocolate Enrobed Brownie Cake",
+      "price": 102
+    }
+  ]
+}

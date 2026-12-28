@@ -64,6 +64,23 @@ export function cartSubtotal(items: CartItem[]): number {
   return items.reduce((sum, item) => sum + cartLineUnitTotal(item) * item.quantity, 0);
 }
 
+/** Usable product tax percent, or 0 when tax is absent, zero, or invalid. */
+export function productTaxPercent(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100 ? value : 0;
+}
+
+/** Tax on the product price of each taxed line. Add-ons and untaxed lines add nothing. */
+export function cartTax(
+  items: ReadonlyArray<{ price: number; quantity: number; taxPercent?: number }>,
+  currency: string = "USD"
+): number {
+  const total = items.reduce((sum, item) => {
+    const percent = productTaxPercent(item.taxPercent);
+    return percent > 0 ? sum + (item.price * item.quantity * percent) / 100 : sum;
+  }, 0);
+  return roundForCurrency(total, currency === "INR" ? "INR" : "USD");
+}
+
 export { cartLineUnitTotal, sumAddonPrices };
 
 export function resolveUsdInrRate(envRate?: string | number): number {

@@ -45,7 +45,7 @@ export function estimatedDeliveryShort(from = new Date()): string {
 
 /**
  * Unified delivery promise for banners, PDP, category, geo, and checkout.
- * Storefront copy uses the scheduled USA delivery window — not same-day claims.
+ * Storefront copy follows the scheduled USA delivery calendar — not same-day claims.
  */
 export function getDeliveryPromise(
   _product?: { categorySlug?: string; tags?: string[] } | null,
@@ -60,7 +60,7 @@ export function getDeliveryPromise(
     copy: {
       short: `Est. ${estimatedDeliveryShort(from)}`,
       label: estimatedDeliveryLabel(from),
-      banner: "USA delivery · timing depends on the date chosen at checkout",
+      banner: "USA delivery · choose an open weekday at checkout. Same-day delivery is not available.",
     },
   };
 }

@@ -148,6 +148,11 @@ export default function AboutPage() {
             linkOpts
           )}
         </p>
+        {site.businessAddress ? (
+          <p>
+            Business address: {site.businessAddress}
+          </p>
+        ) : null}
         <p className="font-semibold text-primary">{site.name} — Thoughtful gifts for meaningful moments.</p>
 
         <p>

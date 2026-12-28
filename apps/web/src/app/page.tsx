@@ -6,7 +6,7 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { WhyTrustUsSection } from "@/components/WhyTrustUsSection";
 import { HomeSeoSection } from "@/components/HomeSeoSection";
 import { JsonLd } from "@/components/JsonLd";
-import { homeBanners } from "@/lib/site";
+import { activeHomeBanners } from "@/lib/site";
 import {
   HOME_PRODUCT_SECTIONS,
   HomeCategoryProductRow,
@@ -43,7 +43,7 @@ export default function HomePage({
   const indexableCountryPromise = getIndexableHomeCountry();
   return (
     <div>
-      <HomeHero banners={[...homeBanners]} />
+      <HomeHero banners={activeHomeBanners()} />
       <HomeBrandTaglines />
       <TrustStrip />
 

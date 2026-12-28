@@ -8,6 +8,8 @@ export const productSchema = z.object({
   description: z.string(),
   price: z.number().positive(),
   compareAtPrice: z.number().positive().optional(),
+  /** Tax percent charged on top of `price` at checkout. Absent or 0 means no tax. */
+  taxPercent: z.number().min(0).max(100).optional(),
   currency: z.enum(["USD", "INR"]).default("USD"),
   categorySlug: z.string().min(1),
   /**

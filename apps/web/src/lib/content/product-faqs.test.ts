@@ -53,15 +53,15 @@ describe("product delivery FAQ follows the selected country", () => {
   it("keeps the storefront default when no country is selected", () => {
     const faq = productFaqsForCategory("flowers")[0];
     assert.equal(faq.q, "How long does delivery take in the USA?");
-    assert.match(faq.a, /USA window/);
+    assert.match(faq.a, /\$18/);
     const payment = productFaqsForCategory("flowers").find((item) => item.q.includes("payment"));
     assert.match(payment?.a ?? "", /Stripe \(USD\) and Razorpay \(INR\)/);
-    assert.match(faq.a, /product page and checkout/);
+    assert.match(faq.a, /product page, cart, and checkout/);
   });
 
   it("uses the project USA display name for the United States", () => {
     const faq = deliveryFaq("US");
     assert.equal(faq.q, "How long does delivery take in the USA?");
-    assert.match(faq.a, /USA window/);
+    assert.match(faq.a, /Same-day delivery is not available/);
   });
 });

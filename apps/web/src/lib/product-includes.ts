@@ -95,7 +95,7 @@ export function parseChocolateInclude(text: string): string | null {
 
 function shippingIncludeLines(): string[] {
   return [
-    "Ships from our California warehouse",
+    "Prepared for delivery in the USA",
     "No delays due to global affairs",
     "Best quality at the most competitive rates",
   ];

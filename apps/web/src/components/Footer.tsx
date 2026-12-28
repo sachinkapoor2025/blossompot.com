@@ -99,14 +99,16 @@ const linkClass = "text-slate-700 hover:text-primary hover:underline";
 const listClass = "space-y-2 text-sm leading-6 text-slate-700";
 const columnRule = "xl:border-r xl:border-[#E8CCD7]";
 
-const helpPrimary = [
-  { href: "/remember", label: "Never Forget an Occasion" },
-  { href: "/forgot-occasion", label: "Forgot a Special Occasion?" },
-  { href: "/blog", label: "Blog & Guides" },
-  { href: "/shipping", label: "Shipping & Delivery" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/reviews", label: "Customer Reviews" },
-] as const;
+function helpPrimaryLinks(showReviewsLink: boolean) {
+  return [
+    { href: "/remember", label: "Never Forget an Occasion" },
+    { href: "/forgot-occasion", label: "Forgot a Special Occasion?" },
+    { href: "/blog", label: "Blog & Guides" },
+    { href: "/shipping", label: "Shipping & Delivery" },
+    { href: "/faq", label: "FAQ" },
+    ...(showReviewsLink ? [{ href: "/reviews", label: "Customer Reviews" }] : []),
+  ];
+}
 
 const helpMore = [
   { href: "/about", label: "About Us" },
@@ -147,9 +149,10 @@ function ShopLinks() {
   );
 }
 
-function HelpLinks({ idPrefix }: { idPrefix: string }) {
+function HelpLinks({ idPrefix, showReviewsLink }: { idPrefix: string; showReviewsLink: boolean }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreId = `${idPrefix}-more-help`;
+  const helpPrimary = helpPrimaryLinks(showReviewsLink);
   return (
     <div>
       <ul className={listClass}>
@@ -342,7 +345,7 @@ function useDesktopFooter() {
   return useSyncExternalStore(subscribeDesktopFooter, () => window.matchMedia("(min-width: 768px)").matches, () => false);
 }
 
-export function Footer() {
+export function Footer({ showReviewsLink = false }: { showReviewsLink?: boolean }) {
   const { user } = useAuth();
   const signedIn = Boolean(user);
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -366,7 +369,7 @@ export function Footer() {
           </div>
           <div className={`min-w-0 xl:px-6 ${columnRule}`}>
             <ColumnHeading icon={<InfoIcon />}>Help &amp; Info</ColumnHeading>
-            <HelpLinks idPrefix="footer-help-wide" />
+            <HelpLinks idPrefix="footer-help-wide" showReviewsLink={showReviewsLink} />
           </div>
           <div className={`min-w-0 md:col-span-2 lg:col-span-1 xl:col-span-1 xl:px-6 ${columnRule}`}>
             <Suspense fallback={<FooterDeliverToFallback />}>
@@ -401,7 +404,7 @@ export function Footer() {
             open={openSection === "help"}
             onToggle={() => toggleSection("help")}
           >
-            <HelpLinks idPrefix="footer-help-mobile" />
+            <HelpLinks idPrefix="footer-help-mobile" showReviewsLink={showReviewsLink} />
           </FooterAccordion>
           <FooterAccordion
             id="footer-deliver"
@@ -465,10 +468,14 @@ export function Footer() {
             <Link href="/about" className="text-primary hover:underline underline-offset-2">
               About our team
             </Link>
-            {" · "}
-            <Link href="/reviews" className="text-primary hover:underline underline-offset-2">
-              Share your review
-            </Link>
+            {showReviewsLink ? (
+              <>
+                {" · "}
+                <Link href="/reviews" className="text-primary hover:underline underline-offset-2">
+                  Share your review
+                </Link>
+              </>
+            ) : null}
             {" · "}
             <Link href="/returns" className="text-primary hover:underline underline-offset-2">
               Satisfaction guarantee

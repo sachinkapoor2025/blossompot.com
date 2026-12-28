@@ -1917,7 +1917,7 @@
       },
       {
         "type": "p",
-        "text": "Standard USA delivery time is generally about 5–7 business days after dispatch. Actual delivery times may vary depending on the product, destination and courier availability."
+        "text": "Choose a delivery date at checkout for a United States address. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0. The delivery charge and earliest open date are shown on the product page, cart, and checkout before you pay."
       },
       {
         "type": "h2",
@@ -1925,7 +1925,7 @@
       },
       {
         "type": "p",
-        "text": "Shipping to USA charges depend on the product, delivery location and selected shipping method. Any applicable charges are shown at checkout. Free shipping may be available on selected products."
+        "text": "USA delivery charges follow the date chosen at checkout: $18 for the next open delivery day, $16 for delivery within 3 days, and $0 for delivery within 5 days or a later open date. The charge is shown on the product page, cart, and checkout before payment."
       },
       {
         "type": "h2",
@@ -2003,7 +2003,7 @@
       {
         "type": "faq",
         "q": "How long does delivery to USA take?",
-        "a": "Standard delivery generally takes about 5–7 business days after dispatch. Check the estimated date on the product page or during checkout."
+        "a": "Choose a delivery date at checkout for a United States address. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0. The delivery charge and earliest open date are shown on the product page, cart, and checkout before you pay."
       },
       {
         "type": "faq",
@@ -2028,7 +2028,7 @@
       {
         "type": "faq",
         "q": "What are the gift delivery charges for USA?",
-        "a": "Gift delivery charges USA depend on the product, destination and delivery method. Any applicable charges are shown at checkout."
+        "a": "USA delivery charges follow the date chosen at checkout: $18 for the next open delivery day, $16 for delivery within 3 days, and $0 for delivery within 5 days or a later open date. The charge is shown before payment."
       },
       {
         "type": "faq",
@@ -2642,7 +2642,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in California take?",
-        "a": "Standard delivery generally takes 5–7 business days. Actual dates depend on the recipient's ZIP code and product."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",
@@ -2771,7 +2771,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in New York take?",
-        "a": "Standard delivery generally takes 5–7 business days. Actual dates depend on the recipient's ZIP code and product."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",
@@ -2900,7 +2900,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in Texas take?",
-        "a": "Standard delivery generally takes 5–7 business days. Actual dates depend on the recipient's ZIP code and product."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",
@@ -3049,7 +3049,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in San Francisco take?",
-        "a": "Standard USA delivery generally takes 5–7 business days, depending on the product and ZIP code."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",
@@ -3199,7 +3199,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in Chicago take?",
-        "a": "Standard USA delivery generally takes 5–7 business days, depending on the product and location."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",
@@ -3349,7 +3349,7 @@
       {
         "type": "faq",
         "q": "How long does gift delivery in Denver take?",
-        "a": "Standard USA delivery generally takes 5–7 business days, depending on the product and ZIP code."
+        "a": "Choose a delivery date at checkout. Same-day delivery is not available. Saturday and Sunday are closed. The next open delivery day is $18, delivery within 3 days is $16, and delivery within 5 days or a later open date is $0."
       },
       {
         "type": "faq",

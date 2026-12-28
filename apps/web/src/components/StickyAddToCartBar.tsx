@@ -58,6 +58,7 @@ export function StickyAddToCartBar({
           <AddToCartControl
             productSlug={product.slug}
             disabled={disabled}
+            outOfStock={product.inventory <= 0}
             fullWidth
             variant="detail"
             getContact={getContact}

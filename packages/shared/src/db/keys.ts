@@ -54,6 +54,12 @@ export const importSourceKeys = {
   sk: () => "META" as const,
 };
 
+/** Records that a one-time catalog price/tax update was applied to this table. */
+export const priceUpdateKeys = {
+  pk: (batchId: string) => `PRICEUPDATE#${batchId}`,
+  sk: () => "META" as const,
+};
+
 /** Hosted copy of one source image URL, so a repeated URL is not uploaded again. */
 export const importImageKeys = {
   pk: (digest: string) => `IMPORTIMG#${digest}`,

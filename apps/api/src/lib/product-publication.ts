@@ -1,5 +1,5 @@
 import { GetCommand } from "@aws-sdk/lib-dynamodb";
-import { productKeys } from "@blossompot/shared";
+import { productKeys, productTaxPercent } from "@blossompot/shared";
 import { batchGetItems } from "./batch-get";
 import { docClient, PRODUCTS_TABLE } from "./db";
 
@@ -123,6 +123,35 @@ export async function slugsMarkedUnpublished(slugs: readonly string[]): Promise<
     }
   }
   return hidden;
+}
+
+/** Unpublished slugs and stored tax percents for cart lines, from one read per slug. */
+export async function readCartProductState(slugs: readonly string[]): Promise<{
+  unpublished: Set<string>;
+  taxPercentBySlug: Map<string, number>;
+}> {
+  const unique = [...new Set(slugs.map((slug) => slug.trim()).filter(Boolean))];
+  const unpublished = new Set<string>();
+  const taxPercentBySlug = new Map<string, number>();
+  for (let index = 0; index < unique.length; index += PUBLICATION_READ_CHUNK) {
+    const slice = unique.slice(index, index + PUBLICATION_READ_CHUNK);
+    await Promise.all(
+      slice.map(async (slug) => {
+        const result = await docClient.send(
+          new GetCommand({
+            TableName: PRODUCTS_TABLE,
+            Key: { PK: productKeys.pk(slug), SK: productKeys.sk() },
+          })
+        );
+        const item = result.Item as { published?: boolean; slug?: string; taxPercent?: unknown } | undefined;
+        if (!item) return;
+        const key = typeof item.slug === "string" && item.slug ? item.slug : slug;
+        if (isStoredProductUnpublished(item)) unpublished.add(key);
+        taxPercentBySlug.set(key, productTaxPercent(item.taxPercent));
+      })
+    );
+  }
+  return { unpublished, taxPercentBySlug };
 }
 
 export async function readProductPublication(slug: string): Promise<StoredPublication> {

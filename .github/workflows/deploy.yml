@@ -192,6 +192,9 @@ jobs:
       - name: Confirm production stack outputs
         run: npx tsx scripts/ci/deploy-target.ts assert-stack --environment prod --stack blossompot-prod
 
+      - name: Apply one-time TF price and tax update
+        run: npx tsx scripts/apply-tf-price-tax-update.ts --environment prod --apply
+
       # Catalog import OVERWRITES product records and has wiped admin-uploaded images.
       # Run manually only: Actions → Import BlossomPot Catalog (workflow_dispatch).
 
@@ -256,6 +259,9 @@ jobs:
 
       - name: Confirm dev stack outputs
         run: npx tsx scripts/ci/deploy-target.ts assert-stack --environment dev --stack blossompot-dev
+
+      - name: Apply one-time TF price and tax update
+        run: npx tsx scripts/apply-tf-price-tax-update.ts --environment dev --apply
 
   deploy-web-prod:
     runs-on: ubuntu-latest

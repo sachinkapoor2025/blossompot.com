@@ -215,15 +215,41 @@ export const trackPageView = (path?: string) => {
   track({ type: EVENT_TYPES.PAGE_VIEW, path, immediate: true });
   beginPageTiming(path);
 };
-export const trackProductView = (productSlug: string) =>
+function pushStorefrontPixel(
+  gaEvent: string,
+  metaEvent: string,
+  payload: Record<string, unknown>
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.gtag?.("event", gaEvent, payload);
+  } catch {
+    /* analytics must never break UX */
+  }
+  try {
+    window.fbq?.("track", metaEvent, payload);
+  } catch {
+    /* ignore */
+  }
+}
+
+export const trackProductView = (productSlug: string) => {
+  pushStorefrontPixel("view_item", "ViewContent", { content_ids: [productSlug], content_type: "product" });
   track({ type: EVENT_TYPES.PRODUCT_VIEW, productSlug });
+};
 export const trackSearch = (query: string, resultCount: number) =>
   track({ type: EVENT_TYPES.SEARCH, query, resultCount });
 export const trackCartAdd = (
   productSlug: string,
   value?: number,
   contact?: { name?: string; email?: string; phone?: string }
-) =>
+) => {
+  pushStorefrontPixel("add_to_cart", "AddToCart", {
+    content_ids: [productSlug],
+    content_type: "product",
+    value,
+    currency: "USD",
+  });
   track({
     type: EVENT_TYPES.CART_ADD,
     productSlug,
@@ -235,10 +261,13 @@ export const trackCartAdd = (
     },
     immediate: true,
   });
+};
 export const trackCartRemove = (productSlug: string) =>
   track({ type: EVENT_TYPES.CART_REMOVE, productSlug });
-export const trackCheckoutStart = (value?: number) =>
+export const trackCheckoutStart = (value?: number) => {
+  pushStorefrontPixel("begin_checkout", "InitiateCheckout", { value, currency: "USD" });
   track({ type: EVENT_TYPES.CHECKOUT_START, value, immediate: true });
+};
 
 declare global {
   interface Window {
